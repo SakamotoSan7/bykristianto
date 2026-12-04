@@ -42,9 +42,9 @@ function replaceBetweenMarkers(html, startMarker, endMarker, replacement, label)
 	);
 }
 
-const idTitle = 'Kristianto | Video Editor, Motion Explainer Producer & Creative Web Builder';
+const idTitle = 'bykristianto — Kristianto | Video Editor, Motion Explainer Producer & Creative Web Builder';
 const idDescription =
-	'Kristianto: Video Editor, Produser Motion Explainer & Creative Web Builder. Menggabungkan teknik Film & TV dengan editing Premiere/AE, animasi berbasis kode (Remotion, Canvas 2D, Three.js), tata suara jernih, dan website interaktif.';
+	'bykristianto — Portofolio resmi Kristianto, Video Editor, Produser Motion Explainer & Creative Web Builder. Menggabungkan teknik Film & TV dengan editing Premiere/AE, animasi berbasis kode (Remotion, Canvas 2D, Three.js), tata suara jernih, dan website interaktif.';
 
 const idJsonLdObject = {
 	'@context': 'https://schema.org',
@@ -53,7 +53,7 @@ const idJsonLdObject = {
 			'@type': 'Person',
 			'@id': 'https://bykristianto.my.id/#person',
 			name: 'Kristianto',
-			alternateName: ['Kristianto Studio', 'bykristianto'],
+			alternateName: ['bykristianto', 'Kristianto Studio'],
 			url: 'https://bykristianto.my.id/id',
 			image: 'https://bykristianto.my.id/images/me/studio/profile-afe-desk.webp',
 			email: 'mailto:kristianto.too@gmail.com',
@@ -93,7 +93,8 @@ const idJsonLdObject = {
 			'@type': 'WebSite',
 			'@id': 'https://bykristianto.my.id/#website',
 			url: 'https://bykristianto.my.id/',
-			name: 'Kristianto Studio',
+			name: 'bykristianto',
+			alternateName: ['Kristianto Studio', 'bykristianto.my.id', 'Portofolio Kristianto'],
 			inLanguage: ['id', 'en'],
 			publisher: {
 				'@id': 'https://bykristianto.my.id/#person',
@@ -272,7 +273,7 @@ const idJsonLdObject = {
 
 const idNoscriptHtml = `\t\t<noscript>
 			<main>
-				<h1>Kristianto — Video Editor, Produser Motion Explainer &amp; Creative Web Builder</h1>
+				<h1>bykristianto — Kristianto | Video Editor, Produser Motion Explainer &amp; Creative Web Builder</h1>
 				<p>
 					Lulusan Cum Laude S-1 Televisi &amp; Film (IPK 3,76, Institut Seni Indonesia Padang Panjang) berbasis di Indonesia.
 					Memproduksi video explainer, reels 9:16, motion berbasis kode (Remotion, Canvas 2D, Three.js, WebGL2),

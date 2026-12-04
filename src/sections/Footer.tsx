@@ -87,7 +87,7 @@ const Footer = () => {
 
 				{/* Bottom Registration Line */}
 				<div className='pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-white/60'>
-					<span>© {currentYear} Kristianto · Indonesia</span>
+					<span>© {currentYear} bykristianto · Kristianto · Indonesia</span>
 
 					<div className='flex items-center gap-4'>
 						<button
