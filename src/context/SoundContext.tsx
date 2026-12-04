@@ -21,7 +21,6 @@ import {
 	emitChessOutcomeStinger,
 	emitChessPieceHover,
 	emitUiPreset,
-	type HoverKind,
 } from './soundSynths';
 
 const DATA_SFX_PRESETS: Record<string, SoundPresetId> = {
@@ -59,48 +58,12 @@ const CHESS_HOVER_PIECE_MAP: Record<string, ChessPieceCode> = {
 	'chess-k': 'k',
 };
 
-const HOVER_KINDS: ReadonlySet<string> = new Set<HoverKind>([
-	'nav',
-	'keycap',
-	'cassette',
-	'switch',
-	'paper',
-	'shutter',
-	'bell',
-	'copy',
-	'portal',
-	'close',
-	'chess-tab',
-	'sfx-tab',
-	'vhs-glitch',
-	'default',
-]);
-
-interface HoverTargetMeta {
-	kind: HoverKind;
-	chessPiece?: ChessPieceCode;
-}
-
-const resolveHoverTargetMeta = (target: HTMLElement): HoverTargetMeta | null => {
+const resolveHoverChessPiece = (target: HTMLElement): ChessPieceCode | null => {
 	const explicitHover = target.closest('[data-hover-sfx]')?.getAttribute('data-hover-sfx');
-	if (explicitHover === 'none') {
-		return null;
-	}
 	if (explicitHover && explicitHover in CHESS_HOVER_PIECE_MAP) {
-		return { kind: 'default', chessPiece: CHESS_HOVER_PIECE_MAP[explicitHover] };
+		return CHESS_HOVER_PIECE_MAP[explicitHover];
 	}
-	if (target.hasAttribute('data-chess-square')) {
-		// Empty or unannotated chess squares must never produce hover sounds
-		return null;
-	}
-	if (explicitHover && HOVER_KINDS.has(explicitHover)) {
-		return { kind: explicitHover as HoverKind };
-	}
-	const sfxAttr = target.closest('[data-sfx]')?.getAttribute('data-sfx');
-	if (sfxAttr && HOVER_KINDS.has(sfxAttr)) {
-		return { kind: sfxAttr as HoverKind };
-	}
-	return { kind: target.tagName === 'A' ? 'nav' : 'default' };
+	return null;
 };
 
 const BGM_AUDIO_SRC = '/audio/studio-bgm.mp3';
@@ -116,19 +79,16 @@ const NEXT_AUDIO_LEVEL: Record<AudioLevel, AudioLevel> = {
 	off: 'full',
 };
 
-const BGM_LEVEL_SFX: Record<BgmLevel, { notes: readonly number[]; gain: number; step: number }> = {
-	full: { notes: [523.25, 659.25, 783.99], gain: 0.1, step: 0.048 },
-	low: { notes: [587.33, 440.0], gain: 0.088, step: 0.058 },
-	off: { notes: [523.25, 392.0, 261.63], gain: 0.095, step: 0.055 },
+const SFX_LEVEL_PITCH: Record<SfxLevel, number> = {
+	full: 1.08,
+	low: 0.94,
+	off: 0.82,
 };
 
-const SFX_LEVEL_CUE: Record<
-	SfxLevel,
-	{ notes: readonly number[]; wave: OscillatorType; gain: number; step: number }
-> = {
-	full: { notes: [523.25, 659.25, 783.99], wave: 'triangle', gain: 0.105, step: 0.048 },
-	low: { notes: [587.33, 440.0], wave: 'triangle', gain: 0.052, step: 0.058 },
-	off: { notes: [440.0, 293.66, 220.0], wave: 'sine', gain: 0.065, step: 0.052 },
+const BGM_LEVEL_PITCH: Record<BgmLevel, number> = {
+	full: 1.06,
+	low: 0.94,
+	off: 0.84,
 };
 
 const parseSavedAudioLevel = (storageKey: string): AudioLevel => {
@@ -492,18 +452,25 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 			activeCtx: AudioContext,
 			category: UiSfxCategory,
 			buffer: AudioBuffer,
-			volumeScale = 1
+			volumeScale = 1,
+			playbackRate = 1,
+			bypassSfxLevel = false
 		) => {
 			if (activeCtx.state !== 'running') return;
 			const t0 = activeCtx.currentTime;
-			const masterOut = getMasterDestination(activeCtx);
+			const outNode = bypassSfxLevel
+				? ensureMasterChain(activeCtx).cueInput
+				: getMasterDestination(activeCtx);
 			const src = activeCtx.createBufferSource();
 			const gain = activeCtx.createGain();
 			const clampedScale = Math.max(0.05, Math.min(1.5, volumeScale));
 			src.buffer = buffer;
+			if (playbackRate !== 1) {
+				src.playbackRate.setValueAtTime(playbackRate, t0);
+			}
 			gain.gain.setValueAtTime(UI_SFX_SUBTLE_GAIN[category] * clampedScale, t0);
 			src.connect(gain);
-			gain.connect(masterOut);
+			gain.connect(outNode);
 			src.onended = () => {
 				try {
 					src.disconnect();
@@ -514,19 +481,32 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 			};
 			src.start(t0);
 		},
-		[getMasterDestination]
+		[ensureMasterChain, getMasterDestination]
 	);
 
 	const playUiSample = useCallback(
-		(activeCtx: AudioContext, category: UiSfxCategory, volumeScale = 1) => {
+		(
+			activeCtx: AudioContext,
+			category: UiSfxCategory,
+			volumeScale = 1,
+			playbackRate = 1,
+			bypassSfxLevel = false
+		) => {
 			const cached = uiSfxBufferMapRef.current.get(category);
 			if (cached) {
-				triggerUiSfxVoice(activeCtx, category, cached, volumeScale);
+				triggerUiSfxVoice(activeCtx, category, cached, volumeScale, playbackRate, bypassSfxLevel);
 				return;
 			}
 			void ensureUiSfxDecoded(activeCtx, category).then((decoded) => {
 				if (decoded) {
-					triggerUiSfxVoice(activeCtx, category, decoded, volumeScale);
+					triggerUiSfxVoice(
+						activeCtx,
+						category,
+						decoded,
+						volumeScale,
+						playbackRate,
+						bypassSfxLevel
+					);
 				}
 			});
 		},
@@ -539,9 +519,9 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 		});
 	}, [fetchUiSfxBytes]);
 
-	const playHoverForMeta = useCallback(
-		(meta: HoverTargetMeta, targetEl?: HTMLElement | null) => {
-			if (!enabledRef.current || !meta.chessPiece) return;
+	const playChessPieceHover = useCallback(
+		(piece: ChessPieceCode, targetEl?: HTMLElement | null) => {
+			if (!enabledRef.current) return;
 			const now = performance.now();
 			if (now - lastHoverAtRef.current < HOVER_GLOBAL_COOLDOWN_MS) return;
 			if (
@@ -563,7 +543,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 			const t0 = ctx.currentTime + 0.004;
 			const masterOut = getMasterDestination(ctx);
 			const noiseBuf = getNoiseBuffer(ctx);
-			emitChessPieceHover(ctx, masterOut, noiseBuf, t0, meta.chessPiece);
+			emitChessPieceHover(ctx, masterOut, noiseBuf, t0, piece);
 		},
 		[getMasterDestination, getNoiseBuffer, getRunningContext]
 	);
@@ -1157,46 +1137,19 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 		[getMasterDestination, getOrUnlockAudioContext, runWithContext]
 	);
 
-	const playToggleCue = useCallback(
-		(notes: readonly number[], wave: OscillatorType, gainPeak: number, stepSec: number) => {
-			const ctx = getOrUnlockAudioContext();
-			runWithContext(ctx, true, (activeCtx) => {
-				const t0 = activeCtx.currentTime;
-				const { cueInput } = ensureMasterChain(activeCtx);
-				const lp = activeCtx.createBiquadFilter();
-				lp.type = 'lowpass';
-				lp.frequency.setValueAtTime(2100, t0);
-				lp.connect(cueInput);
-
-				notes.forEach((freq, idx) => {
-					const st = t0 + idx * stepSec;
-					const osc = activeCtx.createOscillator();
-					const gain = activeCtx.createGain();
-					osc.type = wave;
-					osc.frequency.setValueAtTime(freq, st);
-					gain.gain.setValueAtTime(0.001, st);
-					gain.gain.linearRampToValueAtTime(gainPeak, st + 0.005);
-					gain.gain.exponentialRampToValueAtTime(0.0008, st + stepSec + 0.075);
-					osc.connect(gain);
-					gain.connect(lp);
-					osc.start(st);
-					osc.stop(st + stepSec + 0.085);
-				});
-			});
-		},
-		[ensureMasterChain, getOrUnlockAudioContext, runWithContext]
-	);
-
 	const setSfxLevel = useCallback(
 		(next: SfxLevel) => {
 			sfxLevelRef.current = next;
 			enabledRef.current = next !== 'off';
 			setSfxLevelState(next);
 			applySfxTargetGain(next, 0.06);
-			const cue = SFX_LEVEL_CUE[next];
-			playToggleCue(cue.notes, cue.wave, cue.gain, cue.step);
+			const ctx = getOrUnlockAudioContext();
+			const gainScale = next === 'low' ? SFX_LOW_GAIN_SCALE : next === 'off' ? 0.45 : 1;
+			runWithContext(ctx, true, (activeCtx) => {
+				playUiSample(activeCtx, 'toggle', gainScale, SFX_LEVEL_PITCH[next], true);
+			});
 		},
-		[applySfxTargetGain, playToggleCue]
+		[applySfxTargetGain, getOrUnlockAudioContext, playUiSample, runWithContext]
 	);
 
 	const setSoundEnabled = useCallback(
@@ -1268,8 +1221,8 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 			}
 
 			clearPendingHover();
-			const meta = resolveHoverTargetMeta(target);
-			if (!meta) return;
+			const chessPiece = resolveHoverChessPiece(target);
+			if (!chessPiece) return;
 
 			pendingHoverTarget = target;
 			hoverTimerId = window.setTimeout(() => {
@@ -1280,10 +1233,10 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 					return;
 				}
 				// Re-resolve at fire time in case piece / state changed cleanly before dwell expired
-				const freshMeta = resolveHoverTargetMeta(target);
+				const freshPiece = resolveHoverChessPiece(target);
 				pendingHoverTarget = null;
-				if (freshMeta) {
-					playHoverForMeta(freshMeta, target);
+				if (freshPiece) {
+					playChessPieceHover(freshPiece, target);
 				}
 			}, HOVER_DWELL_MS);
 		};
@@ -1365,7 +1318,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 			document.removeEventListener('mouseout', handleMouseOut, true);
 			document.removeEventListener('click', handleDocumentClick, true);
 		};
-	}, [getOrUnlockAudioContext, playClick, playHoverForMeta, playPreset]);
+	}, [getOrUnlockAudioContext, playChessPieceHover, playClick, playPreset]);
 
 	const fetchBgmBytes = useCallback((): Promise<ArrayBuffer | null> => {
 		if (typeof window === 'undefined') return Promise.resolve(null);
@@ -1630,26 +1583,22 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 		(next: BgmLevel) => {
 			bgmLevelRef.current = next;
 			setBgmLevelState(next);
+			const ctx = getOrUnlockAudioContext();
 			if (enabledRef.current) {
-				const cue = BGM_LEVEL_SFX[next];
-				playToggleCue(
-					cue.notes,
-					'sine',
-					cue.gain * getSfxGainForLevel(sfxLevelRef.current),
-					cue.step
-				);
+				runWithContext(ctx, true, (activeCtx) => {
+					playUiSample(activeCtx, 'toggle', 1, BGM_LEVEL_PITCH[next]);
+				});
 			}
 			if (next !== 'off') {
-				applyBgmTargetGain(next, bgmFocusAttenuatedRef.current, 0.22);
-				const ctx = getOrUnlockAudioContext();
+				applyBgmTargetGain(next, bgmFocusAttenuatedRef.current, 0.28);
 				if (ctx && !bgmDuckedRef.current && isPageActiveForeground()) {
 					startBgmPlayback(450, ctx);
 				}
 			} else {
-				stopBgmNow(false, 180);
+				stopBgmNow(false, 340);
 			}
 		},
-		[applyBgmTargetGain, getOrUnlockAudioContext, playToggleCue, startBgmPlayback, stopBgmNow]
+		[applyBgmTargetGain, getOrUnlockAudioContext, playUiSample, runWithContext, startBgmPlayback, stopBgmNow]
 	);
 
 	const setBgmEnabled = useCallback(
@@ -1672,7 +1621,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 		(attenuated: boolean) => {
 			if (bgmFocusAttenuatedRef.current === attenuated) return;
 			bgmFocusAttenuatedRef.current = attenuated;
-			applyBgmTargetGain(bgmLevelRef.current, attenuated, 0.32);
+			applyBgmTargetGain(bgmLevelRef.current, attenuated, 0.38);
 		},
 		[applyBgmTargetGain]
 	);
@@ -1682,18 +1631,15 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 			setUnlockDismissed(true);
 			const ctx = getOrUnlockAudioContext();
 			if (withChime && enabledRef.current) {
-				playToggleCue(
-					[523.25, 659.25, 783.99],
-					'triangle',
-					0.085 * getSfxGainForLevel(sfxLevelRef.current),
-					0.048
-				);
+				runWithContext(ctx, true, (activeCtx) => {
+					playUiSample(activeCtx, 'social', 0.75);
+				});
 			}
 			if (ctx && bgmLevelRef.current !== 'off' && !bgmDuckedRef.current && isPageActiveForeground()) {
 				startBgmPlayback(450, ctx);
 			}
 		},
-		[getOrUnlockAudioContext, playToggleCue, startBgmPlayback]
+		[getOrUnlockAudioContext, playUiSample, runWithContext, startBgmPlayback]
 	);
 
 	const muteAllAudio = useCallback(() => {
@@ -1703,13 +1649,13 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 		setSfxLevelState('off');
 		bgmLevelRef.current = 'off';
 		setBgmLevelState('off');
-		stopBgmNow(false, 120);
+		stopBgmNow(false, 220);
 	}, [stopBgmNow]);
 
 	// Sync BGM strictly via Web Audio API (no OS media notification) and ONLY while page is visible & focused
 	useEffect(() => {
 		if (!bgmEnabled || bgmDucked) {
-			stopBgmNow(false, 180);
+			stopBgmNow(false, 340);
 			return;
 		}
 

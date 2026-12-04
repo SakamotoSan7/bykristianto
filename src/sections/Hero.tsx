@@ -33,22 +33,29 @@ const Hero = () => {
 				prevIdx: prev.activeIdx,
 				activeIdx: (prev.activeIdx + 1) % words.length,
 			}));
-		}, 2400);
+		}, 3400);
 
 		return () => window.clearInterval(intervalId);
 	}, [words.length]);
 
 	useGSAP(
 		() => {
+			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+			// Motion weight hierarchy (Lesson 02): heavy headline -> mid cards -> snappy pills
 			gsap.fromTo(
-				'.ds-hero-stagger',
-				{ y: 12 },
-				{
-					y: 0,
-					stagger: 0.06,
-					duration: 0.4,
-					ease: 'power2.out',
-				}
+				'.ds-hero-heavy',
+				{ y: 18, opacity: 0 },
+				{ y: 0, opacity: 1, duration: 0.54, ease: 'expo.out' }
+			);
+			gsap.fromTo(
+				'.ds-hero-mid',
+				{ y: 12, opacity: 0 },
+				{ y: 0, opacity: 1, stagger: 0.06, duration: 0.42, delay: 0.08, ease: 'expo.out' }
+			);
+			gsap.fromTo(
+				'.ds-hero-light',
+				{ y: 8, opacity: 0 },
+				{ y: 0, opacity: 1, stagger: 0.04, duration: 0.3, delay: 0.14, ease: 'expo.out' }
 			);
 		},
 		{ scope: heroRef }
@@ -82,7 +89,7 @@ const Hero = () => {
 					{/* Left 7 Cols: Editorial Positioning & Metrics */}
 					<div data-hero-copy className='lg:col-span-7 min-w-0 flex flex-col gap-5'>
 						{/* Calm Editorial Status Tag */}
-						<div className='ds-hero-stagger self-start w-fit max-w-full inline-flex items-center gap-2 rounded border border-[#050505]/30 bg-[#FCF0D3]/90 px-3 py-1 text-[11px] sm:text-xs font-mono font-extrabold text-[#050505] select-none'>
+						<div className='ds-hero-light self-start w-fit max-w-full inline-flex items-center gap-2 rounded border border-[#050505]/30 bg-[#FCF0D3]/90 px-3 py-1 text-[11px] sm:text-xs font-mono font-extrabold text-[#050505] select-none'>
 							<span className='size-2 shrink-0 rounded-full bg-[#5CE62E] border border-[#050505]' />
 							<span className='leading-snug'>
 								{t({
@@ -93,7 +100,7 @@ const Hero = () => {
 						</div>
 
 						{/* Display Headline + Layout-Locked Rotating Canary Pill */}
-						<h1 className='ds-hero-stagger font-display font-black text-[30px] sm:text-[42px] lg:text-[44px] xl:text-[50px] leading-[1.1] text-[#050505]'>
+						<h1 className='ds-hero-heavy font-display font-black text-[30px] sm:text-[42px] lg:text-[44px] xl:text-[50px] leading-[1.1] text-[#050505]'>
 							<span className='flex flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-1.5 mb-1'>
 								<span className='whitespace-nowrap'>
 									{t({ en: 'Creating', id: 'Merancang' })}
@@ -145,7 +152,7 @@ const Hero = () => {
 						</h1>
 
 						{/* Concise Positioning Copy */}
-						<p className='ds-hero-stagger text-base sm:text-lg text-[#2C313A] leading-relaxed max-w-xl font-medium'>
+						<p className='ds-hero-mid text-base sm:text-lg text-[#2C313A] leading-relaxed max-w-xl font-medium'>
 							{t({
 								en: 'Cum Laude TV & Film graduate producing story-driven explainers, 9:16 reels, code-driven motion graphics, and interactive web builds.',
 								id: 'Lulusan Cum Laude Televisi & Film yang memproduksi video explainer, reels 9:16, motion berbasis kode, serta website interaktif.',
@@ -153,7 +160,7 @@ const Hero = () => {
 						</p>
 
 						{/* Clear CTA Hierarchy: 1 Primary Vermilion Action + 1 Calm Secondary Action */}
-						<div className='ds-hero-stagger flex flex-wrap items-center gap-3.5 pt-1'>
+						<div className='ds-hero-light flex flex-wrap items-center gap-3.5 pt-1'>
 							<button
 								type='button'
 								data-sfx='keycap'
@@ -180,7 +187,7 @@ const Hero = () => {
 						</div>
 
 						{/* Clean De-boxed Archival Spec Strip */}
-						<div className='ds-hero-stagger pt-5 mt-1 border-t-2 border-dashed border-[#050505]/20 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5 max-w-2xl select-none'>
+						<div className='ds-hero-light pt-5 mt-1 border-t-2 border-dashed border-[#050505]/20 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5 max-w-2xl select-none'>
 							{[
 								{
 									val: t({ en: '14 Videos', id: '14 Video' }),
@@ -221,13 +228,13 @@ const Hero = () => {
 						/>
 						<div
 							data-hero-card
-							className='ds-hero-stagger w-full max-w-sm lg:mb-14 xl:mb-10 ds-os-window rounded-md overflow-hidden bg-[#FCF0D3]'
+							className='ds-hero-mid w-full max-w-sm lg:mb-14 xl:mb-10 ds-os-window rounded-md overflow-hidden bg-[#FCF0D3]'
 						>
 							<div className='flex items-center justify-between gap-2 px-3 py-1.5 bg-[#FFD426] border-b-[3px] border-[#050505]'>
 								<div className='flex items-center gap-2 min-w-0 flex-1'>
 									<span className='size-3 rounded-full bg-[#FD6141] border-2 border-[#050505] shrink-0' />
 									<span className='font-mono text-[11px] font-black text-[#050505] uppercase truncate'>
-										PATCH_CORDS.PHYSICS
+										STUDIO PATCH BAY
 									</span>
 									<div className='flex-1 h-2.5 ds-titlebar-grips' aria-hidden='true' />
 								</div>

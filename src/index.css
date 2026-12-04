@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+:root {
+	--ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @theme {
 	/* Typography */
 	--font-display: 'Onest', system-ui, -apple-system, sans-serif;
@@ -126,35 +130,35 @@
 	background-size: 48px 48px, 48px 48px, 100% 100%;
 }
 
-/* Substrate 6: Brick-Red Cutting Mat (#C5432F) */
-.substrate-rust-mat {
-	background-color: #c5432f;
-	background-image:
-		linear-gradient(to right, rgba(255, 204, 194, 0.26) 1px, transparent 1px),
-		linear-gradient(to bottom, rgba(255, 204, 194, 0.26) 1px, transparent 1px),
-		radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.05) 0%, rgba(90, 18, 10, 0.25) 100%);
-	background-size: 48px 48px, 48px 48px, 100% 100%;
-}
-
 /* Substrate 6b: Prussian-Charcoal Studio Slate (#1A2636) for calm high-contrast editorial mats */
 .substrate-studio-slate {
-	background-color: #1a2636;
+	background-color: #16202e;
 	background-image:
-		linear-gradient(to right, rgba(246, 237, 214, 0.08) 1px, transparent 1px),
-		linear-gradient(to bottom, rgba(246, 237, 214, 0.08) 1px, transparent 1px),
-		radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.04) 0%, rgba(10, 16, 24, 0.35) 100%);
-	background-size: 48px 48px, 48px 48px, 100% 100%;
+		linear-gradient(to right, rgba(246, 237, 214, 0.07) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(246, 237, 214, 0.07) 1px, transparent 1px),
+		radial-gradient(ellipse at 25% 20%, rgba(56, 134, 192, 0.16) 0%, transparent 55%),
+		radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.04) 0%, rgba(10, 16, 24, 0.42) 100%);
+	background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
 }
 
-/* Substrate 7: Variant A Carbon End-Card Dark (#121212) + 16mm dust specks */
+/* Substrate 7: Lifted Darkroom Carbon (#0E1117) + subtle filmic radial depth & dust specks */
 .substrate-carbon {
-	background-color: #121212;
+	background-color: #0e1117;
 	background-image:
-		radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 0),
-		radial-gradient(rgba(245, 245, 245, 0.14) 1.5px, transparent 0),
-		radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
-	background-size: 97px 97px, 143px 143px, 61px 61px;
-	background-position: 12px 18px, 48px 80px, 7px 37px;
+		radial-gradient(circle at 22% 28%, rgba(56, 134, 192, 0.14) 0%, transparent 48%),
+		radial-gradient(ellipse at 78% 72%, rgba(253, 97, 65, 0.07) 0%, transparent 52%),
+		radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 0),
+		radial-gradient(rgba(245, 245, 245, 0.12) 1.5px, transparent 0),
+		radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0);
+	background-size: 100% 100%, 100% 100%, 97px 97px, 143px 143px, 61px 61px;
+	background-position: 0 0, 0 0, 12px 18px, 48px 80px, 7px 37px;
+}
+
+/* Subtle Monochrome Anti-Banding Film Grain Overlay (Lesson 02) */
+.ds-film-grain {
+	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+	opacity: 0.038;
+	pointer-events: none;
 }
 
 /* Style A / D Ligne-Claire Panel Frame + Hard Solid #050505 Offset Shadow */
@@ -203,26 +207,6 @@ button.ds-panel-paper:hover {
 		transparent 1.5px,
 		transparent 4.5px
 	);
-}
-
-/* Stepped 2-frame/on-twos playful sticker rock (no smooth continuous mush) */
-@keyframes dsSteppedRock {
-	0%,
-	33% {
-		transform: rotate(-5deg) scale(1);
-	}
-	34%,
-	66% {
-		transform: rotate(3deg) scale(1.04);
-	}
-	67%,
-	100% {
-		transform: rotate(-2deg) scale(0.99);
-	}
-}
-
-.ds-sticker-stepped {
-	animation: dsSteppedRock 0.6s steps(1, end) infinite;
 }
 
 /* Signature 8-frame VHS Tracking Glitch Flash (270ms tribute) */
@@ -292,11 +276,40 @@ button.ds-panel-paper:hover {
 }
 
 .ds-pill-in {
-	animation: dsPillIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+	animation: dsPillIn 420ms var(--ease-expo-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
 }
 
 .ds-pill-out {
-	animation: dsPillOut 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+	animation: dsPillOut 360ms var(--ease-expo-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+/* 0%-Overshoot Expo-Out Entrances (Video Production Mastery Lesson 02) */
+@keyframes dsModalBackdropIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes dsModalPanelIn {
+	from {
+		opacity: 0;
+		transform: translate3d(0, 14px, 0) scale(0.985);
+	}
+	to {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+}
+
+.ds-modal-backdrop-in {
+	animation: dsModalBackdropIn 180ms ease-out both;
+}
+
+.ds-modal-panel-in {
+	animation: dsModalPanelIn 380ms var(--ease-expo-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
 }
 
 /* Visual Diff Studio live motion utilities (compositor-friendly) */
@@ -352,8 +365,9 @@ button.ds-panel-paper:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.ds-sticker-stepped,
 	.ds-pill-in,
+	.ds-modal-backdrop-in,
+	.ds-modal-panel-in,
 	.ds-vu-bar,
 	.ds-vinyl-spin,
 	.ds-heart-beat {
@@ -416,11 +430,6 @@ button.ds-panel-paper:hover {
 		padding-bottom: calc(5px - var(--nav-p, 0) * 1px);
 		font-size: calc(11px - var(--nav-p, 0) * 0.5px);
 	}
-	.ds-header-starburst {
-		width: calc(58px - var(--nav-p, 0) * 14px);
-		height: calc(58px - var(--nav-p, 0) * 14px);
-		margin-block: calc(0px - var(--nav-p, 0) * 3px);
-	}
 	.ds-header-cta {
 		padding-top: calc(7px - var(--nav-p, 0) * 2px);
 		padding-bottom: calc(7px - var(--nav-p, 0) * 2px);
@@ -444,11 +453,6 @@ button.ds-panel-paper:hover {
 	}
 	.ds-header-link {
 		font-size: calc(12px - var(--nav-p, 0) * 0.5px);
-	}
-	.ds-header-starburst {
-		width: calc(64px - var(--nav-p, 0) * 16px);
-		height: calc(64px - var(--nav-p, 0) * 16px);
-		margin-block: calc(0px - var(--nav-p, 0) * 3px);
 	}
 	.ds-header-cta {
 		padding-top: calc(8px - var(--nav-p, 0) * 2.5px);

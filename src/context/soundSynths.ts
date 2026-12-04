@@ -206,80 +206,6 @@ export function emitChessPieceHover(
 	}
 }
 
-export type HoverKind =
-	| 'nav'
-	| 'keycap'
-	| 'cassette'
-	| 'switch'
-	| 'paper'
-	| 'shutter'
-	| 'bell'
-	| 'copy'
-	| 'portal'
-	| 'close'
-	| 'chess-tab'
-	| 'sfx-tab'
-	| 'vhs-glitch'
-	| 'default';
-
-/**
- * Whisper-soft dwell hover timbre matched to each button role.
- */
-export function emitButtonHoverVoice(
-	ctx: AudioContext,
-	out: AudioNode,
-	noiseBuf: AudioBuffer,
-	at: number,
-	kind: HoverKind
-): void {
-	switch (kind) {
-		case 'nav':
-			emitTone(ctx, out, { at, freq: 465, endFreq: 530, dur: 0.042, gain: 0.014, wave: 'sine', lpFreq: 1450 });
-			break;
-		case 'keycap':
-			emitTone(ctx, out, { at, freq: 225, endFreq: 165, dur: 0.046, gain: 0.017, wave: 'triangle', lpFreq: 1100 });
-			break;
-		case 'cassette':
-			emitTone(ctx, out, { at, freq: 195, endFreq: 248, dur: 0.046, gain: 0.017, wave: 'triangle', lpFreq: 1050 });
-			emitNoise(ctx, out, noiseBuf, { at, centerFreq: 1120, q: 1.5, dur: 0.02, gain: 0.007 });
-			break;
-		case 'switch':
-			emitTone(ctx, out, { at, freq: 590, endFreq: 675, dur: 0.032, gain: 0.012, wave: 'sine', lpFreq: 1650 });
-			break;
-		case 'paper':
-			emitTone(ctx, out, { at, freq: 365, endFreq: 310, dur: 0.038, gain: 0.014, wave: 'sine', lpFreq: 1350 });
-			emitNoise(ctx, out, noiseBuf, { at, centerFreq: 1050, q: 1.1, dur: 0.024, gain: 0.007 });
-			break;
-		case 'shutter':
-			emitTone(ctx, out, { at, freq: 520, endFreq: 380, dur: 0.034, gain: 0.013, wave: 'triangle', lpFreq: 1550 });
-			break;
-		case 'bell':
-			emitTone(ctx, out, { at, freq: 740, dur: 0.06, gain: 0.01, wave: 'sine', lpFreq: 1900 });
-			break;
-		case 'copy':
-			emitTone(ctx, out, { at, freq: 560, endFreq: 645, dur: 0.034, gain: 0.012, wave: 'sine', lpFreq: 1650 });
-			break;
-		case 'portal':
-			emitTone(ctx, out, { at, freq: 520, endFreq: 650, dur: 0.048, gain: 0.012, wave: 'sine', lpFreq: 1750 });
-			break;
-		case 'close':
-			emitTone(ctx, out, { at, freq: 325, endFreq: 235, dur: 0.04, gain: 0.012, wave: 'sine', lpFreq: 1150 });
-			break;
-		case 'chess-tab':
-			emitChessPieceHover(ctx, out, noiseBuf, at, 'n');
-			break;
-		case 'sfx-tab':
-			emitTone(ctx, out, { at, freq: 295, endFreq: 390, dur: 0.046, gain: 0.015, wave: 'triangle', lpFreq: 1350 });
-			break;
-		case 'vhs-glitch':
-			emitTone(ctx, out, { at, freq: 210, endFreq: 185, dur: 0.056, gain: 0.015, wave: 'triangle', lpFreq: 980 });
-			break;
-		default:
-			emitTone(ctx, out, { at, freq: 395, endFreq: 445, dur: 0.038, gain: 0.013, wave: 'sine', lpFreq: 1380 });
-			break;
-	}
-}
-
 interface SequenceNote {
 	offset: number;
 	freq: number;
@@ -427,85 +353,9 @@ export function emitUiPreset(
 	presetId: SoundPresetId
 ): void {
 	switch (presetId) {
-		case 'nav':
-			emitTone(ctx, out, { at: t0, freq: 420, endFreq: 590, dur: 0.052, gain: 0.11, wave: 'sine', lpFreq: 2100 });
-			emitNoise(ctx, out, noiseBuf, { at: t0, centerFreq: 1650, q: 1.5, dur: 0.024, gain: 0.032 });
-			break;
-
-		case 'keycap':
-			emitTone(ctx, out, { at: t0, freq: 165, endFreq: 72, dur: 0.065, gain: 0.2, wave: 'sine', lpFreq: 1200, attack: 0.004 });
-			emitTone(ctx, out, { at: t0, freq: 330, endFreq: 144, dur: 0.058, gain: 0.072, wave: 'triangle', lpFreq: 1800, attack: 0.004 });
-			emitTone(ctx, out, { at: t0, freq: 1320, endFreq: 580, dur: 0.028, gain: 0.115, wave: 'triangle', lpFreq: 2500, attack: 0.003 });
-			break;
-
-		case 'bubble':
-			emitTone(ctx, out, { at: t0, freq: 270, endFreq: 720, dur: 0.105, gain: 0.18, wave: 'sine', lpFreq: 2400, attack: 0.012 });
-			break;
-
-		case 'paper':
-			emitTone(ctx, out, { at: t0, freq: 580, endFreq: 330, dur: 0.042, gain: 0.155, wave: 'triangle', lpFreq: 1750, attack: 0.004 });
-			emitTone(ctx, out, { at: t0, freq: 310, endFreq: 185, dur: 0.046, gain: 0.115, wave: 'sine', lpFreq: 1500, attack: 0.004 });
-			emitNoise(ctx, out, noiseBuf, { at: t0, centerFreq: 1050, q: 1.0, dur: 0.034, gain: 0.05 });
-			break;
-
-		case 'switch':
-			emitTone(ctx, out, { at: t0, freq: 440, endFreq: 640, dur: 0.048, gain: 0.155, wave: 'sine', lpFreq: 1850, attack: 0.004 });
-			emitTone(ctx, out, { at: t0, freq: 880, endFreq: 960, dur: 0.034, gain: 0.048, wave: 'sine', lpFreq: 2100, attack: 0.003 });
-			emitTone(ctx, out, { at: t0, freq: 220, endFreq: 140, dur: 0.032, gain: 0.105, wave: 'sine', lpFreq: 1200, attack: 0.003 });
-			break;
-
-		case 'shutter':
-			emitNoise(ctx, out, noiseBuf, { at: t0, centerFreq: 2350, q: 1.7, dur: 0.024, gain: 0.072 });
-			emitTone(ctx, out, { at: t0 + 0.004, freq: 480, endFreq: 210, dur: 0.042, gain: 0.125, wave: 'triangle', lpFreq: 2200, attack: 0.003 });
-			emitNoise(ctx, out, noiseBuf, { at: t0 + 0.026, centerFreq: 1750, q: 1.8, dur: 0.022, gain: 0.058 });
-			break;
-
-		case 'copy':
-			emitTone(ctx, out, { at: t0, freq: 659.25, dur: 0.058, gain: 0.1, wave: 'sine', lpFreq: 2400 });
-			emitTone(ctx, out, { at: t0 + 0.048, freq: 880.0, dur: 0.11, gain: 0.11, wave: 'triangle', lpFreq: 2600 });
-			break;
-
-		case 'portal':
-			emitTone(ctx, out, { at: t0, freq: 493.88, dur: 0.08, gain: 0.09, wave: 'sine', lpFreq: 2400 });
-			emitTone(ctx, out, { at: t0 + 0.046, freq: 739.99, dur: 0.14, gain: 0.095, wave: 'triangle', lpFreq: 2600 });
-			break;
-
-		case 'close':
-			emitTone(ctx, out, { at: t0, freq: 410, endFreq: 205, dur: 0.058, gain: 0.13, wave: 'sine', lpFreq: 1650, attack: 0.004 });
-			emitNoise(ctx, out, noiseBuf, { at: t0, centerFreq: 980, q: 1.3, dur: 0.026, gain: 0.036 });
-			break;
-
-		case 'chessTab':
-			emitTone(ctx, out, { at: t0, freq: 380, endFreq: 220, dur: 0.042, gain: 0.12, wave: 'triangle', lpFreq: 1700, attack: 0.004 });
-			emitTone(ctx, out, { at: t0 + 0.052, freq: 320, endFreq: 165, dur: 0.068, gain: 0.15, wave: 'triangle', lpFreq: 1650, attack: 0.004 });
-			emitTone(ctx, out, { at: t0 + 0.065, freq: 659.25, dur: 0.16, gain: 0.075, wave: 'sine', lpFreq: 2400 });
-			break;
-
-		case 'sfxTab':
-			emitTone(ctx, out, { at: t0, freq: 210, endFreq: 88, dur: 0.078, gain: 0.16, wave: 'sine', lpFreq: 1400, attack: 0.004 });
-			emitTone(ctx, out, { at: t0 + 0.025, freq: 523.25, endFreq: 783.99, dur: 0.095, gain: 0.095, wave: 'triangle', lpFreq: 2400 });
-			break;
-
 		case 'retroFail':
 			emitTone(ctx, out, { at: t0, freq: 311.13, endFreq: 293.66, dur: 0.12, gain: 0.105, wave: 'triangle', lpFreq: 1650 });
 			emitTone(ctx, out, { at: t0 + 0.105, freq: 220.0, endFreq: 185.0, dur: 0.22, gain: 0.115, wave: 'triangle', lpFreq: 1400 });
-			break;
-
-		case 'bell':
-			emitTone(ctx, out, { at: t0, freq: 783.99, dur: 0.42, gain: 0.135, wave: 'sine', lpFreq: 2400, attack: 0.005 });
-			emitTone(ctx, out, { at: t0, freq: 1567.98, dur: 0.22, gain: 0.042, wave: 'sine', lpFreq: 2600, attack: 0.005 });
-			break;
-
-		case 'cassette':
-			emitTone(ctx, out, { at: t0, freq: 125, endFreq: 48, dur: 0.098, gain: 0.21, wave: 'sine', lpFreq: 950, attack: 0.004 });
-			emitTone(ctx, out, { at: t0, freq: 250, endFreq: 105, dur: 0.09, gain: 0.092, wave: 'triangle', lpFreq: 1350, attack: 0.004 });
-			emitTone(ctx, out, { at: t0 + 0.032, freq: 880, endFreq: 340, dur: 0.036, gain: 0.068, wave: 'triangle', lpFreq: 1900, attack: 0.003 });
-			break;
-
-		case 'chime':
-			[523.25, 659.25, 783.99].forEach((freq, i) => {
-				emitTone(ctx, out, { at: t0 + i * 0.055, freq, dur: 0.28, gain: 0.115, wave: 'sine', lpFreq: 2400 });
-			});
 			break;
 
 		case 'twang': {
@@ -666,10 +516,7 @@ export function emitUiPreset(
 			emitChessOutcomeStinger(ctx, out, t0, 'draw_stalemate');
 			break;
 
-		case 'coin':
 		default:
-			emitTone(ctx, out, { at: t0, freq: 987.77, dur: 0.09, gain: 0.115, wave: 'triangle', lpFreq: 2600 });
-			emitTone(ctx, out, { at: t0 + 0.068, freq: 1318.51, dur: 0.24, gain: 0.115, wave: 'triangle', lpFreq: 2700 });
 			break;
 	}
 }

@@ -64,7 +64,7 @@ const ExperienceSection = () => {
 							<div className='flex items-center gap-2 min-w-0 flex-1'>
 								<span className='size-3.5 rounded-full bg-[#FD6141] border-2 border-[#050505] inline-block shrink-0' />
 								<span className='font-mono text-xs font-black text-[#050505] truncate'>
-									CREATOR_ID.JPG
+									{t({ en: 'EDITOR PROFILE', id: 'PROFIL EDITOR' })}
 								</span>
 								<div className='hidden sm:block flex-1 h-2.5 ds-titlebar-grips' aria-hidden='true' />
 							</div>

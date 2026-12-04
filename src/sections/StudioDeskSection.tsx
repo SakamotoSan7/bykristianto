@@ -192,6 +192,29 @@ const VISITOR_GOALS: VisitorGoalConfig[] = [
 	},
 ];
 
+const CRAFT_STANDARDS = [
+	{
+		code: '01',
+		title: { en: '2–3f J-Cut Flow', id: 'Alur J-Cut 2–3f' },
+		detail: { en: 'Audio leads every visual cut', id: 'Suara mendahului tiap cut gambar' },
+	},
+	{
+		code: '02',
+		title: { en: '-14 LUFS Vocal Pocket', id: 'Vocal Pocket -14 LUFS' },
+		detail: { en: 'Dynamic BGM clarity under VO', id: 'Ruang vokal jernih di atas BGM' },
+	},
+	{
+		code: '03',
+		title: { en: 'Real Recorded Foley', id: 'Foley Rekaman Nyata' },
+		detail: { en: 'Layered tactile SFX, zero synth slop', id: 'SFX berlapis tanpa bunyi robotik' },
+	},
+	{
+		code: '04',
+		title: { en: '4K Framing & Code', id: 'Framing 4K & Kode' },
+		detail: { en: 'Safe-zone layout & Premiere XML', id: 'Zona aman layar & XML Premiere rapi' },
+	},
+] as const;
+
 interface StudioDeskSectionProps {
 	onSelectServiceTrack?: (track: 'video' | 'website') => void;
 }
@@ -346,6 +369,38 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 								{t(activeGoal.secondaryCta.label)}
 							</a>
 						</div>
+					</div>
+				</div>
+
+				{/* Compact 4-Pillar Studio Craft Standards Strip */}
+				<div className='mt-7 rounded-md border-[2.5px] border-[#050505] bg-[#FCF0D3] p-4 sm:p-5 shadow-[4px_4px_0_#050505]'>
+					<div className='flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-dashed border-[#050505]/20'>
+						<span className='font-mono text-[11px] font-black uppercase tracking-wider text-[#050505]'>
+							{t({
+								en: 'STUDIO CRAFT STANDARDS · APPLIED ON EVERY CUT',
+								id: 'STANDAR PRODUKSI STUDIO · DITERAPKAN DI TIAP KARYA',
+							})}
+						</span>
+						<span className='font-mono text-[10.5px] font-bold text-[#3886C0]'>
+							{t({ en: 'Film Discipline + Tech', id: 'Disiplin Film + Teknologi' })}
+						</span>
+					</div>
+					<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
+						{CRAFT_STANDARDS.map((std) => (
+							<div key={std.code} className='flex items-start gap-2.5 min-w-0'>
+								<span className='font-mono text-[11px] font-black text-[#FD6141] pt-0.5 shrink-0 select-none'>
+									{std.code}
+								</span>
+								<div className='min-w-0'>
+									<p className='font-display font-black text-sm text-[#050505] leading-snug'>
+										{t(std.title)}
+									</p>
+									<p className='text-xs text-[#3B404C] leading-snug mt-0.5'>
+										{t(std.detail)}
+									</p>
+								</div>
+							</div>
+						))}
 					</div>
 				</div>
 			</div>

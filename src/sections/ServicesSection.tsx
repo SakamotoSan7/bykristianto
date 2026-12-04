@@ -62,7 +62,7 @@ const ServiceCard = ({
 			className={`rounded-md border-[3px] border-[#050505] bg-[#FCF0D3] shadow-[5px_5px_0_#050505] overflow-hidden flex flex-col justify-between transition-colors ${className}`}
 		>
 			<div>
-				{/* Ligne-Claire Archival Card Header Strip */}
+				{/* Clean Archival Card Header Strip (max 2 visual anchors) */}
 				<div className='flex items-center justify-between gap-2 px-4 py-2 border-b-[2.5px] border-[#050505] bg-[#F6EDD6]'>
 					<div className='flex items-center gap-2 shrink-0'>
 						<span
@@ -75,18 +75,13 @@ const ServiceCard = ({
 						</span>
 					</div>
 
-					<div className='flex-1 h-2 ds-titlebar-grips hidden sm:block' aria-hidden='true' />
-
-					<div className='flex items-center gap-1.5 shrink-0'>
-						{addonApplied && (
-							<span className='px-1.5 py-0.5 rounded-[2px] bg-[#5CE62E] border border-[#050505] font-mono text-[9.5px] font-black text-[#050505] select-none whitespace-nowrap'>
-								+ VIDEO
-							</span>
-						)}
-						<span className='px-1.5 py-0.5 rounded-[2px] bg-[#FFD426]/85 border border-[#050505]/70 font-mono text-[9.5px] font-black text-[#050505] uppercase select-none whitespace-nowrap'>
-							{t(pkg.stickerTag)}
-						</span>
-					</div>
+					<span
+						className={`px-2 py-0.5 rounded-[2px] border border-[#050505] font-mono text-[9.5px] font-black text-[#050505] uppercase select-none whitespace-nowrap ${
+							addonApplied ? 'bg-[#5CE62E]' : 'bg-[#FFD426]/85'
+						}`}
+					>
+						{addonApplied ? '+ VIDEO' : t(pkg.stickerTag)}
+					</span>
 				</div>
 
 				{/* Flush-Top Ligne-Claire Illustration Viewport */}

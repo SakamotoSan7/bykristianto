@@ -74,14 +74,14 @@ const VideoModal = ({
 
 	return (
 		<div
-			className='fixed inset-0 z-[150] flex items-center justify-center p-2.5 sm:p-6 bg-[#050505]/86 overflow-hidden overscroll-none'
+			className='ds-modal-backdrop-in fixed inset-0 z-[150] flex items-center justify-center p-2.5 sm:p-6 bg-[#050505]/86 overflow-hidden overscroll-none'
 			role='dialog'
 			aria-modal='true'
 			aria-labelledby='video-modal-title'
 			onClick={onClose}
 		>
 			<div
-				className='relative w-full max-w-6xl ds-os-window rounded-sm overflow-hidden max-h-[92dvh] flex flex-col my-auto'
+				className='ds-modal-panel-in relative w-full max-w-6xl ds-os-window rounded-sm overflow-hidden max-h-[92dvh] flex flex-col my-auto'
 				onClick={(e) => e.stopPropagation()}
 			>
 				{/* Style D Retro OS Screening Title Bar */}
@@ -135,9 +135,10 @@ const VideoModal = ({
 				{/* Screening Booth + Production Spec Sheet Body */}
 				<div className='flex flex-col lg:grid lg:grid-cols-12 min-h-0 flex-1 max-lg:overflow-y-auto max-lg:overscroll-contain'>
 					{/* Darkroom Screening Monitor */}
-					<div className='max-lg:shrink-0 lg:col-span-7 substrate-carbon p-4 sm:p-6 flex flex-col items-center justify-center min-h-[280px] sm:min-h-[360px] lg:min-h-0 border-b-[3.5px] lg:border-b-0 lg:border-r-[3.5px] border-[#050505]'>
+					<div className='relative max-lg:shrink-0 lg:col-span-7 substrate-carbon p-4 sm:p-6 flex flex-col items-center justify-center min-h-[280px] sm:min-h-[360px] lg:min-h-0 border-b-[3.5px] lg:border-b-0 lg:border-r-[3.5px] border-[#050505]'>
+						<div aria-hidden='true' className='absolute inset-0 ds-film-grain' />
 						<div
-							className={`relative w-full shrink-0 overflow-hidden rounded-sm border-[3px] border-[#FCF0D3] bg-black shadow-[6px_6px_0_#050505] ${
+							className={`relative z-10 w-full shrink-0 overflow-hidden rounded-md border border-white/15 bg-[#0B0E14] shadow-[0_18px_48px_rgba(0,0,0,0.65)] ${
 								isVertical
 									? 'max-w-[min(275px,64vw)] sm:max-w-[300px] lg:max-w-[min(330px,calc((92dvh-165px)*9/16))] aspect-[9/16]'
 									: 'aspect-video lg:max-w-[min(100%,calc((92dvh-165px)*16/9))]'

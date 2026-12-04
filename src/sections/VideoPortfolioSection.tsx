@@ -39,7 +39,11 @@ const VideoPortfolioSection = ({
 	const [ratioFilter, setRatioFilter] = useState<RatioFilter>('ALL');
 	const [langFilter, setLangFilter] = useState<LangFilter>('ALL');
 	const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('ALL');
+	const [showAllWorks, setShowAllWorks] = useState<boolean>(false);
 	const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
+
+	const isDefaultUnfiltered =
+		ratioFilter === 'ALL' && langFilter === 'ALL' && categoryFilter === 'ALL';
 
 	const filteredVideos = useMemo(() => {
 		return VIDEO_WORKS.filter((item) => {
@@ -50,27 +54,38 @@ const VideoPortfolioSection = ({
 		}).sort((a, b) => Number(a.badgeNumber) - Number(b.badgeNumber));
 	}, [ratioFilter, langFilter, categoryFilter]);
 
+	const visibleVideos = useMemo(() => {
+		if (!isDefaultUnfiltered || showAllWorks || filteredVideos.length <= 6) {
+			return filteredVideos;
+		}
+		const featuredFirst = [
+			...filteredVideos.filter((v) => v.featured),
+			...filteredVideos.filter((v) => !v.featured),
+		];
+		return featuredFirst.slice(0, 6);
+	}, [filteredVideos, isDefaultUnfiltered, showAllWorks]);
+
 	useEffect(() => {
 		gsap.registerPlugin(ScrollTrigger);
 		ScrollTrigger.refresh();
-	}, [filteredVideos.length]);
+	}, [visibleVideos.length]);
 
 	const activeIndex = useMemo(
-		() => filteredVideos.findIndex((v) => v.id === activeVideoId),
-		[filteredVideos, activeVideoId]
+		() => visibleVideos.findIndex((v) => v.id === activeVideoId),
+		[visibleVideos, activeVideoId]
 	);
 
-	const activeVideo = activeIndex >= 0 ? filteredVideos[activeIndex] : null;
+	const activeVideo = activeIndex >= 0 ? visibleVideos[activeIndex] : null;
 
 	const handlePrev = useCallback(() => {
-		if (activeIndex > 0) setActiveVideoId(filteredVideos[activeIndex - 1].id);
-	}, [activeIndex, filteredVideos]);
+		if (activeIndex > 0) setActiveVideoId(visibleVideos[activeIndex - 1].id);
+	}, [activeIndex, visibleVideos]);
 
 	const handleNext = useCallback(() => {
-		if (activeIndex >= 0 && activeIndex < filteredVideos.length - 1) {
-			setActiveVideoId(filteredVideos[activeIndex + 1].id);
+		if (activeIndex >= 0 && activeIndex < visibleVideos.length - 1) {
+			setActiveVideoId(visibleVideos[activeIndex + 1].id);
 		}
-	}, [activeIndex, filteredVideos]);
+	}, [activeIndex, visibleVideos]);
 
 	const categories: { value: CategoryFilter; label: { en: string; id: string } }[] = [
 		{ value: 'ALL', label: { en: 'All Styles', id: 'Semua Gaya' } },
@@ -186,7 +201,7 @@ const VideoPortfolioSection = ({
 						</div>
 
 						<span className='font-mono text-xs font-black text-[#050505] select-none'>
-							{filteredVideos.length} / {VIDEO_WORKS.length}{' '}
+							{visibleVideos.length} / {VIDEO_WORKS.length}{' '}
 							{t({ en: 'VIDEOS', id: 'VIDEO' })}
 						</span>
 					</div>
@@ -234,8 +249,9 @@ const VideoPortfolioSection = ({
 						</button>
 					</div>
 				) : (
+					<>
 					<div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7'>
-						{filteredVideos.map((video: VideoWork) => {
+						{visibleVideos.map((video: VideoWork) => {
 							const isVertical = video.aspectRatio === '9:16';
 							const headerTheme = CATEGORY_CHROME[video.category];
 
@@ -255,18 +271,19 @@ const VideoPortfolioSection = ({
 									}}
 									className='ds-panel-paper rounded-md overflow-hidden flex flex-col cursor-pointer group'
 								>
-									{/* Crisp Cream OS Header with Category Accent Edge & Dot */}
+									{/* Clean Editorial Card Header (max 2 visual anchors) */}
 									<div
-										className={`flex items-center gap-2 px-3.5 py-2 bg-[#F6EDD6] border-b-[2.5px] border-[#050505] border-l-[6px] ${headerTheme.accentBorder}`}
+										className={`flex items-center justify-between gap-2 px-3.5 py-2 bg-[#F6EDD6] border-b-[2.5px] border-[#050505] border-l-[6px] ${headerTheme.accentBorder}`}
 									>
-										<span
-											className={`size-2.5 rounded-full border border-[#050505] shrink-0 ${headerTheme.dot}`}
-											aria-hidden='true'
-										/>
-										<span className='font-mono text-[11px] font-black text-[#050505] truncate'>
-											{video.badgeNumber} · {video.style}
-										</span>
-										<div className='ds-titlebar-grips flex-1 h-2.5' aria-hidden='true' />
+										<div className='flex items-center gap-2 min-w-0'>
+											<span
+												className={`size-2.5 rounded-full border border-[#050505] shrink-0 ${headerTheme.dot}`}
+												aria-hidden='true'
+											/>
+											<span className='font-mono text-[11px] font-black text-[#050505] truncate'>
+												{video.badgeNumber} · {video.style}
+											</span>
+										</div>
 										<span className='px-1.5 py-0.5 rounded-[2px] bg-[#050505] font-mono text-[10px] font-black text-[#FFD426] leading-none shrink-0 select-none'>
 											{video.durationLabel}
 										</span>
@@ -275,7 +292,7 @@ const VideoPortfolioSection = ({
 									{/* Thumbnail Viewport */}
 									<div
 										className={`relative aspect-[16/10] w-full overflow-hidden border-b-[2.5px] border-[#050505] ${
-											isVertical ? 'bg-[#0C1018]' : 'bg-[#121212]'
+											isVertical ? 'bg-[#0B0E14]' : 'bg-[#0E1117]'
 										}`}
 									>
 										{isVertical ? (
@@ -286,40 +303,30 @@ const VideoPortfolioSection = ({
 													aria-hidden='true'
 													loading='lazy'
 													decoding='async'
-													className='absolute inset-0 w-full h-full object-cover blur-lg opacity-25 scale-110'
+													className='absolute inset-0 w-full h-full object-cover blur-xl opacity-30 scale-110'
 												/>
 												<div
 													className='absolute inset-0 bg-gradient-to-r from-[#050505]/70 via-transparent to-[#050505]/70 pointer-events-none'
 													aria-hidden='true'
 												/>
-												<div className='relative z-10 h-full w-full flex items-center justify-center py-2.5'>
-													<div className='relative h-full aspect-[9/16] rounded-[6px] overflow-hidden border-[2.5px] border-[#FFD426] bg-[#050505] shadow-[0_0_0_2px_#050505]'>
-														<span
-															className='pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 z-20 w-5 h-1 rounded-full bg-[#FFD426]/90 border border-[#050505]/70'
-															aria-hidden='true'
-														/>
+												<div className='relative z-10 h-full w-full flex items-center justify-center py-1.5'>
+													<div className='relative h-full aspect-[9/16] rounded-[10px] overflow-hidden border border-white/25 bg-[#0B0E14] shadow-[0_12px_28px_rgba(0,0,0,0.55)]'>
 														<img
 															src={video.thumbnailPath}
 															alt={`${video.style}: ${t(video.title)}`}
 															loading='lazy'
-															className='w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300'
+															className='w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]'
 														/>
 													</div>
 												</div>
 											</>
 										) : (
-											<>
-												<img
-													src={video.thumbnailPath}
-													alt={`${video.style}: ${t(video.title)}`}
-													loading='lazy'
-													className='w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300'
-												/>
-												<div
-													className='pointer-events-none absolute inset-1.5 border border-[#7DD3FC]/35'
-													aria-hidden='true'
-												/>
-											</>
+											<img
+												src={video.thumbnailPath}
+												alt={`${video.style}: ${t(video.title)}`}
+												loading='lazy'
+												className='w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]'
+											/>
 										)}
 
 										{/* Comic Center Play Trigger */}
@@ -381,6 +388,28 @@ const VideoPortfolioSection = ({
 							);
 						})}
 					</div>
+
+					{isDefaultUnfiltered && filteredVideos.length > 6 && (
+						<div className='mt-9 flex justify-center'>
+							<button
+								type='button'
+								data-sfx='keycap'
+								onClick={() => setShowAllWorks((prev) => !prev)}
+								className='px-6 py-3 rounded-md border-[2.5px] border-[#050505] bg-[#FFD426] hover:bg-[#FCF0D3] text-[#050505] font-display font-black text-sm sm:text-base shadow-[4px_4px_0_#050505] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none transition-all cursor-pointer'
+							>
+								{showAllWorks
+									? t({
+											en: 'Show Curated Top 6 ↑',
+											id: 'Tampilkan 6 Karya Pilihan ↑',
+										})
+									: t({
+											en: `Show All ${filteredVideos.length} Works (+${filteredVideos.length - 6} More) ↓`,
+											id: `Tampilkan Semua ${filteredVideos.length} Karya (+${filteredVideos.length - 6} Lainnya) ↓`,
+										})}
+							</button>
+						</div>
+					)}
+					</>
 				)}
 			</div>
 
@@ -393,7 +422,7 @@ const VideoPortfolioSection = ({
 						onPrev={handlePrev}
 						onNext={handleNext}
 						hasPrev={activeIndex > 0}
-						hasNext={activeIndex >= 0 && activeIndex < filteredVideos.length - 1}
+						hasNext={activeIndex >= 0 && activeIndex < visibleVideos.length - 1}
 						onRequestSimilarStyle={(styleLabel) => {
 							setActiveVideoId(null);
 							// Wait two animation frames so VideoModal unmounts and releases scroll lock cleanly before smooth-scrolling

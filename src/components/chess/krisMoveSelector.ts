@@ -326,25 +326,6 @@ function computeBonusFromFacts(
 }
 
 /**
- * Computes a small bounded centipawn preference (`[-28, +32] cp`) aligned with
- * `Sanakamoto-san`'s empirical middlegame/endgame tendencies so moves feel authentic
- * without distorting tier Elo calibration.
- */
-export function computeSanakamotoStyleBonusCp(
-	game: Chess,
-	uci: string,
-	moveDeepCp: number,
-	bestDeepCp: number,
-	tier: KrisTierId
-): number {
-	const verboseMoves = game.moves({ verbose: true });
-	const mv = verboseMoves.find((m) => `${m.from}${m.to}${m.promotion ?? ''}` === uci);
-	const fen = game.fen();
-	const facts = extractBoardFacts(game, fen);
-	return computeBonusFromFacts(game.board(), facts, mv, moveDeepCp, bestDeepCp, tier);
-}
-
-/**
  * Selects a move from Stockfish MultiPV search output at a fixed tier horizon using
  * `Sanakamoto-san` style bias and calibrated truncated-Gaussian human-perception noise (`1000` / `1500` / `1900`).
  */
