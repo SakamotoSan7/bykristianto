@@ -1009,129 +1009,94 @@ const BlueprintProcessSection = ({
 													const isDimmedBySeq =
 														Boolean(demoLitPadId) && !isLit && !isWrong && !isExpectedTarget;
 
-													const isLightCreamFace =
-														pad.faceHex === '#F6EDD6' || pad.faceHex === '#FFE7BF';
-
-													const socketClass = isLit
-														? 'border-[#FFFFFF]'
-														: isWrong
-															? 'border-[#FD6141]'
-															: isExpectedTarget
-																? 'border-[#FFD426]'
-																: 'border-[#2B3344]';
-
-													const lightbarClass = isLit
-														? isLightCreamFace
-															? 'bg-[#5CE62E]'
-															: 'bg-[#FFFFFF]'
-														: isWrong
-															? 'bg-[#FD6141]'
-															: isExpectedTarget
-																? 'bg-[#FFD426]'
-																: 'bg-[#050505]/25';
-
 													const buttonStateClass = isLit
-														? 'translate-y-[4px] ring-[3px] ring-[#FFFFFF] brightness-110'
+														? 'translate-y-[4px] border-[#FFFFFF]'
 														: isWrong
-															? 'translate-y-[3px] ring-[3px] ring-[#FD6141]'
+															? 'translate-y-[2px] border-[#050505]'
 															: isLockedInput
 																? isDimmedBySeq
-																	? 'opacity-35 grayscale-[40%]'
-																	: ''
-																: 'hover:-translate-y-[1px] active:translate-y-[4px]';
+																	? 'border-[#050505] opacity-35 grayscale-[40%]'
+																	: 'border-[#050505]'
+																: 'border-[#050505] hover:-translate-y-0.5 active:translate-y-[4px]';
 
 													const buttonBoxShadow = isLit
-														? `inset 0 2px 0 rgba(255,255,255,0.65), 0 1px 0 ${pad.wallHex}, 0 2px 0 #050505`
+														? `0 1px 0 #050505, 0 0 0 3px ${pad.faceHex}`
 														: isWrong
-															? `inset 0 2px 0 rgba(255,255,255,0.45), 0 2px 0 ${pad.wallHex}, 0 3px 0 #050505`
-															: `inset 0 2px 0 rgba(255,255,255,0.45), 0 5px 0 ${pad.wallHex}, 0 7px 0 #050505`;
+															? '0 2px 0 #050505, 0 0 0 3px #FD6141'
+															: isExpectedTarget
+																? '0 2px 0 #050505, 0 0 0 3px #FFD426'
+																: '0 5px 0 #050505';
 
 													return (
-														<div
+														<button
 															key={pad.id}
-															className={`rounded-[14px] bg-[#090B10] p-[4px] pb-[9px] border-2 transition-all duration-75 ${socketClass}`}
+															type='button'
+															data-sfx='custom'
+															data-hover-sfx='none'
+															aria-disabled={isLockedInput}
+															onPointerDown={() => triggerPad(pad.id)}
+															onKeyDown={(e) => {
+																if (e.key === 'Enter' || e.key === ' ') {
+																	e.preventDefault();
+																	triggerPad(pad.id);
+																}
+															}}
+															className={`group/pad relative w-full aspect-[4/3] rounded-[11px] border-[2.5px] overflow-hidden bg-[#0D1018] text-left select-none transition-all duration-100 ${
+																isLockedInput ? 'cursor-wait' : 'cursor-pointer'
+															} ${buttonStateClass}`}
+															style={{ boxShadow: buttonBoxShadow }}
 														>
-															<button
-																type='button'
-																data-sfx='custom'
-																data-hover-sfx='none'
-																aria-disabled={isLockedInput}
-																onPointerDown={() => triggerPad(pad.id)}
-																onKeyDown={(e) => {
-																	if (e.key === 'Enter' || e.key === ' ') {
-																		e.preventDefault();
-																		triggerPad(pad.id);
-																	}
-																}}
-																className={`group/pad w-full text-left rounded-[9px] border-2 border-[#050505] p-2 sm:p-2.5 flex flex-col justify-between transition-all duration-75 select-none ${
-																	pad.isDarkFace ? 'text-[#FFFFFF]' : 'text-[#050505]'
-																} ${
-																	isLockedInput ? 'cursor-wait' : 'cursor-pointer'
-																} ${buttonStateClass}`}
+															<img
+																src={pad.memeImg}
+																alt={pad.title}
+																loading='eager'
+																decoding='async'
+																draggable={false}
+																className={`w-full h-full object-cover object-center block pointer-events-none transition-transform duration-150 ${
+																	isLit ? 'scale-[1.07]' : 'group-hover/pad:scale-[1.07]'
+																}`}
+															/>
+															<div
+																className='absolute inset-0 flex flex-col justify-between p-2 sm:p-2.5'
 																style={{
-																	backgroundColor: pad.faceHex,
-																	boxShadow: buttonBoxShadow,
+																	backgroundImage:
+																		'linear-gradient(180deg, rgba(5,5,5,0.12) 0%, rgba(5,5,5,0.22) 42%, rgba(5,5,5,0.92) 100%)',
 																}}
 															>
-																{/* Top Physical Mechanical LED Lightbar */}
-																<div
-																	aria-hidden='true'
-																	className={`h-[5px] w-full rounded-full border border-[#050505] mb-1.5 sm:mb-2 transition-colors ${lightbarClass}`}
-																/>
-
-																{/* Adaptive Button Body: Key Badges + Compact Real-Meme Sticker + Bold Button Text */}
-																<div className='grid grid-cols-[1fr_auto] grid-rows-[auto_1fr] sm:grid-rows-[auto_auto] items-start sm:items-center gap-x-1.5 gap-y-1.5 sm:gap-x-2 sm:gap-y-0.5 lg:gap-x-1.5 xl:gap-x-2.5'>
-																	<div className='col-start-1 row-start-1 self-start flex items-center gap-1 flex-wrap'>
-																		<span
-																			className={`inline-flex items-center h-[18px] px-1.5 rounded-[4px] font-mono text-[9.5px] font-black leading-none ${
-																				isLit
-																					? 'bg-[#FFFFFF] text-[#050505] border border-[#050505]'
-																					: 'bg-[#050505] text-[#FFD426]'
-																			}`}
-																		>
-																			{pad.keyNum}
+																<div className='flex items-center justify-between gap-1'>
+																	<span
+																		className='inline-flex items-center px-2 py-0.5 rounded-full border-[1.5px] border-[#050505] font-mono text-[9.5px] font-black leading-none'
+																		style={{
+																			backgroundColor: pad.faceHex,
+																			color: pad.isDarkFace ? '#FFFFFF' : '#050505',
+																		}}
+																	>
+																		{pad.keyNum}
+																	</span>
+																	{isDemoLit && demoStepNum !== null ? (
+																		<span className='inline-flex items-center px-1.5 py-0.5 rounded-[4px] bg-[#FFD426] text-[#050505] border border-[#050505] font-mono text-[8.5px] font-black leading-none'>
+																			STEP {demoStepNum}
 																		</span>
-																		{isDemoLit && demoStepNum !== null ? (
-																			<span className='inline-flex items-center h-[18px] px-1.5 rounded-[4px] bg-[#FFD426] text-[#050505] border border-[#050505] font-mono text-[8.5px] font-black leading-none'>
-																				STEP {demoStepNum}
-																			</span>
-																		) : isWrong ? (
-																			<span className='inline-flex items-center h-[18px] px-1.5 rounded-[4px] bg-[#050505] text-[#FD6141] font-mono text-[8.5px] font-black leading-none'>
-																				✕ WRONG
-																			</span>
-																		) : isExpectedTarget ? (
-																			<span className='inline-flex items-center h-[18px] px-1.5 rounded-[4px] bg-[#FD6141] text-[#050505] border border-[#050505] font-mono text-[8.5px] font-black leading-none'>
-																				★ TARGET
-																			</span>
-																		) : null}
-																	</div>
-
-																	{/* Compact Real-Meme Sticker Badge */}
-																	<div className='col-start-2 row-start-1 sm:row-span-2 justify-self-end sm:self-center relative shrink-0 w-[52px] h-[38px] min-[390px]:w-[58px] min-[390px]:h-[42px] sm:w-[70px] sm:h-[52px] lg:w-[56px] lg:h-[44px] xl:w-[74px] xl:h-[56px] rounded-[6px] border-2 border-[#050505] bg-[#0B0E14] overflow-hidden shadow-[2px_2px_0_#050505]'>
-																		<img
-																			src={pad.memeImg}
-																			alt={pad.title}
-																			loading='eager'
-																			decoding='async'
-																			draggable={false}
-																			className={`w-full h-full object-cover object-center block pointer-events-none transition-transform duration-150 ${
-																				isLit ? 'scale-110' : 'group-hover/pad:scale-105'
-																			}`}
-																		/>
-																	</div>
-
-																	{/* Bold High-Contrast Button Typography */}
-																	<div className='col-span-2 sm:col-span-1 sm:col-start-1 row-start-2 self-end min-w-0 w-full'>
-																		<h4 className='font-display font-black text-[13px] min-[390px]:text-[14px] sm:text-[15.5px] lg:text-[13px] xl:text-[15.5px] leading-tight truncate'>
-																			{pad.title}
-																		</h4>
-																		<p className='font-mono text-[8.5px] min-[390px]:text-[9px] sm:text-[10px] lg:text-[8.5px] xl:text-[10px] tracking-tight xl:tracking-normal font-extrabold leading-tight truncate mt-0.5'>
-																			{t(pad.sub)}
-																		</p>
-																	</div>
+																	) : isWrong ? (
+																		<span className='inline-flex items-center px-1.5 py-0.5 rounded-[4px] bg-[#FD6141] text-[#FFFFFF] border border-[#050505] font-mono text-[8.5px] font-black leading-none'>
+																			✕ WRONG
+																		</span>
+																	) : isExpectedTarget ? (
+																		<span className='inline-flex items-center px-1.5 py-0.5 rounded-[4px] bg-[#5CE62E] text-[#050505] border border-[#050505] font-mono text-[8.5px] font-black leading-none'>
+																			★ TARGET
+																		</span>
+																	) : null}
 																</div>
-															</button>
-														</div>
+																<div className='min-w-0'>
+																	<h4 className='font-display font-black text-[13.5px] sm:text-[15px] leading-tight text-[#FFFFFF] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] truncate'>
+																		{pad.title}
+																	</h4>
+																	<p className='font-mono text-[9px] sm:text-[9.5px] font-bold leading-tight text-[#FFFFFF]/85 mt-0.5 truncate'>
+																		{t(pad.sub)}
+																	</p>
+																</div>
+															</div>
+														</button>
 													);
 												})}
 											</div>

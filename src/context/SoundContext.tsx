@@ -18,10 +18,8 @@ import {
 	type SoundPresetId,
 } from './useSound';
 import {
-	emitButtonHoverVoice,
 	emitChessOutcomeStinger,
 	emitChessPieceHover,
-	emitTone,
 	emitUiPreset,
 	type HoverKind,
 } from './soundSynths';
@@ -162,6 +160,43 @@ const MEME_SFX_FILES: Record<MemePadId, string> = {
 	god: '/audio/memes/god.mp3',
 };
 
+type UiSfxCategory = 'cta' | 'toggle' | 'media' | 'social';
+
+const UI_SFX_FILES: Record<UiSfxCategory, string> = {
+	cta: '/audio/ui/cta.mp3',
+	toggle: '/audio/ui/toggle.mp3',
+	media: '/audio/ui/media.mp3',
+	social: '/audio/ui/social.mp3',
+};
+
+const UI_SFX_SUBTLE_GAIN: Record<UiSfxCategory, number> = {
+	cta: 0.34,
+	toggle: 0.3,
+	media: 0.32,
+	social: 0.3,
+};
+
+const SILENT_UI_PRESETS: ReadonlySet<SoundPresetId> = new Set<SoundPresetId>([
+	'nav',
+	'portal',
+	'close',
+]);
+
+const PRESET_TO_UI_SFX: Partial<Record<SoundPresetId, UiSfxCategory>> = {
+	keycap: 'cta',
+	switch: 'toggle',
+	paper: 'toggle',
+	chessTab: 'toggle',
+	sfxTab: 'toggle',
+	bubble: 'toggle',
+	cassette: 'media',
+	shutter: 'media',
+	bell: 'social',
+	copy: 'social',
+	coin: 'social',
+	chime: 'social',
+};
+
 const isNavigationShortcutKey = (e: Event): boolean => {
 	if (!(e instanceof KeyboardEvent)) return false;
 	return (
@@ -229,6 +264,13 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 		Map<MemePadId, { source: AudioBufferSourceNode; gain: GainNode }>
 	>(new Map());
 	const memeRequestEpochMapRef = useRef<Map<MemePadId, number>>(new Map());
+	const uiSfxBytesPromiseMapRef = useRef<Map<UiSfxCategory, Promise<ArrayBuffer | null>>>(
+		new Map()
+	);
+	const uiSfxBufferMapRef = useRef<Map<UiSfxCategory, AudioBuffer>>(new Map());
+	const uiSfxDecodePromiseMapRef = useRef<Map<UiSfxCategory, Promise<AudioBuffer | null>>>(
+		new Map()
+	);
 
 	useEffect(() => {
 		sfxLevelRef.current = sfxLevel;
@@ -394,9 +436,112 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 		chain.sfxLevelGain.gain.linearRampToValueAtTime(target, now + rampSec);
 	}, []);
 
+	const fetchUiSfxBytes = useCallback((category: UiSfxCategory): Promise<ArrayBuffer | null> => {
+		if (typeof window === 'undefined') return Promise.resolve(null);
+		const existing = uiSfxBytesPromiseMapRef.current.get(category);
+		if (existing) return existing;
+
+		const pending = window
+			.fetch(UI_SFX_FILES[category])
+			.then((res) => {
+				if (!res.ok) {
+					uiSfxBytesPromiseMapRef.current.delete(category);
+					return null;
+				}
+				return res.arrayBuffer();
+			})
+			.catch(() => {
+				uiSfxBytesPromiseMapRef.current.delete(category);
+				return null;
+			});
+
+		uiSfxBytesPromiseMapRef.current.set(category, pending);
+		return pending;
+	}, []);
+
+	const ensureUiSfxDecoded = useCallback(
+		async (ctx: AudioContext, category: UiSfxCategory): Promise<AudioBuffer | null> => {
+			const cached = uiSfxBufferMapRef.current.get(category);
+			if (cached) return cached;
+
+			const inflight = uiSfxDecodePromiseMapRef.current.get(category);
+			if (inflight) return inflight;
+
+			const decoding = (async () => {
+				const raw = await fetchUiSfxBytes(category);
+				if (!raw) return null;
+				try {
+					const decoded = await ctx.decodeAudioData(raw.slice(0));
+					uiSfxBufferMapRef.current.set(category, decoded);
+					return decoded;
+				} catch {
+					return null;
+				} finally {
+					uiSfxDecodePromiseMapRef.current.delete(category);
+				}
+			})();
+
+			uiSfxDecodePromiseMapRef.current.set(category, decoding);
+			return decoding;
+		},
+		[fetchUiSfxBytes]
+	);
+
+	const triggerUiSfxVoice = useCallback(
+		(
+			activeCtx: AudioContext,
+			category: UiSfxCategory,
+			buffer: AudioBuffer,
+			volumeScale = 1
+		) => {
+			if (activeCtx.state !== 'running') return;
+			const t0 = activeCtx.currentTime;
+			const masterOut = getMasterDestination(activeCtx);
+			const src = activeCtx.createBufferSource();
+			const gain = activeCtx.createGain();
+			const clampedScale = Math.max(0.05, Math.min(1.5, volumeScale));
+			src.buffer = buffer;
+			gain.gain.setValueAtTime(UI_SFX_SUBTLE_GAIN[category] * clampedScale, t0);
+			src.connect(gain);
+			gain.connect(masterOut);
+			src.onended = () => {
+				try {
+					src.disconnect();
+					gain.disconnect();
+				} catch {
+					// Ignore disconnect errors
+				}
+			};
+			src.start(t0);
+		},
+		[getMasterDestination]
+	);
+
+	const playUiSample = useCallback(
+		(activeCtx: AudioContext, category: UiSfxCategory, volumeScale = 1) => {
+			const cached = uiSfxBufferMapRef.current.get(category);
+			if (cached) {
+				triggerUiSfxVoice(activeCtx, category, cached, volumeScale);
+				return;
+			}
+			void ensureUiSfxDecoded(activeCtx, category).then((decoded) => {
+				if (decoded) {
+					triggerUiSfxVoice(activeCtx, category, decoded, volumeScale);
+				}
+			});
+		},
+		[ensureUiSfxDecoded, triggerUiSfxVoice]
+	);
+
+	useEffect(() => {
+		(Object.keys(UI_SFX_FILES) as UiSfxCategory[]).forEach((cat) => {
+			void fetchUiSfxBytes(cat);
+		});
+	}, [fetchUiSfxBytes]);
+
 	const playHoverForMeta = useCallback(
 		(meta: HoverTargetMeta, targetEl?: HTMLElement | null) => {
-			if (!enabledRef.current) return;
+			if (!enabledRef.current || !meta.chessPiece) return;
 			const now = performance.now();
 			if (now - lastHoverAtRef.current < HOVER_GLOBAL_COOLDOWN_MS) return;
 			if (
@@ -418,18 +563,12 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 			const t0 = ctx.currentTime + 0.004;
 			const masterOut = getMasterDestination(ctx);
 			const noiseBuf = getNoiseBuffer(ctx);
-			if (meta.chessPiece) {
-				emitChessPieceHover(ctx, masterOut, noiseBuf, t0, meta.chessPiece);
-			} else {
-				emitButtonHoverVoice(ctx, masterOut, noiseBuf, t0, meta.kind);
-			}
+			emitChessPieceHover(ctx, masterOut, noiseBuf, t0, meta.chessPiece);
 		},
 		[getMasterDestination, getNoiseBuffer, getRunningContext]
 	);
 
-	const playHover = useCallback(() => {
-		playHoverForMeta({ kind: 'default' }, null);
-	}, [playHoverForMeta]);
+	const playHover = useCallback(() => {}, []);
 
 	const playClick = useCallback(() => {
 		if (!enabledRef.current) return;
@@ -439,20 +578,9 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 
 		const ctx = getOrUnlockAudioContext();
 		runWithContext(ctx, true, (activeCtx) => {
-			const t0 = activeCtx.currentTime;
-			const masterOut = getMasterDestination(activeCtx);
-			emitTone(activeCtx, masterOut, {
-				at: t0,
-				freq: 340,
-				endFreq: 510,
-				dur: 0.068,
-				gain: 0.088,
-				wave: 'triangle',
-				lpFreq: 2200,
-				attack: 0.005,
-			});
+			playUiSample(activeCtx, 'cta', 0.85);
 		});
-	}, [getMasterDestination, getOrUnlockAudioContext, runWithContext]);
+	}, [getOrUnlockAudioContext, playUiSample, runWithContext]);
 
 	const playPluck = useCallback(
 		(freq: number, fromPointerDown = false, strandIndex = 1) => {
@@ -523,9 +651,14 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 
 	const playPreset = useCallback(
 		(presetId: SoundPresetId, volumeScale = 1) => {
-			if (!enabledRef.current) return;
+			if (!enabledRef.current || SILENT_UI_PRESETS.has(presetId)) return;
+			const uiCategory = PRESET_TO_UI_SFX[presetId];
 			const ctx = getOrUnlockAudioContext();
 			runWithContext(ctx, true, (activeCtx) => {
+				if (uiCategory) {
+					playUiSample(activeCtx, uiCategory, volumeScale);
+					return;
+				}
 				const t0 = activeCtx.currentTime;
 				const rawOut = getMasterDestination(activeCtx);
 				let masterOut: AudioNode = rawOut;
@@ -539,7 +672,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 				emitUiPreset(activeCtx, masterOut, getNoiseBuffer(activeCtx), t0, presetId);
 			});
 		},
-		[getMasterDestination, getNoiseBuffer, getOrUnlockAudioContext, runWithContext]
+		[getMasterDestination, getNoiseBuffer, getOrUnlockAudioContext, playUiSample, runWithContext]
 	);
 
 	const playChessOutcome = useCallback(
@@ -1195,8 +1328,6 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 				return;
 			}
 			if (target.tagName === 'A') {
-				const href = target.getAttribute('href') ?? '';
-				playPreset(href.startsWith('http') ? 'portal' : 'nav', gainScale);
 				return;
 			}
 			playClick();
