@@ -16,7 +16,6 @@ import {
 
 const VideoModal = lazy(() => import('../components/VideoModal'));
 
-type RatioFilter = 'ALL' | VideoRatio;
 type LangFilter = 'ALL' | VideoLanguage;
 type CategoryFilter = 'ALL' | VideoCategory;
 
@@ -36,67 +35,84 @@ const VideoPortfolioSection = ({
 }: VideoPortfolioSectionProps) => {
 	const { t } = useLanguage();
 	const { soundEnabled, playPreset } = useSound();
-	const [ratioFilter, setRatioFilter] = useState<RatioFilter>('ALL');
+	const [activeFormat, setActiveFormat] = useState<VideoRatio>('9:16');
 	const [langFilter, setLangFilter] = useState<LangFilter>('ALL');
 	const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('ALL');
-	const [showAllWorks, setShowAllWorks] = useState<boolean>(false);
 	const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
 
-	const isDefaultUnfiltered =
-		ratioFilter === 'ALL' && langFilter === 'ALL' && categoryFilter === 'ALL';
+	const formatVideos = useMemo(() => {
+		return VIDEO_WORKS.filter((item) => item.aspectRatio === activeFormat).sort((a, b) => {
+			if (a.language !== b.language) return a.language === 'EN' ? -1 : 1;
+			return Number(a.badgeNumber) - Number(b.badgeNumber);
+		});
+	}, [activeFormat]);
+
+	const enCount = useMemo(
+		() => formatVideos.filter((v) => v.language === 'EN').length,
+		[formatVideos]
+	);
+	const idCount = useMemo(
+		() => formatVideos.filter((v) => v.language === 'ID').length,
+		[formatVideos]
+	);
 
 	const filteredVideos = useMemo(() => {
-		return VIDEO_WORKS.filter((item) => {
-			if (ratioFilter !== 'ALL' && item.aspectRatio !== ratioFilter) return false;
+		return formatVideos.filter((item) => {
 			if (langFilter !== 'ALL' && item.language !== langFilter) return false;
 			if (categoryFilter !== 'ALL' && item.category !== categoryFilter) return false;
 			return true;
-		}).sort((a, b) => Number(a.badgeNumber) - Number(b.badgeNumber));
-	}, [ratioFilter, langFilter, categoryFilter]);
-
-	const visibleVideos = useMemo(() => {
-		if (!isDefaultUnfiltered || showAllWorks || filteredVideos.length <= 6) {
-			return filteredVideos;
-		}
-		const featuredFirst = [
-			...filteredVideos.filter((v) => v.featured),
-			...filteredVideos.filter((v) => !v.featured),
-		];
-		return featuredFirst.slice(0, 6);
-	}, [filteredVideos, isDefaultUnfiltered, showAllWorks]);
+		});
+	}, [formatVideos, langFilter, categoryFilter]);
 
 	useEffect(() => {
 		gsap.registerPlugin(ScrollTrigger);
 		ScrollTrigger.refresh();
-	}, [visibleVideos.length]);
+	}, [filteredVideos.length]);
 
 	const activeIndex = useMemo(
-		() => visibleVideos.findIndex((v) => v.id === activeVideoId),
-		[visibleVideos, activeVideoId]
+		() => filteredVideos.findIndex((v) => v.id === activeVideoId),
+		[filteredVideos, activeVideoId]
 	);
 
-	const activeVideo = activeIndex >= 0 ? visibleVideos[activeIndex] : null;
+	const activeVideo = activeIndex >= 0 ? filteredVideos[activeIndex] : null;
 
 	const handlePrev = useCallback(() => {
-		if (activeIndex > 0) setActiveVideoId(visibleVideos[activeIndex - 1].id);
-	}, [activeIndex, visibleVideos]);
+		if (activeIndex > 0) setActiveVideoId(filteredVideos[activeIndex - 1].id);
+	}, [activeIndex, filteredVideos]);
 
 	const handleNext = useCallback(() => {
-		if (activeIndex >= 0 && activeIndex < visibleVideos.length - 1) {
-			setActiveVideoId(visibleVideos[activeIndex + 1].id);
+		if (activeIndex >= 0 && activeIndex < filteredVideos.length - 1) {
+			setActiveVideoId(filteredVideos[activeIndex + 1].id);
 		}
-	}, [activeIndex, visibleVideos]);
+	}, [activeIndex, filteredVideos]);
 
-	const categories: { value: CategoryFilter; label: { en: string; id: string } }[] = [
-		{ value: 'ALL', label: { en: 'All Styles', id: 'Semua Gaya' } },
-		{ value: 'editorial', label: { en: 'Editorial & Collage', id: 'Editorial & Kolase' } },
-		{ value: '3d-shader', label: { en: '3D & Shaders', id: '3D & Shader' } },
-		{ value: 'systems-data', label: { en: 'Data & Typography', id: 'Data & Tipografi' } },
-		{ value: 'remotion', label: { en: 'React Video (Remotion)', id: 'Video React (Remotion)' } },
-	];
+	const categories = useMemo(() => {
+		const allCategories: { value: CategoryFilter; label: { en: string; id: string } }[] = [
+			{ value: 'ALL', label: { en: 'All Styles', id: 'Semua Gaya' } },
+			{ value: 'editorial', label: { en: 'Editorial & Collage', id: 'Editorial & Kolase' } },
+			{ value: '3d-shader', label: { en: '3D & Shaders', id: '3D & Shader' } },
+			{ value: 'systems-data', label: { en: 'Data & Typography', id: 'Data & Tipografi' } },
+			{ value: 'remotion', label: { en: 'React Video (Remotion)', id: 'Video React (Remotion)' } },
+		];
+		return allCategories.filter(
+			(cat) =>
+				cat.value === 'ALL' || formatVideos.some((item) => item.category === cat.value)
+		);
+	}, [formatVideos]);
+
+	const handleSwitchFormat = (nextFormat: VideoRatio) => {
+		setActiveFormat(nextFormat);
+		if (
+			categoryFilter !== 'ALL' &&
+			!VIDEO_WORKS.some(
+				(item) => item.aspectRatio === nextFormat && item.category === categoryFilter
+			)
+		) {
+			setCategoryFilter('ALL');
+		}
+	};
 
 	const resetFilters = () => {
-		setRatioFilter('ALL');
 		setLangFilter('ALL');
 		setCategoryFilter('ALL');
 	};
@@ -125,83 +141,105 @@ const VideoPortfolioSection = ({
 					})}
 				/>
 
-				{/* Tactile Risograph Filter Console */}
-				<div className='mt-10 mb-10 rounded-md border-[2.5px] border-[#050505] bg-[#FCF0D3] p-4 sm:p-5 shadow-[5px_5px_0_#050505] space-y-3.5'>
-					<div className='flex flex-wrap items-center justify-between gap-4'>
-						<div className='flex flex-wrap items-center gap-x-6 gap-y-3'>
-							{/* Aspect Ratio Group */}
-							<div className='flex flex-wrap items-center gap-1.5'>
-								<span className='font-mono text-[11px] font-black uppercase tracking-wider text-[#3B404C] mr-1'>
-									{t({ en: 'Aspect:', id: 'Rasio:' })}
+				{/* Dedicated Top-Level Format Toggle (Vertical 9:16 vs Horizontal 16:9) */}
+				<div
+					role='tablist'
+					aria-label={t({ en: 'Video format', id: 'Format video' })}
+					className='mt-10 mb-5 grid grid-cols-1 sm:grid-cols-2 gap-3'
+				>
+					{(
+						[
+							{
+								format: '9:16' as const,
+								title: {
+									en: '9:16 Vertical · Reels & Shorts',
+									id: '9:16 Vertikal · Reels & Shorts',
+								},
+								count: 8,
+							},
+							{
+								format: '16:9' as const,
+								title: {
+									en: '16:9 Horizontal · YouTube & Explainers',
+									id: '16:9 Horizontal · YouTube & Explainer',
+								},
+								count: 6,
+							},
+						] as const
+					).map((tab) => {
+						const isActive = activeFormat === tab.format;
+						return (
+							<button
+								key={tab.format}
+								type='button'
+								role='tab'
+								aria-selected={isActive}
+								data-sfx='switch'
+								onClick={() => handleSwitchFormat(tab.format)}
+								className={`flex items-center justify-between gap-3 px-4 py-3.5 rounded-md border-[2.5px] border-[#050505] font-display font-black text-sm sm:text-base transition-all cursor-pointer ${
+									isActive
+										? 'bg-[#FFD426] text-[#050505] shadow-[4px_4px_0_#050505]'
+										: 'bg-[#FCF0D3] text-[#050505] hover:bg-[#FFFFFF] shadow-[2px_2px_0_#050505] hover:-translate-y-0.5'
+								}`}
+							>
+								<span className='inline-flex items-center gap-2.5 min-w-0'>
+									<AspectFrameIcon orientation={tab.format} className='size-4 shrink-0' />
+									<span className='truncate'>{t(tab.title)}</span>
 								</span>
-								{(
-									[
-										{ val: 'ALL', label: { en: 'All (14)', id: 'Semua (14)' } },
-										{ val: '9:16', label: { en: '9:16 Vertical (8)', id: '9:16 Vertikal (8)' } },
-										{ val: '16:9', label: { en: '16:9 Horizontal (6)', id: '16:9 Horizontal (6)' } },
-									] as const
-								).map((btn) => (
-									<button
-										key={btn.val}
-										type='button'
-										data-sfx='paper'
-										aria-pressed={ratioFilter === btn.val}
-										onClick={() => setRatioFilter(btn.val)}
-										className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono font-bold border-[1.5px] border-[#050505] transition-all cursor-pointer hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none ${
-											ratioFilter === btn.val
-												? 'bg-[#050505] text-[#FFD426] shadow-[2px_2px_0_#FD6141]'
-												: 'bg-[#FFFFFF] text-[#050505] shadow-[2px_2px_0_#050505] hover:bg-[#FFD426]'
-										}`}
-									>
-										{btn.val !== 'ALL' && (
-											<AspectFrameIcon
-												orientation={btn.val}
-												className='size-3.5 shrink-0'
-											/>
-										)}
-										{t(btn.label)}
-									</button>
-								))}
-							</div>
+								<span
+									className={`px-2 py-0.5 rounded-[3px] font-mono text-xs font-black shrink-0 ${
+										isActive
+											? 'bg-[#050505] text-[#FFD426]'
+											: 'bg-[#050505]/10 text-[#050505]'
+									}`}
+								>
+									{tab.count}
+								</span>
+							</button>
+						);
+					})}
+				</div>
 
-							{/* Language Group */}
-							<div className='flex flex-wrap items-center gap-1.5'>
-								<span className='font-mono text-[11px] font-black uppercase tracking-wider text-[#3B404C] mr-1'>
-									{t({ en: 'Lang:', id: 'Bahasa:' })}
-								</span>
-								{(
-									[
-										{ val: 'ALL', label: { en: 'All', id: 'Semua' } },
-										{ val: 'EN', label: { en: 'English (8)', id: 'English (8)' } },
-										{ val: 'ID', label: { en: 'Indonesia (6)', id: 'Indonesia (6)' } },
-									] as const
-								).map((btn) => (
-									<button
-										key={btn.val}
-										type='button'
-										data-sfx='paper'
-										aria-pressed={langFilter === btn.val}
-										onClick={() => setLangFilter(btn.val)}
-										className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono font-bold border-[1.5px] border-[#050505] transition-all cursor-pointer hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none ${
-											langFilter === btn.val
-												? 'bg-[#050505] text-[#FFD426] shadow-[2px_2px_0_#FD6141]'
-												: 'bg-[#FFFFFF] text-[#050505] shadow-[2px_2px_0_#050505] hover:bg-[#FFD426]'
-										}`}
-									>
-										{btn.val !== 'ALL' && (
-											<LanguageFlagIcon
-												lang={btn.val}
-												className='w-3.5 h-2.5 shrink-0'
-											/>
-										)}
-										{t(btn.label)}
-									</button>
-								))}
-							</div>
+				{/* Tactile Risograph Filter Console (Language & Style) */}
+				<div className='mb-10 rounded-md border-[2.5px] border-[#050505] bg-[#FCF0D3] p-4 sm:p-5 shadow-[5px_5px_0_#050505] space-y-3.5'>
+					<div className='flex flex-wrap items-center justify-between gap-4'>
+						{/* Language Group */}
+						<div className='flex flex-wrap items-center gap-1.5'>
+							<span className='font-mono text-[11px] font-black uppercase tracking-wider text-[#3B404C] mr-1'>
+								{t({ en: 'Lang:', id: 'Bahasa:' })}
+							</span>
+							{(
+								[
+									{ val: 'ALL', label: { en: 'All', id: 'Semua' } },
+									{ val: 'EN', label: { en: `English (${enCount})`, id: `English (${enCount})` } },
+									{ val: 'ID', label: { en: `Indonesia (${idCount})`, id: `Indonesia (${idCount})` } },
+								] as const
+							).map((btn) => (
+								<button
+									key={btn.val}
+									type='button'
+									data-sfx='paper'
+									aria-pressed={langFilter === btn.val}
+									onClick={() => setLangFilter(btn.val)}
+									className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-mono font-bold border-[1.5px] border-[#050505] transition-all cursor-pointer hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none ${
+										langFilter === btn.val
+											? 'bg-[#050505] text-[#FFD426] shadow-[2px_2px_0_#FD6141]'
+											: 'bg-[#FFFFFF] text-[#050505] shadow-[2px_2px_0_#050505] hover:bg-[#FFD426]'
+									}`}
+								>
+									{btn.val !== 'ALL' && (
+										<LanguageFlagIcon
+											lang={btn.val}
+											className='w-3.5 h-2.5 shrink-0'
+										/>
+									)}
+									{t(btn.label)}
+								</button>
+							))}
 						</div>
 
 						<span className='font-mono text-xs font-black text-[#050505] select-none'>
-							{visibleVideos.length} / {VIDEO_WORKS.length}{' '}
+							{filteredVideos.length} / {formatVideos.length}{' '}
 							{t({ en: 'VIDEOS', id: 'VIDEO' })}
 						</span>
 					</div>
@@ -245,13 +283,12 @@ const VideoPortfolioSection = ({
 							onClick={resetFilters}
 							className='rounded border-2 border-[#050505] bg-[#FFD426] px-6 py-2.5 text-sm font-display font-black shadow-[4px_4px_0_#050505] cursor-pointer'
 						>
-							{t({ en: 'Reset & Show All 14', id: 'Tampilkan Semua 14 Karya' })}
+							{t({ en: 'Reset Filters', id: 'Reset Filter' })}
 						</button>
 					</div>
 				) : (
-					<>
 					<div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7'>
-						{visibleVideos.map((video: VideoWork) => {
+						{filteredVideos.map((video: VideoWork) => {
 							const isVertical = video.aspectRatio === '9:16';
 							const headerTheme = CATEGORY_CHROME[video.category];
 
@@ -388,28 +425,6 @@ const VideoPortfolioSection = ({
 							);
 						})}
 					</div>
-
-					{isDefaultUnfiltered && filteredVideos.length > 6 && (
-						<div className='mt-9 flex justify-center'>
-							<button
-								type='button'
-								data-sfx='keycap'
-								onClick={() => setShowAllWorks((prev) => !prev)}
-								className='px-6 py-3 rounded-md border-[2.5px] border-[#050505] bg-[#FFD426] hover:bg-[#FCF0D3] text-[#050505] font-display font-black text-sm sm:text-base shadow-[4px_4px_0_#050505] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none transition-all cursor-pointer'
-							>
-								{showAllWorks
-									? t({
-											en: 'Show Curated Top 6 ↑',
-											id: 'Tampilkan 6 Karya Pilihan ↑',
-										})
-									: t({
-											en: `Show All ${filteredVideos.length} Works (+${filteredVideos.length - 6} More) ↓`,
-											id: `Tampilkan Semua ${filteredVideos.length} Karya (+${filteredVideos.length - 6} Lainnya) ↓`,
-										})}
-							</button>
-						</div>
-					)}
-					</>
 				)}
 			</div>
 
@@ -422,7 +437,7 @@ const VideoPortfolioSection = ({
 						onPrev={handlePrev}
 						onNext={handleNext}
 						hasPrev={activeIndex > 0}
-						hasNext={activeIndex >= 0 && activeIndex < visibleVideos.length - 1}
+						hasNext={activeIndex >= 0 && activeIndex < filteredVideos.length - 1}
 						onRequestSimilarStyle={(styleLabel) => {
 							setActiveVideoId(null);
 							// Wait two animation frames so VideoModal unmounts and releases scroll lock cleanly before smooth-scrolling
