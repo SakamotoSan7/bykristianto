@@ -6,8 +6,8 @@ interface SvgClassProps {
 }
 
 /**
- * Global SVG <defs> mounted once in App to provide the 15fps-style ink displacement filter
- * and archival halftone patterns without duplicating DOM definitions.
+ * Global SVG <defs> mounted once in App to provide archival risograph and crayon grain patterns
+ * without duplicating DOM definitions.
  */
 export const SpaghettiSvgDefs: FC = () => (
 	<svg
@@ -17,16 +17,6 @@ export const SpaghettiSvgDefs: FC = () => (
 		className='pointer-events-none fixed -top-96 -left-96 opacity-0'
 	>
 		<defs>
-			<filter id='ds-ink-boil-filter' x='-5%' y='-5%' width='110%' height='110%'>
-				<feTurbulence
-					type='turbulence'
-					baseFrequency='0.032'
-					numOctaves='2'
-					seed='7'
-					result='noise'
-				/>
-				<feDisplacementMap in='SourceGraphic' in2='noise' scale='2.2' />
-			</filter>
 			<pattern id='ds-riso-grain' width='165' height='165' patternUnits='userSpaceOnUse'>
 				<image href='/textures/paper-grain-1a-art.png' width='165' height='165' />
 			</pattern>

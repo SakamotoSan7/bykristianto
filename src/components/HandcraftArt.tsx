@@ -388,39 +388,6 @@ export const PostageStampProp: FC<{
 );
 
 /**
- * Sketchy double-pass marker underline for handwritten emphasis.
- */
-export const HandDrawnUnderline: FC<{
-	className?: string;
-	stroke?: string;
-}> = ({ className = 'w-full h-3', stroke = '#E0AC3C' }) => (
-	<svg
-		viewBox='0 0 140 16'
-		preserveAspectRatio='none'
-		fill='none'
-		xmlns='http://www.w3.org/2000/svg'
-		className={`pointer-events-none select-none ${className}`}
-		aria-hidden='true'
-	>
-		<path
-			d='M3 10 Q42 5 74 8 T137 7'
-			stroke={stroke}
-			strokeWidth='2.8'
-			strokeLinecap='round'
-			vectorEffect='non-scaling-stroke'
-		/>
-		<path
-			d='M10 13 Q56 9 130 11'
-			stroke={stroke}
-			strokeWidth='1.8'
-			strokeLinecap='round'
-			opacity='0.72'
-			vectorEffect='non-scaling-stroke'
-		/>
-	</svg>
-);
-
-/**
  * Asymmetric jagged paper starburst tucked behind focal frames (static for crisp 60fps scroll)
  */
 export const PeekingStarburst: FC<{
@@ -856,31 +823,6 @@ export const HandDrawnEnvelopeDoodle: FC<{
 		<circle cx='55' cy='58' r='8' fill='#C94A34' stroke='#141312' strokeWidth='2.2' />
 		<path d='M52 58 L54.5 60.5 L59 55.5' stroke='#EFE8D8' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' />
 		<rect x='12' y='8' width='86' height='72' rx='4' fill='url(#ds-crayon-chalk)' />
-	</svg>
-);
-
-/**
- * Imperfect hand-inked oval marker loop to circle callouts
- */
-export const HandDrawnMarkerCircle: FC<{
-	className?: string;
-	stroke?: string;
-}> = ({ className = 'w-full h-full', stroke = '#C94A34' }) => (
-	<svg
-		viewBox='0 0 120 50'
-		preserveAspectRatio='none'
-		fill='none'
-		xmlns='http://www.w3.org/2000/svg'
-		className={`pointer-events-none select-none ${className}`}
-		aria-hidden='true'
-	>
-		<path
-			d='M14 28 C10 10, 52 3, 98 11 C116 14, 118 35, 92 43 C54 50, 12 43, 8 24 C6 15, 22 9, 44 8'
-			stroke={stroke}
-			strokeWidth='2.6'
-			strokeLinecap='round'
-			vectorEffect='non-scaling-stroke'
-		/>
 	</svg>
 );
 

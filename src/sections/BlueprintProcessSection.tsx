@@ -143,8 +143,7 @@ const BlueprintProcessSection = ({
 }: BlueprintProcessSectionProps = {}) => {
 	const { t } = useLanguage();
 	const { playPreset, playMeme, preloadMemes, playCountdownCue } = useSound();
-	const { isDark, isHandcraft } = useDesignVariant();
-	const hasThickBezel = isHandcraft;
+	const { isDark } = useDesignVariant();
 	const [internalTab, setInternalTab] = useState<CraftLabTab>('compare');
 	const activeTab = controlledTab ?? internalTab;
 	const [hasOpenedChess, setHasOpenedChess] = useState<boolean>(activeTab === 'chess');
@@ -400,11 +399,7 @@ const BlueprintProcessSection = ({
 					})}
 					badgeColor='yellow'
 					onDarkMat={isDark}
-					rightSlot={
-						isHandcraft ? (
-							<HandDrawnScriptDoodle className='hidden lg:block w-24 h-20 rotate-2 shrink-0' />
-						) : undefined
-					}
+					rightSlot={<HandDrawnScriptDoodle className='hidden lg:block w-24 h-20 rotate-2 shrink-0' />}
 					description={t({
 						en: 'Fact-checked hooks, code-driven motion, Premiere/AE cuts, and clean audio mixing.',
 						id: 'Hook berbasis riset, animasi kode, editing Premiere/AE, dan mixing audio jernih.',
@@ -442,37 +437,31 @@ const BlueprintProcessSection = ({
 
 				{/* Sole Intentional Retro Studio Console Window: CRAFT_LAB.EXE */}
 				<div className='relative mt-14'>
-					{isHandcraft && (
-						<>
-							<MarginCallout
-								onDarkMat={isDark}
-								direction='down-right'
-								label={t({
-									en: 'Try visual diff, sound pads & chess!',
-									id: 'Coba diff visual, pad suara & catur!',
-								})}
-								className='hidden sm:inline-flex mb-2 ml-4'
-							/>
-							<EditingScissorsProp
-								className='hidden sm:block absolute top-4 right-14 w-14 h-12 -rotate-12 z-20'
-							/>
-							<PeekingStarburst
-								className='hidden sm:block absolute top-8 -left-8 w-24 h-24 z-0'
-								fill='#E0AC3C'
-							/>
-							<HandInkedSparkles
-								className='hidden md:block absolute top-5 right-3 w-14 h-12 z-20'
-								fill='#EFE8D8'
-							/>
-						</>
-					)}
+					<MarginCallout
+						onDarkMat={isDark}
+						direction='down-right'
+						label={t({
+							en: 'Try visual diff, sound pads & chess!',
+							id: 'Coba diff visual, pad suara & catur!',
+						})}
+						className='hidden sm:inline-flex mb-2 ml-4'
+					/>
+					<EditingScissorsProp
+						className='hidden sm:block absolute top-4 right-14 w-14 h-12 -rotate-12 z-20'
+					/>
+					<PeekingStarburst
+						className='hidden sm:block absolute top-8 -left-8 w-24 h-24 z-0'
+						fill='#E0AC3C'
+					/>
+					<HandInkedSparkles
+						className='hidden md:block absolute top-5 right-3 w-14 h-12 z-20'
+						fill='#EFE8D8'
+					/>
 					<div
 						id='craft-lab'
-						className={`relative z-10 overflow-hidden scroll-mt-24 ${
-							hasThickBezel ? 'ds-handcraft-frame-mustard' : 'ds-os-window'
-						}`}
+						className='relative z-10 overflow-hidden scroll-mt-24 ds-handcraft-frame-mustard'
 					>
-						<div className={hasThickBezel ? 'ds-handcraft-inner-paper overflow-hidden' : ''}>
+						<div className='ds-handcraft-inner-paper overflow-hidden'>
 					<div className='flex flex-wrap items-center justify-between gap-2.5 px-4 sm:px-6 py-2.5 bg-[var(--accent-highlight)] border-b-[var(--border-width)] border-[var(--border-color)]'>
 						<div className='flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1'>
 							<span className='size-5 rounded-[3px] border border-[#050505] bg-[var(--accent-primary)] inline-flex items-center justify-center text-white shrink-0'>

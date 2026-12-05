@@ -55,7 +55,6 @@ const ServiceCard = ({
 	onSelect,
 }: ServiceCardProps) => {
 	const { t } = useLanguage();
-	const { isHandcraft } = useDesignVariant();
 	const packageTitle = t(pkg.title);
 	const selectionLabel: LocalizedText = addonApplied
 		? {
@@ -83,22 +82,12 @@ const ServiceCard = ({
 						</span>
 					</div>
 
-					{isHandcraft ? (
-						<HandCutOctaBadge
-							tone={addonApplied ? 'mint' : 'mustard'}
-							className='font-mono text-[9.5px] font-black uppercase whitespace-nowrap shrink-0'
-						>
-							{addonApplied ? '+ VIDEO' : t(pkg.stickerTag)}
-						</HandCutOctaBadge>
-					) : (
-						<span
-							className={`px-2 py-0.5 border border-[var(--border-color)] rounded-[3px] font-mono text-[9.5px] font-black text-[#111111] uppercase select-none whitespace-nowrap ${
-								addonApplied ? 'bg-[#5CE62E]' : 'bg-[var(--accent-highlight)]/85'
-							}`}
-						>
-							{addonApplied ? '+ VIDEO' : t(pkg.stickerTag)}
-						</span>
-					)}
+					<HandCutOctaBadge
+						tone={addonApplied ? 'mint' : 'mustard'}
+						className='font-mono text-[9.5px] font-black uppercase whitespace-nowrap shrink-0'
+					>
+						{addonApplied ? '+ VIDEO' : t(pkg.stickerTag)}
+					</HandCutOctaBadge>
 				</div>
 
 				{/* Flush-Top Ligne-Claire Illustration Viewport */}
@@ -211,7 +200,7 @@ const ServicesSection = ({
 	onSelectPackageForContact,
 }: ServicesSectionProps) => {
 	const { t } = useLanguage();
-	const { isDark, isHandcraft } = useDesignVariant();
+	const { isDark } = useDesignVariant();
 	const [internalTrack, setInternalTrack] = useState<ServiceTrack>('video');
 	const activeTrack = controlledTrack ?? internalTrack;
 	const [addonByCard, setAddonByCard] = useState<Record<string, boolean>>({});
@@ -250,11 +239,7 @@ const ServicesSection = ({
 					})}
 					badgeColor='red'
 					onDarkMat={isDark}
-					rightSlot={
-						isHandcraft ? (
-							<HandDrawnClapperboard className='hidden lg:block w-24 h-20 -rotate-3 shrink-0' />
-						) : undefined
-					}
+					rightSlot={<HandDrawnClapperboard className='hidden lg:block w-24 h-20 -rotate-3 shrink-0' />}
 					description={t({
 						en: 'Pick Video Production or Website Builds below to compare packages.',
 						id: 'Pilih kategori Produksi Video atau Pembuatan Website di bawah.',
@@ -350,12 +335,10 @@ const ServicesSection = ({
 					<div className='mt-8 space-y-6'>
 						{/* Bundle Highlight Banner */}
 						<div className='relative'>
-							{isHandcraft && (
-								<PeekingStarburst
-									className='hidden sm:block absolute -top-8 -right-6 w-20 h-20 z-0'
-									fill='#F7F1D5'
-								/>
-							)}
+							<PeekingStarburst
+								className='hidden sm:block absolute -top-8 -right-6 w-20 h-20 z-0'
+								fill='#F7F1D5'
+							/>
 						<aside
 							aria-label={t({
 								en: 'Website + Video Promo Bundle Highlight',

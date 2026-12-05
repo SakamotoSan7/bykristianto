@@ -26,8 +26,7 @@ import {
 
 const ExperienceSection = () => {
 	const { lang, t } = useLanguage();
-	const { isDark, isHandcraft } = useDesignVariant();
-	const hasThickBezel = isHandcraft;
+	const { isDark } = useDesignVariant();
 	const [archiveIdx, setArchiveIdx] = useState(0);
 	const [archiveTab, setArchiveTab] = useState<'credits' | 'certs'>('credits');
 
@@ -175,41 +174,33 @@ const ExperienceSection = () => {
 
 					{/* Right Plate: Interactive Behind-The-Scenes & Milestone Photo Switcher */}
 					<div className='lg:col-span-5 relative flex flex-col'>
-						{isHandcraft && (
-							<>
-								<PeekingStarburst
-									className='hidden sm:block absolute -top-9 -right-7 w-20 h-20 z-0'
-									fill='#EFE8D8'
-								/>
-								<MarginCallout
-									onDarkMat={isDark}
-									direction='down-right'
-									label={t({
-										en: 'Real studio & set archive',
-										id: 'Arsip asli studio & set',
-									})}
-									className='hidden md:inline-flex absolute -top-11 left-8 z-20'
-								/>
-								<PhotoCornerMount
-									corner='top-left'
-									className='hidden sm:block absolute -top-1.5 -left-1.5 w-8 h-8 z-20'
-								/>
-								<PhotoCornerMount
-									corner='top-right'
-									className='hidden sm:block absolute -top-1.5 -right-1.5 w-8 h-8 z-20'
-								/>
-								<HandInkedSparkles
-									className='hidden sm:block absolute -bottom-6 -left-5 w-12 h-10 z-20'
-									fill='#EFE8D8'
-								/>
-							</>
-						)}
-					<div
-						className={`relative z-10 flex-1 overflow-hidden flex flex-col ${
-							hasThickBezel ? 'ds-handcraft-frame-mustard' : 'ds-editorial-surface'
-						}`}
-					>
-						<div className={hasThickBezel ? 'ds-handcraft-inner-paper flex-1 flex flex-col overflow-hidden' : 'flex-1 flex flex-col'}>
+						<PeekingStarburst
+							className='hidden sm:block absolute -top-9 -right-7 w-20 h-20 z-0'
+							fill='#EFE8D8'
+						/>
+						<MarginCallout
+							onDarkMat={isDark}
+							direction='down-right'
+							label={t({
+								en: 'Real studio & set archive',
+								id: 'Arsip asli studio & set',
+							})}
+							className='hidden md:inline-flex absolute -top-11 left-8 z-20'
+						/>
+						<PhotoCornerMount
+							corner='top-left'
+							className='hidden sm:block absolute -top-1.5 -left-1.5 w-8 h-8 z-20'
+						/>
+						<PhotoCornerMount
+							corner='top-right'
+							className='hidden sm:block absolute -top-1.5 -right-1.5 w-8 h-8 z-20'
+						/>
+						<HandInkedSparkles
+							className='hidden sm:block absolute -bottom-6 -left-5 w-12 h-10 z-20'
+							fill='#EFE8D8'
+						/>
+					<div className='relative z-10 flex-1 overflow-hidden flex flex-col ds-handcraft-frame-mustard'>
+						<div className='ds-handcraft-inner-paper flex-1 flex flex-col overflow-hidden'>
 						<div className='flex items-center justify-between gap-2 px-4 py-2.5 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
 							<div className='flex items-center gap-2 min-w-0 flex-1'>
 								<span className='size-2 rounded-full bg-[var(--accent-secondary)] inline-block shrink-0' />

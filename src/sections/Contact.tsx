@@ -98,8 +98,7 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 	const lastAutoMessageRef = useRef<string>('');
 	const lastAutoTopicRef = useRef<LocalizedText | null>(null);
 	const { lang, t } = useLanguage();
-	const { isDark, isHandcraft } = useDesignVariant();
-	const hasThickBezel = isHandcraft;
+	const { isDark } = useDesignVariant();
 
 	const localizedOptions = DEFAULT_PROJECT_OPTIONS.map((item) => t(item));
 
@@ -415,11 +414,7 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 					})}
 					badgeColor='red'
 					onDarkMat={isDark}
-					rightSlot={
-						isHandcraft ? (
-							<HandDrawnEnvelopeDoodle className='hidden lg:block w-24 h-20 -rotate-3 shrink-0' />
-						) : undefined
-					}
+					rightSlot={<HandDrawnEnvelopeDoodle className='hidden lg:block w-24 h-20 -rotate-3 shrink-0' />}
 					description={t({
 						en: 'Open for freelance video projects, interactive websites, and creative team roles.',
 						id: 'Tersedia untuk jasa produksi video, pembuatan website, maupun posisi tim kreatif.',
@@ -429,28 +424,20 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 				<div className='mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'>
 					{/* Left: Editorial Project Brief Sheet */}
 					<div className='lg:col-span-7 relative'>
-						{isHandcraft && (
-							<>
-								<MarginCallout
-									onDarkMat={isDark}
-									direction='down-right'
-									label={t({
-										en: 'Fill brief → instant WA or email!',
-										id: 'Isi brief → kirim WA atau email!',
-									})}
-									className='hidden sm:inline-flex mb-2 ml-4'
-								/>
-								<PostageStampProp
-									className='hidden sm:block absolute top-1 right-4 w-12 h-12 rotate-6 z-20'
-								/>
-							</>
-						)}
-					<div
-						className={`overflow-hidden ${
-							hasThickBezel ? 'ds-handcraft-frame-mustard' : 'ds-editorial-surface'
-						}`}
-					>
-						<div className={hasThickBezel ? 'ds-handcraft-inner-paper overflow-hidden' : ''}>
+						<MarginCallout
+							onDarkMat={isDark}
+							direction='down-right'
+							label={t({
+								en: 'Fill brief → instant WA or email!',
+								id: 'Isi brief → kirim WA atau email!',
+							})}
+							className='hidden sm:inline-flex mb-2 ml-4'
+						/>
+						<PostageStampProp
+							className='hidden sm:block absolute top-1 right-4 w-12 h-12 rotate-6 z-20'
+						/>
+					<div className='overflow-hidden ds-handcraft-frame-mustard'>
+						<div className='ds-handcraft-inner-paper overflow-hidden'>
 						<div className='flex items-center justify-between gap-2 px-5 py-2.5 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
 							<div className='flex items-center gap-2 min-w-0 flex-1'>
 								<span className='size-2 rounded-full bg-[var(--accent-tertiary)] inline-block shrink-0' />
@@ -654,12 +641,10 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 
 					{/* Right: Direct Channels Card */}
 					<div className='lg:col-span-5 relative ds-editorial-surface p-6 sm:p-8 space-y-5'>
-						{isHandcraft && (
-							<HandInkedSparkles
-								className='hidden sm:block absolute -top-5 -right-4 w-12 h-10 z-10'
-								fill='#F2C044'
-							/>
-						)}
+						<HandInkedSparkles
+							className='hidden sm:block absolute -top-5 -right-4 w-12 h-10 z-10'
+							fill='#F2C044'
+						/>
 						<div className='flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-bold'>
 							<span className='inline-flex items-center gap-1.5 text-[var(--ink-primary)]'>
 								<span className='size-2 rounded-full bg-[var(--accent-tertiary)] border border-[var(--border-color)]' />

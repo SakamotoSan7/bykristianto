@@ -2,13 +2,11 @@ import { useState } from 'react';
 import { DownloadIcon } from '../components/Icons';
 import { SpaghettiBrandMark } from '../components/SpaghettiArt';
 import { useLanguage } from '../context/useLanguage';
-import { useDesignVariant } from '../context/DesignVariantContext';
 import { FilmstripStrip } from '../components/HandcraftArt';
 import { getLocalizedCvLink, PUBLIC_CONTACT } from '../data/portfolioData';
 
 const Footer = () => {
 	const { lang, t } = useLanguage();
-	const { isHandcraft } = useDesignVariant();
 	const [glitching, setGlitching] = useState(false);
 	const currentYear = new Date().getFullYear();
 
@@ -22,11 +20,9 @@ const Footer = () => {
 
 	return (
 		<footer className='substrate-carbon relative overflow-hidden text-[#FCF0D3] pt-12 pb-36 sm:pb-36 px-5 md:px-10'>
-			{isHandcraft && (
-				<div className='absolute top-0 left-0 right-0 z-10'>
-					<FilmstripStrip className='w-full h-4' />
-				</div>
-			)}
+			<div className='absolute top-0 left-0 right-0 z-10'>
+				<FilmstripStrip className='w-full h-4' />
+			</div>
 			{/* Beat 15 Homage: 8-Frame VHS Tracking Tear Overlay on Trigger */}
 			{glitching && (
 				<div

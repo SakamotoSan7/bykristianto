@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useLanguage } from '../context/useLanguage';
-import { useDesignVariant } from '../context/DesignVariantContext';
 import {
 	CrayonBracketBar,
 	HandDrawnTimelineMonitor,
@@ -229,8 +228,6 @@ interface StudioDeskSectionProps {
 
 const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}) => {
 	const { t } = useLanguage();
-	const { isHandcraft } = useDesignVariant();
-	const hasThickBezel = isHandcraft;
 	const [activeGoalId, setActiveGoalId] = useState<VisitorGoalId>('video');
 
 	const activeGoal =
@@ -272,12 +269,10 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 												{item.tag}
 											</span>
 										</div>
-										{isHandcraft && (
-											<CrayonBracketBar
-												tone={idx === 0 ? 'red' : idx === 1 ? 'yellow' : 'blue'}
-												className='w-12 h-4'
-											/>
-										)}
+										<CrayonBracketBar
+											tone={idx === 0 ? 'red' : idx === 1 ? 'yellow' : 'blue'}
+											className='w-12 h-4'
+										/>
 									</div>
 									<h3 className='font-display font-extrabold text-base sm:text-lg text-[var(--ink-primary)] leading-snug'>
 										{t(item.title)}
@@ -292,17 +287,11 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 
 					{/* RIGHT EDITORIAL PANEL: Visitor Goal Router */}
 					<div className='lg:col-span-6 relative flex flex-col'>
-						{isHandcraft && (
-							<PaperClipProp
-								className='hidden sm:block absolute -top-5 right-10 w-9 h-12 rotate-6 z-20'
-							/>
-						)}
-					<div
-						className={`flex-1 overflow-hidden flex flex-col justify-between ${
-							hasThickBezel ? 'ds-handcraft-frame-cobalt' : 'ds-editorial-surface'
-						}`}
-					>
-						<div className={hasThickBezel ? 'ds-handcraft-inner-paper flex-1 flex flex-col justify-between overflow-hidden' : 'flex-1 flex flex-col justify-between'}>
+						<PaperClipProp
+							className='hidden sm:block absolute -top-5 right-10 w-9 h-12 rotate-6 z-20'
+						/>
+					<div className='flex-1 overflow-hidden flex flex-col justify-between ds-handcraft-frame-cobalt'>
+						<div className='ds-handcraft-inner-paper flex-1 flex flex-col justify-between overflow-hidden'>
 						<div>
 							<div className='flex items-center justify-between gap-2 px-5 sm:px-6 py-3 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
 								<div className='flex items-center gap-2 min-w-0 flex-1'>
@@ -410,12 +399,10 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 
 				{/* Compact 4-Pillar Studio Craft Standards Strip */}
 				<div className='relative mt-7 ds-editorial-surface p-4 sm:p-5'>
-					{isHandcraft && (
-						<HandInkedSparkles
-							className='hidden sm:block absolute -top-5 -right-4 w-12 h-10 z-10'
-							fill='#F2C044'
-						/>
-					)}
+					<HandInkedSparkles
+						className='hidden sm:block absolute -top-5 -right-4 w-12 h-10 z-10'
+						fill='#F2C044'
+					/>
 					<div className='flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-dashed border-[var(--border-subtle)]'>
 						<span className='font-mono text-[11px] font-black uppercase tracking-wider text-[var(--ink-primary)]'>
 							{t({
@@ -424,9 +411,7 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 							})}
 						</span>
 						<div className='inline-flex items-center gap-3'>
-							{isHandcraft && (
-								<HandDrawnTimelineMonitor className='hidden sm:block w-14 h-11 -rotate-3 shrink-0' />
-							)}
+							<HandDrawnTimelineMonitor className='hidden sm:block w-14 h-11 -rotate-3 shrink-0' />
 							<span className='font-mono text-[10.5px] font-bold text-[var(--accent-secondary)]'>
 								{t({ en: 'Film Discipline + Tech', id: 'Disiplin Film + Teknologi' })}
 							</span>

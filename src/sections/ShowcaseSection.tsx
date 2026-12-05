@@ -16,8 +16,7 @@ const WINDOW_BAR_COLORS = ['#FFD426', '#4D9DE0', '#5CE62E'];
 
 const ShowcaseSection = () => {
 	const { t } = useLanguage();
-	const { isDark, isHandcraft } = useDesignVariant();
-	const hasThickBezel = isHandcraft;
+	const { isDark } = useDesignVariant();
 
 	return (
 		<section
@@ -38,11 +37,7 @@ const ShowcaseSection = () => {
 					})}
 					badgeColor='green'
 					onDarkMat={isDark}
-					rightSlot={
-						isHandcraft ? (
-							<HandDrawnBrowserSketch className='hidden lg:block w-24 h-20 rotate-2 shrink-0' />
-						) : undefined
-					}
+					rightSlot={<HandDrawnBrowserSketch className='hidden lg:block w-24 h-20 rotate-2 shrink-0' />}
 					description={t({
 						en: 'Web projects and daily production tools.',
 						id: 'Proyek web pilihan dan tools produksi harian.',
@@ -58,11 +53,9 @@ const ShowcaseSection = () => {
 						return (
 							<article
 								key={project.id}
-								className={`group flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5 ${
-									hasThickBezel ? frameCls : 'ds-editorial-surface overflow-hidden'
-								}`}
+								className={`group flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5 ${frameCls}`}
 							>
-								<div className={hasThickBezel ? 'ds-handcraft-inner-paper flex-1 flex flex-col justify-between overflow-hidden' : 'flex-1 flex flex-col justify-between'}>
+								<div className='ds-handcraft-inner-paper flex-1 flex flex-col justify-between overflow-hidden'>
 								<div>
 									{/* Minimal Editorial Browser Header */}
 									<div className='flex items-center justify-between gap-2 px-4 py-2.5 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
@@ -75,32 +68,16 @@ const ShowcaseSection = () => {
 												{project.name}
 											</span>
 										</div>
-										{isHandcraft ? (
-											<HandCutOctaBadge
-												tone={project.isCurrentSite ? 'mint' : 'mustard'}
-												className='font-mono text-[10px] font-black shrink-0'
-											>
-												{project.isCurrentSite
-													? t({ en: 'THIS SITE', id: 'WEB INI' })
-													: project.url
-														? t({ en: 'LIVE', id: 'ONLINE' })
-														: t({ en: 'CASE STUDY', id: 'STUDI KASUS' })}
-											</HandCutOctaBadge>
-										) : (
-											<span
-												className={`px-2 py-0.5 rounded-[3px] font-mono text-[10px] font-bold shrink-0 select-none ${
-													project.isCurrentSite
-														? 'bg-[var(--ink-primary)] text-[#5CE62E]'
-														: 'bg-[var(--ink-primary)] text-[var(--bg-card)]'
-												}`}
-											>
-												{project.isCurrentSite
-													? t({ en: 'THIS SITE', id: 'WEB INI' })
-													: project.url
-														? t({ en: 'LIVE', id: 'ONLINE' })
-														: t({ en: 'CASE STUDY', id: 'STUDI KASUS' })}
-											</span>
-										)}
+										<HandCutOctaBadge
+											tone={project.isCurrentSite ? 'mint' : 'mustard'}
+											className='font-mono text-[10px] font-black shrink-0'
+										>
+											{project.isCurrentSite
+												? t({ en: 'THIS SITE', id: 'WEB INI' })
+												: project.url
+													? t({ en: 'LIVE', id: 'ONLINE' })
+													: t({ en: 'CASE STUDY', id: 'STUDI KASUS' })}
+										</HandCutOctaBadge>
 									</div>
 
 									{/* Exact aspect-[19/17] Preview Screenshot or Custom Website Artwork */}

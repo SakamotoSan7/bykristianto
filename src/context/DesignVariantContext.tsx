@@ -25,14 +25,12 @@ interface DesignVariantContextValue {
 	variant: DesignVariant;
 	setVariant: (next: DesignVariant) => void;
 	isDark: boolean;
-	isHandcraft: boolean;
 }
 
 const DesignVariantContext = createContext<DesignVariantContextValue>({
 	variant: 'dark',
 	setVariant: () => {},
 	isDark: true,
-	isHandcraft: true,
 });
 
 export function DesignVariantProvider({ children }: { children: ReactNode }) {
@@ -53,7 +51,6 @@ export function DesignVariantProvider({ children }: { children: ReactNode }) {
 				variant,
 				setVariant,
 				isDark: variant === 'dark',
-				isHandcraft: true,
 			}}
 		>
 			{children}

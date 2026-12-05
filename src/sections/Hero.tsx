@@ -23,7 +23,7 @@ const HERO_WORDS_ID = ['Motion', 'Explainer', 'Reels 9:16', 'Website'];
 const Hero = () => {
 	const { lang, t } = useLanguage();
 	const { sfxLevel, soundEnabled, toggleSound } = useSound();
-	const { isDark, isHandcraft } = useDesignVariant();
+	const { isDark } = useDesignVariant();
 	const heroRef = useRef<HTMLElement | null>(null);
 	const [lastPlucked, setLastPlucked] = useState<string>('');
 
@@ -97,40 +97,25 @@ const Hero = () => {
 				<div className='grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end'>
 					{/* Left 7 Cols: Editorial Positioning & Metrics */}
 					<div data-hero-copy className='lg:col-span-7 min-w-0 flex flex-col gap-5 relative'>
-						{isHandcraft && (
-							<HandInkedSparkles
-								className='hidden xl:block absolute -top-7 -left-10 w-12 h-10 -rotate-12'
-								fill='#F2C044'
-							/>
-						)}
+						<HandInkedSparkles
+							className='hidden xl:block absolute -top-7 -left-10 w-12 h-10 -rotate-12'
+							fill='#F2C044'
+						/>
 
-						{/* Availability Line (Full-perimeter SVG scissor-cut strip in Handcraft) */}
-						{isHandcraft ? (
-							<HandCutPaperTag
-								tone='cream'
-								rotate='-rotate-[0.6deg]'
-								className='ds-hero-light self-start text-[11px] sm:text-xs font-mono font-black select-none'
-							>
-								<span className='size-2 shrink-0 rounded-full bg-[#4EB837] border border-[#141312]' />
-								<span className='leading-snug'>
-									{t({
-										en: 'AVAILABLE FOR PROJECTS & FULL-TIME ROLES',
-										id: 'TERBUKA UNTUK PROYEK & KERJA PENUH WAKTU',
-									})}
-								</span>
-							</HandCutPaperTag>
-						) : (
-							<div className='ds-hero-light self-start inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-mono font-bold tracking-wider text-[var(--ink-muted)] select-none'>
-								<span className='size-2 shrink-0 rounded-full bg-[var(--accent-tertiary)] border border-[var(--border-color)]' />
-								<span className='h-px w-4 bg-[var(--ink-primary)]/25' aria-hidden='true' />
-								<span className='leading-snug'>
-									{t({
-										en: 'AVAILABLE FOR PROJECTS & FULL-TIME ROLES',
-										id: 'TERBUKA UNTUK PROYEK & KERJA PENUH WAKTU',
-									})}
-								</span>
-							</div>
-						)}
+						{/* Availability Line */}
+						<HandCutPaperTag
+							tone='cream'
+							rotate='-rotate-[0.6deg]'
+							className='ds-hero-light self-start text-[11px] sm:text-xs font-mono font-black select-none'
+						>
+							<span className='size-2 shrink-0 rounded-full bg-[#4EB837] border border-[#141312]' />
+							<span className='leading-snug'>
+								{t({
+									en: 'AVAILABLE FOR PROJECTS & FULL-TIME ROLES',
+									id: 'TERBUKA UNTUK PROYEK & KERJA PENUH WAKTU',
+								})}
+							</span>
+						</HandCutPaperTag>
 
 						{/* Display Headline + Layout-Locked Editorial Word Highlight */}
 						<h1 className='ds-hero-heavy ds-heading-editorial text-[32px] sm:text-[44px] lg:text-[48px] xl:text-[54px] leading-[1.08] text-[var(--ink-primary)]'>
@@ -142,7 +127,7 @@ const Hero = () => {
 									className='ds-hero-highlight relative select-none max-w-full'
 									style={{ lineHeight: '1.12' }}
 								>
-									{isHandcraft && <HandCutHeroHighlightBacking fill='#E5AF32' />}
+									<HandCutHeroHighlightBacking fill='#E5AF32' />
 									{/* Inner clip box ONLY for the animating words so tilted paper backing & border never clip */}
 									<span className='relative z-10 inline-grid place-items-center overflow-hidden'>
 										{/* Invisible width-locking sizers: keeps highlight & H1 geometry 100% constant across all words */}
@@ -261,14 +246,12 @@ const Hero = () => {
 
 					{/* Right 5 Cols: Interactive Patch-Bay Stage & Cable Monitor */}
 					<div className='lg:col-span-5 min-w-0 lg:self-stretch flex flex-col justify-between items-start lg:items-end'>
-						{isHandcraft && (
-							<MarginCallout
-								label={t({ en: 'Pull any studio cord!', id: 'Tarik kabel studio!' })}
-								direction='down-right'
-								onDarkMat={isDark}
-								className='mb-1.5 ml-1 sm:ml-2 lg:-mt-7 lg:mb-0 lg:self-start lg:ml-4 relative z-20'
-							/>
-						)}
+						<MarginCallout
+							label={t({ en: 'Pull any studio cord!', id: 'Tarik kabel studio!' })}
+							direction='down-right'
+							onDarkMat={isDark}
+							className='mb-1.5 ml-1 sm:ml-2 lg:-mt-7 lg:mb-0 lg:self-start lg:ml-4 relative z-20'
+						/>
 						{/* Dedicated open interactive cable stage on mobile & tablet so all 4 cords & tags stay clear above PATCH_CORDS.PHYSICS */}
 						<div
 							data-hero-bay
@@ -276,36 +259,24 @@ const Hero = () => {
 							className='w-full h-[232px] sm:h-[268px] lg:hidden pointer-events-none select-none'
 						/>
 						<div className='relative w-full max-w-sm lg:mt-auto lg:mb-14 xl:mb-10'>
-							{isHandcraft && (
-								<>
-									<PeekingStarburst
-										className='absolute -top-9 -left-9 w-20 h-20 z-0'
-										fill='#EFE8D8'
-									/>
-									<StudioPushPin
-										color='#C94A34'
-										className='hidden sm:block absolute -top-3.5 left-1/2 -translate-x-1/2 w-9 h-8 z-20'
-									/>
-									<SpaghettiLoopRibbon className='hidden xl:block absolute -top-9 -right-6 w-24 h-14 z-20 rotate-6' />
-									<HandInkedSparkles
-										className='hidden sm:block absolute -bottom-7 -right-6 w-12 h-10 z-20'
-										fill='#EFE8D8'
-									/>
-								</>
-							)}
+							<PeekingStarburst
+								className='absolute -top-9 -left-9 w-20 h-20 z-0'
+								fill='#EFE8D8'
+							/>
+							<StudioPushPin
+								color='#C94A34'
+								className='hidden sm:block absolute -top-3.5 left-1/2 -translate-x-1/2 w-9 h-8 z-20'
+							/>
+							<SpaghettiLoopRibbon className='hidden xl:block absolute -top-9 -right-6 w-24 h-14 z-20 rotate-6' />
+							<HandInkedSparkles
+								className='hidden sm:block absolute -bottom-7 -right-6 w-12 h-10 z-20'
+								fill='#EFE8D8'
+							/>
 							<div
 								data-hero-card
-								className={`ds-hero-mid relative z-10 w-full overflow-hidden ${
-									isHandcraft ? 'ds-handcraft-frame-mustard' : 'ds-editorial-surface'
-								}`}
+								className='ds-hero-mid relative z-10 w-full overflow-hidden ds-handcraft-frame-mustard'
 							>
-								<div
-									className={
-										isHandcraft
-											? 'ds-handcraft-inner-paper overflow-hidden'
-											: ''
-									}
-								>
+								<div className='ds-handcraft-inner-paper overflow-hidden'>
 									<div className='flex items-center justify-between gap-2 px-3.5 py-2 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
 										<div className='flex items-center gap-2 min-w-0 flex-1'>
 											<span className='size-2 rounded-full bg-[var(--accent-primary)] shrink-0' />
@@ -320,11 +291,7 @@ const Hero = () => {
 
 									<div className='p-4 space-y-3'>
 										<div className='flex items-center justify-between gap-2'>
-											<span
-												className={`${
-													isHandcraft ? 'ds-hand-note text-[15px]' : 'font-mono text-[11px] uppercase'
-												} font-bold text-[var(--ink-primary)]`}
-											>
+											<span className='ds-hand-note text-[15px] font-bold text-[var(--ink-primary)]'>
 												{t({
 													en: 'Pluck or drag the studio cords',
 													id: 'Petik atau geser kabel studio',

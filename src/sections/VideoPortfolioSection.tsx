@@ -43,7 +43,7 @@ const VideoPortfolioSection = ({
 }: VideoPortfolioSectionProps) => {
 	const { t } = useLanguage();
 	const { soundEnabled, playPreset } = useSound();
-	const { isDark, isHandcraft } = useDesignVariant();
+	const { isDark } = useDesignVariant();
 	const [activeFormat, setActiveFormat] = useState<VideoRatio>('9:16');
 	const [langFilter, setLangFilter] = useState<LangFilter>('ALL');
 	const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('ALL');
@@ -132,11 +132,9 @@ const VideoPortfolioSection = ({
 			className='ds-screening-section relative overflow-x-clip py-16 sm:py-24 scroll-mt-20'
 		>
 			<SpaghettiBackdropArt section='videos' />
-			{isHandcraft && (
-				<div className='absolute top-0 left-0 right-0 z-10'>
-					<FilmstripStrip className='w-full h-4 sm:h-5' />
-				</div>
-			)}
+			<div className='absolute top-0 left-0 right-0 z-10'>
+				<FilmstripStrip className='w-full h-4 sm:h-5' />
+			</div>
 
 			<div className='max-w-7xl mx-auto px-5 md:px-10 relative z-10'>
 				<TitleHeader
@@ -151,11 +149,7 @@ const VideoPortfolioSection = ({
 					})}
 					badgeColor='yellow'
 					onDarkMat={isDark}
-					rightSlot={
-						isHandcraft ? (
-							<HandDrawnCameraRig className='hidden lg:block w-24 h-20 -rotate-3 shrink-0' />
-						) : undefined
-					}
+					rightSlot={<HandDrawnCameraRig className='hidden lg:block w-24 h-20 -rotate-3 shrink-0' />}
 					description={t({
 						en: 'Click any video to watch with production notes.',
 						id: 'Klik video mana saja untuk menonton lengkap dengan catatan produksi.',
@@ -163,23 +157,21 @@ const VideoPortfolioSection = ({
 				/>
 
 				{/* Purposeful Format Switcher Callout + Format Toggle */}
-				{isHandcraft && (
-					<MarginCallout
-						onDarkMat={isDark}
-						direction='down-right'
-						label={t({
-							en: 'Switch Reels (9:16) & Explainers (16:9)',
-							id: 'Pilih format Reels (9:16) & Explainer (16:9)',
-						})}
-						className='mt-8 ml-2'
-					/>
-				)}
+				<MarginCallout
+					onDarkMat={isDark}
+					direction='down-right'
+					label={t({
+						en: 'Switch Reels (9:16) & Explainers (16:9)',
+						id: 'Pilih format Reels (9:16) & Explainer (16:9)',
+					})}
+					className='mt-8 ml-2'
+				/>
 
 				{/* Dedicated Top-Level Format Toggle (Vertical 9:16 vs Horizontal 16:9) */}
 				<div
 					role='tablist'
 					aria-label={t({ en: 'Video format', id: 'Format video' })}
-					className={`${isHandcraft ? 'mt-1.5' : 'mt-10'} mb-5 grid grid-cols-1 sm:grid-cols-2 gap-3`}
+					className='mt-1.5 mb-5 grid grid-cols-1 sm:grid-cols-2 gap-3'
 				>
 					{(
 						[
@@ -236,12 +228,10 @@ const VideoPortfolioSection = ({
 
 				{/* Tactile Filter Console (Language & Style) */}
 				<div className='relative mb-10'>
-					{isHandcraft && (
-						<PeekingStarburst
-							className='hidden sm:block absolute -top-9 -right-7 w-20 h-20 z-0'
-							fill='#F2C044'
-						/>
-					)}
+					<PeekingStarburst
+						className='hidden sm:block absolute -top-9 -right-7 w-20 h-20 z-0'
+						fill='#F2C044'
+					/>
 					<div className='relative z-10 rounded-[var(--radius-card)] border border-[var(--border-screening-card)] bg-[var(--bg-screening-card)] text-[var(--ink-screening-card)] p-4 sm:p-5 shadow-[var(--shadow-card)] space-y-3.5'>
 					<div className='flex flex-wrap items-center justify-between gap-4'>
 						{/* Language Group */}
@@ -339,7 +329,6 @@ const VideoPortfolioSection = ({
 						{filteredVideos.map((video: VideoWork, idx: number) => {
 							const isVertical = video.aspectRatio === '9:16';
 							const headerTheme = CATEGORY_CHROME[video.category];
-							const hasThickBezel = isHandcraft;
 							const handcraftFrameCls =
 								idx % 2 === 0
 									? 'ds-handcraft-frame-mustard'
@@ -359,19 +348,9 @@ const VideoPortfolioSection = ({
 											setActiveVideoId(video.id);
 										}
 									}}
-									className={`hover:-translate-y-1 flex flex-col cursor-pointer group transition-transform ${
-										hasThickBezel
-											? handcraftFrameCls
-											: 'rounded-[var(--radius-card)] border-[var(--border-width)] border-[var(--border-screening-card)] bg-[var(--bg-screening-card)] text-[var(--ink-screening-card)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] overflow-hidden'
-									}`}
+									className={`hover:-translate-y-1 flex flex-col cursor-pointer group transition-transform ${handcraftFrameCls}`}
 								>
-									<div
-										className={
-											hasThickBezel
-												? 'ds-handcraft-inner-paper flex-1 flex flex-col overflow-hidden'
-												: 'flex-1 flex flex-col'
-										}
-									>
+									<div className='ds-handcraft-inner-paper flex-1 flex flex-col overflow-hidden'>
 									{/* Clean Editorial Card Header (no AI accent left stripe) */}
 									<div className='flex items-center justify-between gap-2 px-3.5 py-2 bg-[var(--bg-screening-card-alt)] border-b border-[var(--border-screening-card)]'>
 										<div className='flex items-center gap-2 min-w-0'>

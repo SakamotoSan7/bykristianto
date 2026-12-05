@@ -1,5 +1,4 @@
 import { type ReactNode } from 'react';
-import { useDesignVariant } from '../context/DesignVariantContext';
 import { HandCutPaperTag } from './HandcraftArt';
 
 export interface TitleHeaderProps {
@@ -15,14 +14,6 @@ export interface TitleHeaderProps {
 	rightSlot?: ReactNode;
 }
 
-const DOT_ACCENT = {
-	red: 'bg-[var(--accent-primary)]',
-	blue: 'bg-[var(--accent-secondary)]',
-	yellow: 'bg-[var(--accent-highlight)]',
-	green: 'bg-[var(--accent-tertiary)]',
-	cream: 'bg-[var(--accent-primary)]',
-} as const;
-
 const TitleHeader = ({
 	title,
 	sub,
@@ -30,12 +21,10 @@ const TitleHeader = ({
 	description,
 	bullets,
 	align = 'left',
-	badgeColor = 'cream',
 	onDarkMat = false,
 	handcraftItalic = false,
 	rightSlot,
 }: TitleHeaderProps) => {
-	const { isHandcraft } = useDesignVariant();
 	const alignCls =
 		align === 'center'
 			? 'items-center text-center mx-auto'
@@ -46,64 +35,33 @@ const TitleHeader = ({
 	return (
 		<div className='flex flex-col lg:flex-row lg:items-end justify-between gap-6'>
 			<div className={`flex flex-col gap-3 max-w-2xl ${alignCls}`}>
-				{isHandcraft ? (
-					<div className='inline-flex flex-wrap items-center gap-3 select-none'>
-						{cleanIndex && (
-							<HandCutPaperTag
-								tone='cream'
-								rotate='-rotate-2'
-								className='font-mono text-[11px] font-black ds-tabular'
-							>
-								#{cleanIndex}
-							</HandCutPaperTag>
-						)}
+				<div className='inline-flex flex-wrap items-center gap-3 select-none'>
+					{cleanIndex && (
 						<HandCutPaperTag
-							tone={onDarkMat ? 'mustard' : 'sky'}
-							rotate='rotate-[0.6deg]'
-							className='ds-hand-note text-[14px] sm:text-[15px] font-bold tracking-wide uppercase'
+							tone='cream'
+							rotate='-rotate-2'
+							className='font-mono text-[11px] font-black ds-tabular'
 						>
-							{sub}
+							#{cleanIndex}
 						</HandCutPaperTag>
-					</div>
-				) : (
-					<div
-						className={`inline-flex flex-wrap items-center gap-2.5 select-none font-mono text-[11px] font-bold uppercase tracking-[0.14em] ${
-							onDarkMat ? 'text-[var(--ink-on-dark-muted)]' : 'text-[var(--ink-muted)]'
-						}`}
+					)}
+					<HandCutPaperTag
+						tone={onDarkMat ? 'mustard' : 'sky'}
+						rotate='rotate-[0.6deg]'
+						className='ds-hand-note text-[14px] sm:text-[15px] font-bold tracking-wide uppercase'
 					>
-						{cleanIndex && (
-							<span
-								className={`font-black tabular-nums ${
-									onDarkMat ? 'text-[var(--accent-highlight)]' : 'text-[var(--accent-primary)]'
-								}`}
-							>
-								{cleanIndex}
-							</span>
-						)}
-						<span
-							className={`h-px w-6 ${
-								onDarkMat ? 'bg-[var(--ink-on-dark)]/25' : 'bg-[var(--ink-primary)]/25'
-							}`}
-							aria-hidden='true'
-						/>
-						<span
-							className={`size-1.5 rounded-full inline-block shrink-0 ${DOT_ACCENT[badgeColor]}`}
-							aria-hidden='true'
-						/>
-						<span>{sub}</span>
-					</div>
-				)}
+						{sub}
+					</HandCutPaperTag>
+				</div>
 
 				<h2
 					className={`${
-						isHandcraft && handcraftItalic
+						handcraftItalic
 							? 'ds-italic-editorial font-semibold'
 							: 'ds-heading-editorial'
 					} text-3xl sm:text-4xl md:text-[44px] leading-[1.07] tracking-tight ${
 						onDarkMat
-							? isHandcraft
-								? 'text-[#F7F1D5] drop-shadow-[3px_3px_0_#141312]'
-								: 'text-[var(--ink-on-dark)]'
+							? 'text-[#F7F1D5] drop-shadow-[3px_3px_0_#141312]'
 							: 'text-[var(--ink-primary)]'
 					}`}
 				>

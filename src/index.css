@@ -95,29 +95,6 @@
 	--font-editorial: 'Fraunces', 'Newsreader', Georgia, serif;
 	--font-sans: 'Libre Franklin', system-ui, -apple-system, sans-serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
-
-	/* Risograph & Cutting-Mat Studio Palette */
-	--color-newsprint: #f6edd6;
-	--color-manila: #ffe7bf;
-	--color-callout: #fcf0d3;
-	--color-legal-pad: #faf3cf;
-	--color-ink: #050505;
-	--color-ink-muted: #3b404c;
-	--color-carbon: #121212;
-
-	--color-vermilion: #fd6141;
-	--color-crimson: #ec4938;
-	--color-rust-mat: #c5432f;
-	--color-cerulean: #3886c0;
-	--color-tile-blue: #2c9fe4;
-	--color-prussian: #204275;
-	--color-green-mat: #39754f;
-	--color-yellow-mat: #fcae1f;
-	--color-canary: #ffd426;
-	--color-halftone-gold: #f1b516;
-	--color-halftone-ochre: #d49600;
-	--color-mascot-green: #5ce62e;
-	--color-roto-magenta: #c91878;
 }
 
 @layer base {
@@ -164,31 +141,6 @@
 .ds-italic-editorial {
 	font-family: var(--font-editorial-italic);
 	font-style: italic;
-}
-
-/* Variant-Aware Hero Word Highlight (replaces boxy cartoon pill with editorial character) */
-.ds-hero-highlight {
-	position: relative;
-	display: inline-grid;
-	place-items: center;
-	overflow: hidden;
-	vertical-align: baseline;
-	padding: 0.04em 0.34em 0.08em;
-	border-radius: var(--radius-control);
-	background: var(--accent-highlight);
-	color: #111111;
-	border: var(--border-width) solid var(--border-color);
-	box-shadow: var(--shadow-interactive);
-	font-family: var(--font-editorial);
-	font-style: italic;
-}
-
-/* Tactile Zine Tape Strip */
-.ds-tape {
-	background-color: var(--accent-highlight);
-	color: #161718;
-	border: var(--border-width) solid var(--border-color);
-	box-shadow: var(--shadow-interactive);
 }
 
 /* Base Section Substrates */
@@ -253,40 +205,14 @@
 }
 
 /* Variant-Aware Card & Editorial Surface System with Light-Calibrated Variant 1A Paper Grain */
-.ds-panel,
-.ds-panel-paper {
-	background-color: var(--bg-card);
-	background-image: url('/textures/paper-grain-1a-light.png');
-	background-size: 256px 256px;
-	background-repeat: repeat;
-	border: var(--border-width) solid var(--border-color);
-	border-radius: var(--radius-card);
-	box-shadow: var(--shadow-card);
-	transition:
-		transform 180ms cubic-bezier(0.2, 0.9, 0.3, 1),
-		box-shadow 180ms cubic-bezier(0.2, 0.9, 0.3, 1),
-		border-color 180ms ease;
-}
-
 .ds-editorial-surface {
 	background-color: var(--bg-card);
 	background-image: url('/textures/paper-grain-1a-light.png');
 	background-size: 256px 256px;
 	background-repeat: repeat;
-	border: var(--border-width) solid var(--border-color);
+	border: 2.5px solid #141312;
 	border-radius: var(--radius-card);
 	box-shadow: var(--shadow-card);
-}
-
-/* Only actually clickable cards lift on hover so static cards never impersonate buttons */
-.ds-panel[role='button']:hover,
-a.ds-panel:hover,
-button.ds-panel:hover,
-.ds-panel-paper[role='button']:hover,
-a.ds-panel-paper:hover,
-button.ds-panel-paper:hover {
-	transform: translate(-1.5px, -1.5px);
-	box-shadow: var(--shadow-card-hover);
 }
 
 /* Craft Lab Intentional Console Window */
@@ -295,7 +221,7 @@ button.ds-panel-paper:hover {
 	background-image: url('/textures/paper-grain-1a-light.png');
 	background-size: 256px 256px;
 	background-repeat: repeat;
-	border: var(--border-width) solid var(--border-color);
+	border: 2.5px solid #141312;
 	border-radius: var(--radius-card);
 	box-shadow: var(--shadow-window);
 }
@@ -307,7 +233,7 @@ button.ds-panel-paper:hover {
 	border: var(--border-width) solid var(--border-color);
 	border-radius: var(--radius-control);
 	box-shadow: var(--shadow-interactive);
-	transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+	transition: transform 90ms steps(2, end), box-shadow 90ms steps(2, end), background-color 120ms ease;
 }
 .ds-btn-primary:hover {
 	background: var(--accent-highlight);
@@ -325,7 +251,7 @@ button.ds-panel-paper:hover {
 	border: var(--border-width) solid var(--border-color);
 	border-radius: var(--radius-control);
 	box-shadow: var(--shadow-card);
-	transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+	transition: transform 90ms steps(2, end), box-shadow 90ms steps(2, end), background-color 120ms ease;
 }
 .ds-btn-secondary:hover {
 	background: var(--bg-accent-soft);
@@ -841,6 +767,10 @@ button.ds-panel-paper:hover {
 
 /* Un-rotated Sharp Hero Highlight over Tilted SVG Backing (NEVER overflow: hidden!) */
 .ds-hero-highlight {
+	position: relative;
+	display: inline-grid;
+	place-items: center;
+	vertical-align: baseline;
 	overflow: visible;
 	background: transparent;
 	color: #161718;
@@ -861,27 +791,6 @@ button.ds-panel-paper:hover {
 	box-shadow: 3px 3px 0 #141312;
 	font-family: 'Patrick Hand', cursive, sans-serif;
 	font-size: 13px;
-}
-
-.ds-editorial-surface,
-.ds-panel,
-.ds-panel-paper {
-	background: var(--bg-card);
-	border: 2.5px solid #141312;
-	border-radius: var(--radius-card);
-	box-shadow: var(--shadow-card);
-}
-
-.ds-os-window {
-	background: var(--bg-card);
-	border: 2.5px solid #141312;
-	border-radius: var(--radius-card);
-	box-shadow: var(--shadow-window);
-}
-
-.ds-btn-primary,
-.ds-btn-secondary {
-	transition: transform 90ms steps(2, end), box-shadow 90ms steps(2, end), background-color 120ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
