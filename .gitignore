@@ -30,6 +30,7 @@ Thumbs.db
 !.env.example
 
 # Sensitive / personal files & raw heavy local-only media assets (root-anchored)
+/.agents/
 /assets/
 /context/
 /data/

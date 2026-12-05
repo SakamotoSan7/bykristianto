@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { DownloadIcon } from '../components/Icons';
-import { SpaghettiBrandMark, SparkleStar } from '../components/SpaghettiArt';
+import { SpaghettiBrandMark } from '../components/SpaghettiArt';
 import { useLanguage } from '../context/useLanguage';
+import { useDesignVariant } from '../context/DesignVariantContext';
+import { FilmstripStrip } from '../components/HandcraftArt';
 import { getLocalizedCvLink, PUBLIC_CONTACT } from '../data/portfolioData';
 
 const Footer = () => {
 	const { lang, t } = useLanguage();
+	const { isHandcraft } = useDesignVariant();
 	const [glitching, setGlitching] = useState(false);
 	const currentYear = new Date().getFullYear();
 
@@ -18,7 +21,12 @@ const Footer = () => {
 	const cv = getLocalizedCvLink(lang);
 
 	return (
-		<footer className='substrate-carbon relative overflow-hidden text-[#FCF0D3] pt-12 pb-10 px-5 md:px-10'>
+		<footer className='substrate-carbon relative overflow-hidden text-[#FCF0D3] pt-12 pb-36 sm:pb-36 px-5 md:px-10'>
+			{isHandcraft && (
+				<div className='absolute top-0 left-0 right-0 z-10'>
+					<FilmstripStrip className='w-full h-4' />
+				</div>
+			)}
 			{/* Beat 15 Homage: 8-Frame VHS Tracking Tear Overlay on Trigger */}
 			{glitching && (
 				<div
@@ -33,14 +41,13 @@ const Footer = () => {
 					<div className='flex items-center gap-3'>
 						<SpaghettiBrandMark className='size-10 shrink-0' />
 						<div>
-							<p className='font-display font-black text-2xl text-[#FFD426] tracking-tight leading-none'>
+							<p className='ds-heading-editorial text-2xl text-[var(--accent-highlight)] tracking-tight leading-none'>
 								KRISTIANTO
 							</p>
 							<p className='font-mono text-xs font-bold text-[#FCF0D3]/75 mt-1'>
 								Video Editor, Motion Producer &amp; Web Builder
 							</p>
 						</div>
-						<SparkleStar className='size-5 hidden sm:block ml-1' fill='#5CE62E' />
 					</div>
 
 					{/* Ligne-Claire Exit Links + CV */}
@@ -94,9 +101,10 @@ const Footer = () => {
 							type='button'
 							data-sfx='vhs-glitch'
 							onClick={triggerVhsGlitch}
-							className='px-2.5 py-1 rounded-sm border border-[#FFD426]/60 bg-[#1B1E26] hover:bg-[#C91878] hover:border-white text-[#FFD426] hover:text-white font-mono text-[11px] font-black cursor-pointer transition-colors'
+							aria-label={t({ en: 'Trigger VHS tape tracking easter egg', id: 'Aktifkan efek VHS' })}
+							className='px-2.5 py-1 rounded-[var(--radius-control)] border border-[#FFD426]/50 bg-[#1B1E26] hover:bg-[#C91878] hover:border-white text-[#FFD426] hover:text-white font-mono text-[11px] font-black cursor-pointer transition-colors'
 						>
-							⚡ VHS
+							VHS
 						</button>
 						<a
 							href='#hero'

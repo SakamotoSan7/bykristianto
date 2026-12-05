@@ -223,7 +223,7 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 		>
 			<div className='flex items-center gap-3 min-w-0'>
 				<span
-					className={`size-9 rounded border-2 border-[#050505] shadow-[2px_2px_0_#050505] flex items-center justify-center shrink-0 ${item.tileBg}`}
+					className={`size-9 rounded-[var(--radius-control)] border border-[var(--border-color)] flex items-center justify-center shrink-0 ${item.tileBg}`}
 					aria-hidden='true'
 				>
 					{item.icon === 'film' ? (
@@ -236,20 +236,20 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 				</span>
 
 				<div className='min-w-0'>
-					<span className='block font-mono text-[9.5px] font-black uppercase tracking-wider text-[#3886C0] leading-none mb-1'>
+					<span className='block font-mono text-[9.5px] font-black uppercase tracking-wider text-[var(--accent-secondary)] leading-none mb-1'>
 						{item.num} · {t(item.badge)}
 					</span>
-					<p className='font-display font-black text-[13px] text-[#050505] leading-tight'>
+					<p className='font-display font-extrabold text-[13px] text-[var(--ink-primary)] leading-tight'>
 						{t(item.title)}
 					</p>
-					<p className='font-mono text-[10px] font-medium text-[#3B404C] leading-snug mt-0.5'>
+					<p className='font-mono text-[10px] font-medium text-[var(--ink-muted)] leading-snug mt-0.5'>
 						{t(item.subtitle)}
 					</p>
 				</div>
 			</div>
 
-			<span className='size-6 rounded border-[1.5px] border-[#050505] bg-[#FFFFFF] group-hover:bg-[#FFD426] flex items-center justify-center shrink-0 transition-colors'>
-				<ChevronRightIcon className='size-3.5 text-[#050505]' />
+			<span className='size-6 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-card)] group-hover:bg-[var(--accent-highlight)] flex items-center justify-center shrink-0 transition-colors'>
+				<ChevronRightIcon className='size-3.5 text-[#111111]' />
 			</span>
 		</button>
 	);
@@ -273,7 +273,7 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 						type='button'
 						data-sfx='paper'
 						onClick={() => jumpToCraftTab('compare')}
-						className='group text-left rounded border-2 border-[#050505] bg-[#FFFFFF] hover:bg-[#FFD426] px-2.5 py-2 flex sm:flex-col items-center sm:items-start gap-2 shadow-[2px_2px_0_#050505] hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none transition-all cursor-pointer'
+						className='group text-left rounded-[var(--radius-control)] border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--accent-highlight)] px-2.5 py-2 flex sm:flex-col items-center sm:items-start gap-2 transition-colors cursor-pointer'
 					>
 						<span
 							className='size-5 rounded-[2px] border border-[#050505] flex items-center justify-center shrink-0'
@@ -283,10 +283,10 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 							<LayersIcon className='size-3 text-white' />
 						</span>
 						<div className='min-w-0 flex-1 sm:w-full'>
-							<p className='font-display font-black text-[11px] text-[#050505] leading-tight'>
+							<p className='font-display font-bold text-[11px] text-[#111111] leading-tight'>
 								{t({ en: 'Before / After', id: 'Before / After' })}
 							</p>
-							<p className='font-mono text-[9.5px] font-bold text-[#3B404C] group-hover:text-[#050505] leading-tight mt-0.5'>
+							<p className='font-mono text-[9.5px] font-bold text-[var(--ink-muted)] group-hover:text-[#111111] leading-tight mt-0.5'>
 								{t({ en: '3 Studio Demos', id: '3 Demo Studio' })}
 							</p>
 						</div>
@@ -296,7 +296,7 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 						type='button'
 						data-sfx='chess-tab'
 						onClick={() => jumpToCraftTab('chess')}
-						className='group text-left rounded border-2 border-[#050505] bg-[#FFFFFF] hover:bg-[#5CE62E] px-2.5 py-2 flex sm:flex-col items-center sm:items-start gap-2 shadow-[2px_2px_0_#050505] hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none transition-all cursor-pointer'
+						className='group text-left rounded-[var(--radius-control)] border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[#5CE62E] px-2.5 py-2 flex sm:flex-col items-center sm:items-start gap-2 transition-colors cursor-pointer'
 					>
 						<span
 							className='size-5 rounded-[2px] border border-[#050505] flex items-center justify-center shrink-0'
@@ -309,7 +309,7 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 							<ChessIcon className='size-3 text-[#050505] drop-shadow-[0_0_2px_#FCF0D3]' />
 						</span>
 						<div className='min-w-0 flex-1 sm:w-full'>
-							<p className='font-display font-black text-[11px] text-[#050505] leading-tight'>
+							<p className='font-display font-bold text-[11px] text-[#111111] leading-tight'>
 								{t({ en: 'Chess vs Kris', id: 'Catur vs Kris' })}
 							</p>
 							<p className='font-mono text-[9.5px] font-bold text-[#1D3E2B] group-hover:text-[#050505] leading-tight mt-0.5'>
@@ -322,7 +322,7 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 						type='button'
 						data-sfx='sfx-tab'
 						onClick={() => jumpToCraftTab('sfx')}
-						className='group text-left rounded border-2 border-[#050505] bg-[#FFFFFF] hover:bg-[#FD6141] px-2.5 py-2 flex sm:flex-col items-center sm:items-start gap-2 shadow-[2px_2px_0_#050505] hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none transition-all cursor-pointer'
+						className='group text-left rounded-[var(--radius-control)] border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--accent-primary)] hover:text-white px-2.5 py-2 flex sm:flex-col items-center sm:items-start gap-2 transition-colors cursor-pointer'
 					>
 						<span
 							className='size-5 rounded-[2px] border border-[#050505] bg-[#FD6141] group-hover:bg-[#FCF0D3] flex items-center justify-center shrink-0 transition-colors'
@@ -331,10 +331,10 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 							<AudioIcon className='size-3 text-[#050505]' />
 						</span>
 						<div className='min-w-0 flex-1 sm:w-full'>
-							<p className='font-display font-black text-[11px] text-[#050505] leading-tight'>
+							<p className='font-display font-bold text-[11px] leading-tight'>
 								{t({ en: 'Meme SFX', id: 'Meme SFX' })}
 							</p>
-							<p className='font-mono text-[9.5px] font-bold text-[#3B404C] group-hover:text-[#050505] leading-tight mt-0.5'>
+							<p className='font-mono text-[9.5px] font-bold opacity-80 leading-tight mt-0.5'>
 								{t({ en: '8-Pad Memory', id: 'Memori 8 Pad' })}
 							</p>
 						</div>
@@ -353,8 +353,8 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 			}`}
 		>
 			<div
-				className={`ds-header-pill w-full max-w-7xl mx-auto rounded-lg border-[2.5px] sm:border-[3px] border-[#050505] bg-[#FCF0D3] px-2.5 lg:px-2.5 xl:px-5 py-1.5 flex items-center justify-between gap-1.5 sm:gap-2 xl:gap-3 ${
-					scrolled ? 'shadow-[5px_5px_0_#050505]' : 'shadow-[4px_4px_0_#050505]'
+				className={`ds-header-pill w-full max-w-7xl mx-auto rounded-[var(--radius-card)] border-[var(--border-width)] border-[var(--border-color)] bg-[var(--bg-card)]/95 backdrop-blur-sm px-2.5 lg:px-3 xl:px-5 py-1.5 flex items-center justify-between gap-1.5 sm:gap-2 xl:gap-3 ${
+					scrolled ? 'shadow-[var(--shadow-window)]' : 'shadow-[var(--shadow-card)]'
 				}`}
 			>
 				{/* Brand Emblem + Wordmark */}
@@ -369,10 +369,10 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 				>
 					<SpaghettiBrandMark className='ds-header-mark size-7 min-[390px]:size-8 sm:size-9 shrink-0 transition-transform duration-150 group-hover:-rotate-6 group-hover:scale-105' />
 					<div className='leading-none min-w-0'>
-						<span className='ds-header-brand block font-display font-black text-[13px] min-[390px]:text-sm sm:text-base tracking-tight text-[#050505] whitespace-nowrap'>
+						<span className='ds-header-brand block font-display font-black text-[13px] min-[390px]:text-sm sm:text-base tracking-tight text-[var(--ink-primary)] whitespace-nowrap'>
 							KRISTIANTO
 						</span>
-						<span className='ds-header-sub hidden min-[410px]:block font-mono text-[9px] font-extrabold uppercase tracking-wider text-[#C5432F] whitespace-nowrap'>
+						<span className='ds-header-sub hidden min-[410px]:block font-mono text-[9px] font-bold uppercase tracking-wider text-[var(--accent-primary)] whitespace-nowrap'>
 							{t({ en: 'FILM · MOTION · CODE', id: 'FILM · MOTION · KODE' })}
 						</span>
 					</div>
@@ -422,23 +422,19 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 												isPortfolio ? 'w-[360px]' : 'w-[408px]'
 											}`}
 										>
-											<div className='ds-os-window rounded-lg overflow-hidden'>
-												<div className='flex items-center justify-between gap-2 px-3 py-1.5 bg-[#4D9DE0] border-b-[3px] border-[#050505]'>
-													<div className='flex items-center gap-2 min-w-0 flex-1'>
-														<span className='size-2.5 rounded-full bg-[#FFD426] border border-[#050505] shrink-0' />
-														<span className='font-mono text-[10px] font-black text-[#050505] uppercase truncate'>
-															{isPortfolio
-																? t({
-																		en: 'PORTFOLIO · VIDEOS & PROFILE',
-																		id: 'PORTOFOLIO · VIDEO & PROFIL',
-																	})
-																: t({
-																		en: 'CRAFT LAB · PROCESS & MINI GAMES',
-																		id: 'LAB KREATIF · PROSES & MINI GAME',
-																	})}
-														</span>
-														<div className='flex-1 h-2 ds-titlebar-grips' aria-hidden='true' />
-													</div>
+											<div className='ds-editorial-surface rounded-[var(--radius-card)] shadow-[var(--shadow-window)] overflow-hidden'>
+												<div className='flex items-center justify-between gap-2 px-3.5 py-2 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
+													<span className='font-mono text-[10px] font-black text-[var(--ink-muted)] uppercase tracking-wider truncate'>
+														{isPortfolio
+															? t({
+																	en: 'PORTFOLIO · VIDEOS & PROFILE',
+																	id: 'PORTOFOLIO · VIDEO & PROFIL',
+																})
+															: t({
+																	en: 'CRAFT LAB · PROCESS & MINI GAMES',
+																	id: 'LAB KREATIF · PROSES & MINI GAME',
+																})}
+													</span>
 													<button
 														type='button'
 														data-sfx='close'
@@ -448,12 +444,12 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 																: t({ en: 'Close craft lab menu', id: 'Tutup menu lab kreatif' })
 														}
 														onClick={() => setOpenMenu(null)}
-														className='size-4 rounded-sm bg-[#FCF0D3] border border-[#050505] inline-flex items-center justify-center text-[9px] font-black leading-none cursor-pointer shrink-0'
+														className='size-5 rounded-[var(--radius-control)] bg-[var(--bg-card)] border border-[var(--border-subtle)] inline-flex items-center justify-center text-[var(--ink-primary)] hover:bg-[var(--accent-highlight)] cursor-pointer shrink-0'
 													>
-														✕
+														<CloseIcon className='size-3' />
 													</button>
 												</div>
-												<div className='bg-[#FCF0D3] divide-y divide-[#050505]/15'>
+												<div className='bg-[var(--bg-card)] divide-y divide-[var(--border-subtle)]'>
 													{isPortfolio
 														? renderPortfolioDropdownItems(false)
 														: renderCraftLabDropdownItems(false)}
@@ -504,7 +500,7 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 							e.preventDefault();
 							jumpToSection('#contact');
 						}}
-						className='ds-header-cta hidden sm:inline-flex items-center justify-center whitespace-nowrap rounded border-2 border-[#050505] bg-[#FD6141] hover:bg-[#FFD426] text-[#050505] font-display font-black text-xs px-3 py-1.5 ml-0.5 shadow-[3px_3px_0_#050505] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-[background-color,transform,box-shadow] duration-150 shrink-0'
+						className='ds-header-cta ds-btn-primary hidden sm:inline-flex items-center justify-center whitespace-nowrap font-display font-black text-xs px-3 py-1.5 ml-0.5 shrink-0'
 					>
 						{t({ en: 'Start a Project', id: 'Mulai Proyek' })}
 					</a>
@@ -521,7 +517,7 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 								: t({ en: 'Open navigation menu', id: 'Buka menu navigasi' })
 						}
 						aria-expanded={mobileOpen}
-						className='ds-header-menu-btn lg:hidden w-8 h-7 min-[360px]:w-9 min-[360px]:h-8 min-[390px]:w-9 min-[390px]:h-9 sm:w-10 sm:h-9 rounded border-[1.5px] border-[#050505] bg-[#FFFFFF] text-[#050505] shadow-[2px_2px_0_#050505] cursor-pointer shrink-0 inline-flex items-center justify-center'
+						className='ds-header-menu-btn lg:hidden w-8 h-7 min-[360px]:w-9 min-[360px]:h-8 min-[390px]:w-9 min-[390px]:h-9 sm:w-10 sm:h-9 rounded-[var(--radius-control)] border-[var(--border-width)] border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--ink-primary)] cursor-pointer shrink-0 inline-flex items-center justify-center'
 					>
 						{mobileOpen ? (
 							<CloseIcon className='size-4 min-[360px]:size-5' />
@@ -536,27 +532,23 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 			{mobileOpen && (
 				<div
 					data-sfx-gain='0.66'
-					className='lg:hidden mt-2 mx-auto w-full max-w-7xl ds-os-window rounded-lg overflow-hidden'
+					className='lg:hidden mt-2 mx-auto w-full max-w-7xl ds-editorial-surface shadow-[var(--shadow-window)] rounded-[var(--radius-card)] overflow-hidden'
 				>
-					<div className='flex items-center justify-between px-4 py-2 bg-[#4D9DE0] border-b-[3px] border-[#050505]'>
-						<div className='flex items-center gap-2 min-w-0 flex-1'>
-							<span className='size-2.5 rounded-full bg-[#FFD426] border border-[#050505] shrink-0' />
-							<span className='font-mono text-xs font-black text-[#050505]'>
-								MENU
-							</span>
-							<div className='flex-1 h-2 ds-titlebar-grips' aria-hidden='true' />
-						</div>
+					<div className='flex items-center justify-between px-4 py-2.5 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
+						<span className='font-mono text-xs font-black tracking-wider text-[var(--ink-muted)]'>
+							MENU
+						</span>
 						<button
 							type='button'
 							data-sfx='close'
 							onClick={() => setMobileOpen(false)}
 							aria-label={t({ en: 'Close mobile menu', id: 'Tutup menu mobile' })}
-							className='size-6 rounded-sm bg-[#FCF0D3] border-2 border-[#050505] font-mono text-xs font-black text-[#050505] inline-flex items-center justify-center cursor-pointer shrink-0'
+							className='size-6 rounded-[var(--radius-control)] bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--ink-primary)] inline-flex items-center justify-center cursor-pointer shrink-0'
 						>
-							✕
+							<CloseIcon className='size-3.5' />
 						</button>
 					</div>
-					<nav className='p-3.5 sm:p-4 bg-[#F6EDD6] flex flex-col gap-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain'>
+					<nav className='p-3.5 sm:p-4 bg-[var(--bg-paper)] flex flex-col gap-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain'>
 						{NAV_LINKS.map((item) => {
 							if (item.href === '#videos' || item.href === '#craft-lab') {
 								const isPortfolio = item.href === '#videos';
@@ -572,19 +564,19 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 								return (
 									<div
 										key={item.href}
-										className='shrink-0 rounded border-2 border-[#050505] bg-white shadow-[2px_2px_0_#050505] overflow-hidden transition-colors'
+										className='shrink-0 rounded-[var(--radius-control)] border border-[var(--border-color)] bg-[var(--bg-card)] overflow-hidden transition-colors'
 									>
 										<button
 											type='button'
 											data-sfx='nav'
 											aria-expanded={isExpanded}
 											onClick={toggleAccordion}
-											className='w-full flex items-center justify-between gap-2 px-3 py-2.5 font-display font-black text-sm text-[#050505] hover:text-[#FD6141] transition-colors cursor-pointer'
+											className='w-full flex items-center justify-between gap-2 px-3 py-2.5 font-display font-extrabold text-sm text-[var(--ink-primary)] hover:text-[var(--accent-primary)] transition-colors cursor-pointer'
 										>
 											<span className='inline-flex items-center gap-2'>
 												<span>{t(item.label)}</span>
 											</span>
-											<span className='inline-flex items-center gap-1.5 font-mono text-[10px] font-black px-2 py-0.5 rounded-[2px] bg-[#FFD426] text-[#050505] border border-[#050505] whitespace-nowrap shrink-0'>
+											<span className='inline-flex items-center gap-1.5 font-mono text-[10px] font-black px-2 py-0.5 rounded-[var(--radius-control)] bg-[var(--accent-highlight)] text-[#111111] border border-[var(--border-color)] whitespace-nowrap shrink-0'>
 												{isPortfolio ? (
 													<FilmIcon className='size-3 shrink-0' />
 												) : (
@@ -600,9 +592,9 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 										</button>
 
 										{isExpanded && (
-											<div className='border-t-2 border-[#050505] bg-[#FCF0D3] divide-y divide-[#050505]/15'>
-												<div className='px-3 py-2 bg-[#F6EDD6] flex items-center justify-between'>
-													<span className='font-mono text-[10px] font-black text-[#3B404C] uppercase'>
+											<div className='border-t border-[var(--border-subtle)] bg-[var(--bg-card)] divide-y divide-[var(--border-subtle)]'>
+												<div className='px-3 py-2 bg-[var(--bg-card-subtle)] flex items-center justify-between'>
+													<span className='font-mono text-[10px] font-black text-[var(--ink-muted)] uppercase'>
 														{isPortfolio
 															? t({
 																	en: 'PORTFOLIO · VIDEOS & PROFILE',
@@ -632,7 +624,7 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 										e.preventDefault();
 										jumpToSection(item.href);
 									}}
-									className='shrink-0 font-display font-black text-sm text-[#050505] hover:text-[#FD6141] px-3 py-2 rounded border-2 border-[#050505] bg-white shadow-[2px_2px_0_#050505]'
+									className='shrink-0 font-display font-extrabold text-sm text-[var(--ink-primary)] hover:text-[var(--accent-primary)] px-3 py-2 rounded-[var(--radius-control)] border border-[var(--border-color)] bg-[var(--bg-card)]'
 								>
 									{t(item.label)}
 								</a>
@@ -642,7 +634,7 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 							type='button'
 							data-sfx='keycap'
 							onClick={() => jumpToSection('#contact')}
-							className='shrink-0 mt-1 w-full py-2.5 rounded border-2 border-[#050505] bg-[#FD6141] text-[#050505] font-display font-black text-sm shadow-[3px_3px_0_#050505] cursor-pointer'
+							className='ds-btn-primary shrink-0 mt-1 w-full py-2.5 font-display font-black text-sm cursor-pointer'
 						>
 							{t({ en: 'Send a Project Brief', id: 'Kirim Brief Proyek' })}
 						</button>

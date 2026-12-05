@@ -3,6 +3,15 @@ import TitleHeader from '../components/TitleHeader';
 import { AudioIcon, ChessIcon, LayersIcon } from '../components/Icons';
 import { useLanguage } from '../context/useLanguage';
 import { useSound, type MemePadId } from '../context/useSound';
+import { useDesignVariant } from '../context/DesignVariantContext';
+import {
+	EditingScissorsProp,
+	HandDrawnScriptDoodle,
+	HandInkedSparkles,
+	MarginCallout,
+	PeekingStarburst,
+} from '../components/HandcraftArt';
+import { SpaghettiBackdropArt } from '../components/SpaghettiBackdropArt';
 import { WORKFLOW_STEPS, type CraftLabTab } from '../data/portfolioData';
 
 const VisualDiffStudio = lazy(() => import('../components/VisualDiffStudio'));
@@ -134,6 +143,8 @@ const BlueprintProcessSection = ({
 }: BlueprintProcessSectionProps = {}) => {
 	const { t } = useLanguage();
 	const { playPreset, playMeme, preloadMemes, playCountdownCue } = useSound();
+	const { isDark, isHandcraft } = useDesignVariant();
+	const hasThickBezel = isHandcraft;
 	const [internalTab, setInternalTab] = useState<CraftLabTab>('compare');
 	const activeTab = controlledTab ?? internalTab;
 	const [hasOpenedChess, setHasOpenedChess] = useState<boolean>(activeTab === 'chess');
@@ -373,9 +384,10 @@ const BlueprintProcessSection = ({
 	return (
 		<section
 			id='blueprint'
-			className='substrate-legal-pad relative overflow-x-clip border-b-[3.5px] border-[#050505] py-16 sm:py-24 scroll-mt-24'
+			className='substrate-legal-pad relative overflow-x-clip py-16 sm:py-24 scroll-mt-24'
 		>
-			<div className='max-w-7xl mx-auto px-5 sm:pl-16 md:px-14'>
+			<SpaghettiBackdropArt section='blueprint' />
+			<div className='max-w-7xl mx-auto px-5 md:px-10 relative z-10'>
 				<TitleHeader
 					figCode='FIG.02'
 					sub={t({
@@ -387,34 +399,40 @@ const BlueprintProcessSection = ({
 						id: 'Perpaduan Seni Film, Editing, Kode & Tata Suara',
 					})}
 					badgeColor='yellow'
+					onDarkMat={isDark}
+					rightSlot={
+						isHandcraft ? (
+							<HandDrawnScriptDoodle className='hidden lg:block w-24 h-20 rotate-2 shrink-0' />
+						) : undefined
+					}
 					description={t({
 						en: 'Fact-checked hooks, code-driven motion, Premiere/AE cuts, and clean audio mixing.',
 						id: 'Hook berbasis riset, animasi kode, editing Premiere/AE, dan mixing audio jernih.',
 					})}
 				/>
 
-				{/* 4 Signature Ligne-Claire Workflow Cards with Tilted Canary Drafting Tape */}
+				{/* 4 Signature Workflow Cards with Variant-Aware Tape */}
 				<div className='mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'>
 					{WORKFLOW_STEPS.map((item) => (
 						<article
 							key={item.step}
-							className='relative ds-panel-paper rounded-md p-6 pt-8 flex flex-col justify-between gap-4'
+							className='relative ds-editorial-surface p-6 pt-8 flex flex-col justify-between gap-4'
 						>
 							<div
-								className='absolute -top-3 left-5 px-2.5 py-0.5 bg-[#FFD426] border-2 border-[#050505] font-mono text-[11px] font-black text-[#050505] -rotate-2 shadow-[2px_2px_0_#050505] select-none'
+								className='ds-tape absolute -top-3 left-5 px-2.5 py-0.5 rounded-[3px] font-mono text-[11px] font-black ds-tabular -rotate-2 select-none'
 								aria-hidden='true'
 							>
 								STEP {item.step}
 							</div>
 
 							<div className='space-y-2.5'>
-								<p className='font-mono text-[10px] font-black uppercase tracking-wider text-[#3886C0] select-none'>
+								<p className='font-mono text-[10px] font-black uppercase tracking-wider text-[var(--accent-secondary)] select-none'>
 									{t(item.tag)}
 								</p>
-								<h3 className='font-display font-black text-lg text-[#050505] leading-snug'>
+								<h3 className='font-display font-extrabold text-lg text-[var(--ink-primary)] leading-snug'>
 									{t(item.title)}
 								</h3>
-								<p className='text-sm text-[#3B404C] leading-relaxed'>
+								<p className='text-sm text-[var(--ink-secondary)] leading-relaxed'>
 									{t(item.desc)}
 								</p>
 							</div>
@@ -422,17 +440,48 @@ const BlueprintProcessSection = ({
 					))}
 				</div>
 
-				{/* Style D Retro OS Interactive Craft Lab Window with Iconic Canary Chrome */}
-				<div id='craft-lab' className='mt-14 ds-os-window rounded-md overflow-hidden scroll-mt-24'>
-					<div className='flex flex-wrap items-center justify-between gap-2.5 px-4 sm:px-6 py-2.5 bg-[#FFD426] border-b-[3px] border-[#050505]'>
+				{/* Sole Intentional Retro Studio Console Window: CRAFT_LAB.EXE */}
+				<div className='relative mt-14'>
+					{isHandcraft && (
+						<>
+							<MarginCallout
+								onDarkMat={isDark}
+								direction='down-right'
+								label={t({
+									en: 'Try visual diff, sound pads & chess!',
+									id: 'Coba diff visual, pad suara & catur!',
+								})}
+								className='hidden sm:inline-flex mb-2 ml-4'
+							/>
+							<EditingScissorsProp
+								className='hidden sm:block absolute top-4 right-14 w-14 h-12 -rotate-12 z-20'
+							/>
+							<PeekingStarburst
+								className='hidden sm:block absolute top-8 -left-8 w-24 h-24 z-0'
+								fill='#E0AC3C'
+							/>
+							<HandInkedSparkles
+								className='hidden md:block absolute top-5 right-3 w-14 h-12 z-20'
+								fill='#EFE8D8'
+							/>
+						</>
+					)}
+					<div
+						id='craft-lab'
+						className={`relative z-10 overflow-hidden scroll-mt-24 ${
+							hasThickBezel ? 'ds-handcraft-frame-mustard' : 'ds-os-window'
+						}`}
+					>
+						<div className={hasThickBezel ? 'ds-handcraft-inner-paper overflow-hidden' : ''}>
+					<div className='flex flex-wrap items-center justify-between gap-2.5 px-4 sm:px-6 py-2.5 bg-[var(--accent-highlight)] border-b-[var(--border-width)] border-[var(--border-color)]'>
 						<div className='flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1'>
-							<span className='size-5 rounded-[3px] border-2 border-[#050505] bg-[#FD6141] inline-flex items-center justify-center font-mono text-[10px] font-black text-[#050505] shrink-0'>
-								⚙
+							<span className='size-5 rounded-[3px] border border-[#050505] bg-[var(--accent-primary)] inline-flex items-center justify-center text-white shrink-0'>
+								<LayersIcon className='size-3' />
 							</span>
-							<span className='px-2 py-0.5 rounded-[2px] bg-[#050505] text-[#FFD426] font-mono text-xs font-bold shrink-0'>
+							<span className='px-2 py-0.5 rounded-[2px] bg-[#111111] text-[var(--accent-highlight)] font-mono text-xs font-bold shrink-0'>
 								CRAFT_LAB.EXE
 							</span>
-							<p className='font-display font-black text-sm sm:text-base text-[#050505] leading-snug truncate'>
+							<p className='font-display font-extrabold text-sm sm:text-base text-[#111111] leading-snug truncate'>
 								{t({
 									en: 'Craft Lab — Inspect Code, Visuals & Play',
 									id: 'Lab Kreatif — Uji Kode, Visual & Main',
@@ -545,7 +594,7 @@ const BlueprintProcessSection = ({
 							>
 								{activeTab === 'chess'
 									? t({ en: 'ACTIVE', id: 'AKTIF' })
-									: t({ en: 'PLAY ♟', id: 'MAIN ♟' })}
+									: t({ en: 'PLAY', id: 'MAIN' })}
 							</span>
 						</button>
 
@@ -780,7 +829,7 @@ const BlueprintProcessSection = ({
 																onClick={playMiniSequence}
 																className='h-[44px] px-3 rounded-lg bg-[#FFFFFF] hover:bg-[#FFD426] text-[#050505] border-[2.5px] border-[#050505] font-display text-xs sm:text-sm font-black leading-none whitespace-nowrap flex items-center justify-center cursor-pointer shadow-[0_4px_0_#050505] hover:-translate-y-0.5 active:translate-y-[3px] active:shadow-none transition-all'
 															>
-																♪ DEMO
+																DEMO
 															</button>
 															<button
 																type='button'
@@ -872,7 +921,7 @@ const BlueprintProcessSection = ({
 														{gamePhase === 'level_clear' && (
 															<>
 																<span className='inline-flex items-center h-6 px-2 rounded-[4px] bg-[#050505] text-[#5CE62E] border border-[#050505] font-black leading-none shrink-0 whitespace-nowrap'>
-																	★ LVL {level} CLEAR!
+																	LVL {level} CLEAR!
 																</span>
 																<span className='font-black text-[11px] sm:text-xs truncate min-w-0'>
 																	{t({
@@ -944,12 +993,7 @@ const BlueprintProcessSection = ({
 
 										{/* Recessed Dark Graphite Pad Well + Tactile 3D Mechanical Switch Cavities */}
 										<div
-											className={`relative p-2.5 sm:p-4 bg-[#161B24] ${padWellRingClass}`}
-											style={{
-												backgroundImage:
-													'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)',
-												backgroundSize: '24px 24px',
-											}}
+											className={`relative p-2.5 sm:p-4 bg-[#161B24] ds-art-grain ${padWellRingClass}`}
 										>
 											{/* Centered Arcade Countdown Overlay (Ready Phase) */}
 											{gamePhase === 'ready' && (
@@ -1137,6 +1181,8 @@ const BlueprintProcessSection = ({
 							})()}
 						</div>
 					)}
+				</div>
+				</div>
 				</div>
 			</div>
 		</section>

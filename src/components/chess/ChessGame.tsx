@@ -2208,24 +2208,6 @@ const ChessGame = ({ isActive }: ChessGameProps) => {
 													: 'cursor-default'
 										}`}
 									>
-										{/* Subtle Cutting-Mat Micro Grid Lines on Dark Squares */}
-										{!isLightSquare &&
-											!isCheckedKing &&
-											!isPremoveSquare &&
-											!isSelected &&
-											!isLastFrom &&
-											!isLastTo && (
-												<span
-													aria-hidden='true'
-													className='pointer-events-none absolute inset-0 opacity-25'
-													style={{
-														backgroundImage:
-															'linear-gradient(to right, rgba(155,224,178,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(155,224,178,0.45) 1px, transparent 1px)',
-														backgroundSize: '100% 100%',
-													}}
-												/>
-											)}
-
 										{/* Armed Premove Destination Crisp Frame */}
 										{isPremoveTo && (
 											<span
@@ -2876,7 +2858,7 @@ const ChessGame = ({ isActive }: ChessGameProps) => {
 
 				<div
 					ref={moveListRef}
-					className={`substrate-legal-pad overflow-y-auto overscroll-contain p-2.5 sm:pl-14 font-mono text-xs text-[#050505] ${
+					className={`ds-pgn-pad overflow-y-auto overscroll-contain p-2.5 sm:pl-14 font-mono text-xs text-[#161718] ${
 						inFullscreen
 							? 'h-[120px] sm:h-[150px] lg:h-auto lg:flex-1 lg:min-h-[140px]'
 							: 'h-[175px] sm:h-[210px] lg:flex-1 lg:min-h-[150px]'
@@ -2884,7 +2866,7 @@ const ChessGame = ({ isActive }: ChessGameProps) => {
 				>
 					{snapshot.movePairs.length === 0 ? (
 						<div className='h-full flex flex-col items-center justify-center text-center px-3 space-y-1.5'>
-							<p className='font-display font-black text-xs sm:text-sm text-[#050505]'>
+							<p className='font-display font-black text-xs sm:text-sm text-[#161718]'>
 								{playerColor === 'w'
 									? t({
 											en: 'You play White. Make your opening move!',
@@ -2895,7 +2877,7 @@ const ChessGame = ({ isActive }: ChessGameProps) => {
 											id: `${opponentLabel} membuka dengan Putih. Kini giliranmu!`,
 										})}
 							</p>
-							<p className='text-[10.5px] font-bold text-[#3B404C]'>
+							<p className='text-[10.5px] font-bold text-[#494C54]'>
 								{t({
 									en: 'Your 15:00 clock stays paused until your 1st move.',
 									id: 'Waktu 15:00 belum berjalan hingga langkah pertamamu.',
@@ -2912,9 +2894,9 @@ const ChessGame = ({ isActive }: ChessGameProps) => {
 								return (
 									<div
 										key={pair.moveNo}
-										className='grid grid-cols-[2.25rem_1fr_1fr] items-center gap-1.5 px-1.5 py-0.5 rounded-sm odd:bg-[#050505]/[0.04]'
+										className='grid grid-cols-[2.25rem_1fr_1fr] items-center gap-1.5 px-1.5 py-0.5 rounded-sm odd:bg-[#141312]/[0.045]'
 									>
-										<span className='font-black text-[#3B404C] tabular-nums'>
+										<span className='font-black text-[#555963] tabular-nums'>
 											{pair.moveNo}.
 										</span>
 										{pair.white ? (
@@ -2925,8 +2907,8 @@ const ChessGame = ({ isActive }: ChessGameProps) => {
 												onClick={() => goToPly(whitePly)}
 												className={`text-left px-1.5 py-0.5 rounded-sm font-black cursor-pointer transition-colors ${
 													isWhiteActive
-														? 'bg-[#FFD426] border border-[#050505] text-[#050505]'
-														: 'text-[#050505] hover:bg-[#FFD426]/40'
+														? 'bg-[#E0AC3C] border border-[#141312] text-[#141312]'
+														: 'text-[#141312] hover:bg-[#E0AC3C]/40'
 												}`}
 											>
 												{pair.white}
@@ -2942,8 +2924,8 @@ const ChessGame = ({ isActive }: ChessGameProps) => {
 												onClick={() => goToPly(blackPly)}
 												className={`text-left px-1.5 py-0.5 rounded-sm font-black cursor-pointer transition-colors ${
 													isBlackActive
-														? 'bg-[#FFD426] border border-[#050505] text-[#050505]'
-														: 'text-[#204275] hover:bg-[#FFD426]/40'
+														? 'bg-[#E0AC3C] border border-[#141312] text-[#141312]'
+														: 'text-[#1E4773] hover:bg-[#E0AC3C]/40'
 												}`}
 											>
 												{pair.black}

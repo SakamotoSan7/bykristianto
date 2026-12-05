@@ -3,6 +3,14 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'r
 import TitleHeader from '../components/TitleHeader';
 import { ArrowUpRightIcon, CheckIcon, DownloadIcon } from '../components/Icons';
 import { useLanguage } from '../context/useLanguage';
+import { useDesignVariant } from '../context/DesignVariantContext';
+import {
+	HandDrawnEnvelopeDoodle,
+	HandInkedSparkles,
+	MarginCallout,
+	PostageStampProp,
+} from '../components/HandcraftArt';
+import { SpaghettiBackdropArt } from '../components/SpaghettiBackdropArt';
 import {
 	getLocalizedCvLink,
 	PUBLIC_CONTACT,
@@ -90,6 +98,8 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 	const lastAutoMessageRef = useRef<string>('');
 	const lastAutoTopicRef = useRef<LocalizedText | null>(null);
 	const { lang, t } = useLanguage();
+	const { isDark, isHandcraft } = useDesignVariant();
+	const hasThickBezel = isHandcraft;
 
 	const localizedOptions = DEFAULT_PROJECT_OPTIONS.map((item) => t(item));
 
@@ -389,9 +399,10 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 	return (
 		<section
 			id='contact'
-			className='substrate-legal-pad relative overflow-x-clip border-b-[3.5px] border-[#050505] py-16 sm:py-24 scroll-mt-20'
+			className='substrate-legal-pad relative overflow-x-clip py-16 sm:py-24 scroll-mt-20'
 		>
-			<div className='max-w-7xl mx-auto px-5 sm:pl-16 md:px-14'>
+			<SpaghettiBackdropArt section='contact' />
+			<div className='max-w-7xl mx-auto px-5 md:px-10 relative z-10'>
 				<TitleHeader
 					figCode='FIG.06'
 					sub={t({
@@ -403,6 +414,12 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 						id: 'Kirim Brief atau Hubungi Langsung',
 					})}
 					badgeColor='red'
+					onDarkMat={isDark}
+					rightSlot={
+						isHandcraft ? (
+							<HandDrawnEnvelopeDoodle className='hidden lg:block w-24 h-20 -rotate-3 shrink-0' />
+						) : undefined
+					}
 					description={t({
 						en: 'Open for freelance video projects, interactive websites, and creative team roles.',
 						id: 'Tersedia untuk jasa produksi video, pembuatan website, maupun posisi tim kreatif.',
@@ -410,24 +427,48 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 				/>
 
 				<div className='mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'>
-					{/* Left: Style D Retro OS Dispatch Brief Form with Canary Chrome */}
-					<div className='lg:col-span-7 ds-os-window rounded-md overflow-hidden bg-[#FCF0D3]'>
-						<div className='flex items-center justify-between gap-2 px-3 sm:px-4 py-2 bg-[#FFD426] border-b-[3px] border-[#050505]'>
+					{/* Left: Editorial Project Brief Sheet */}
+					<div className='lg:col-span-7 relative'>
+						{isHandcraft && (
+							<>
+								<MarginCallout
+									onDarkMat={isDark}
+									direction='down-right'
+									label={t({
+										en: 'Fill brief → instant WA or email!',
+										id: 'Isi brief → kirim WA atau email!',
+									})}
+									className='hidden sm:inline-flex mb-2 ml-4'
+								/>
+								<PostageStampProp
+									className='hidden sm:block absolute top-1 right-4 w-12 h-12 rotate-6 z-20'
+								/>
+							</>
+						)}
+					<div
+						className={`overflow-hidden ${
+							hasThickBezel ? 'ds-handcraft-frame-mustard' : 'ds-editorial-surface'
+						}`}
+					>
+						<div className={hasThickBezel ? 'ds-handcraft-inner-paper overflow-hidden' : ''}>
+						<div className='flex items-center justify-between gap-2 px-5 py-2.5 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
 							<div className='flex items-center gap-2 min-w-0 flex-1'>
-								<span className='size-3.5 rounded-xs bg-[#5CE62E] border-2 border-[#050505] inline-block shrink-0' />
-								<span className='font-mono text-[11px] sm:text-xs font-black text-[#050505] truncate'>
-									PROJECT_BRIEF.FORM
+								<span className='size-2 rounded-full bg-[var(--accent-tertiary)] inline-block shrink-0' />
+								<span className='font-mono text-[11px] font-black text-[var(--ink-primary)] tracking-wider truncate'>
+									{t({ en: 'PROJECT BRIEF SHEET', id: 'LEMBAR BRIEF PROYEK' })}
 								</span>
-								<div className='hidden sm:block flex-1 h-2.5 ds-titlebar-grips' aria-hidden='true' />
 							</div>
+							<span className='font-mono text-[10px] font-bold text-[var(--ink-muted)]'>
+								WA / EMAIL
+							</span>
 						</div>
 
 						<div className='p-6 sm:p-8'>
-							<div className='pb-4 mb-5 border-b border-dashed border-[#050505]/25'>
-								<h3 className='font-display font-black text-2xl text-[#050505]'>
+							<div className='pb-4 mb-5 border-b border-dashed border-[var(--border-subtle)]'>
+								<h3 className='ds-heading-editorial text-2xl text-[var(--ink-primary)]'>
 									{t({ en: 'Project Request Sheet', id: 'Formulir Kebutuhan Proyek' })}
 								</h3>
-								<p className='text-xs sm:text-sm text-[#3B404C] mt-1'>
+								<p className='text-xs sm:text-sm text-[var(--ink-secondary)] mt-1'>
 									{t({
 										en: 'Send a brief directly via WhatsApp or Email.',
 										id: 'Kirim brief langsung lewat WhatsApp atau Email.',
@@ -466,14 +507,14 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 											value={form.name}
 											onChange={handleChange}
 											placeholder={t({ en: 'e.g. Alex / Creative Lead', id: 'Misal: Budi / Tim Brand' })}
-											className='w-full rounded-sm border-2 border-[#050505]/75 bg-white px-4 py-3 text-sm font-medium text-[#050505] placeholder:text-[#3B404C]/60 focus:border-[#050505] focus:bg-[#FAF3CF] focus:shadow-[3px_3px_0_#050505] focus:outline-none transition-all'
+											className='w-full rounded-[var(--radius-control)] border border-[var(--border-color)] bg-white px-4 py-3 text-sm font-medium text-[#111111] placeholder:text-[#525763]/70 focus:border-[var(--accent-primary)] focus:bg-[var(--bg-accent-soft)]/35 transition-colors'
 										/>
 									</div>
 
 									<div>
 										<label
 											htmlFor='contact-email'
-											className='block font-mono text-xs font-black uppercase text-[#050505] mb-1.5'
+											className='block font-mono text-xs font-black uppercase text-[var(--ink-primary)] mb-1.5'
 										>
 											{t({ en: 'Email (Optional for WA)', id: 'Email (Opsional untuk WA)' })}
 										</label>
@@ -485,7 +526,7 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 											value={form.email}
 											onChange={handleChange}
 											placeholder='name@company.com'
-											className='w-full rounded-sm border-2 border-[#050505]/75 bg-white px-4 py-3 text-sm font-medium text-[#050505] placeholder:text-[#3B404C]/60 focus:border-[#050505] focus:bg-[#FAF3CF] focus:shadow-[3px_3px_0_#050505] focus:outline-none transition-all'
+											className='w-full rounded-[var(--radius-control)] border border-[var(--border-color)] bg-white px-4 py-3 text-sm font-medium text-[#111111] placeholder:text-[#525763]/70 focus:border-[var(--accent-primary)] focus:bg-[var(--bg-accent-soft)]/35 transition-colors'
 										/>
 									</div>
 								</div>
@@ -493,7 +534,7 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 								<div>
 									<label
 										htmlFor='contact-type'
-										className='block font-mono text-xs font-black uppercase text-[#050505] mb-1.5'
+										className='block font-mono text-xs font-black uppercase text-[var(--ink-primary)] mb-1.5'
 									>
 										{t({ en: 'Service / Project Type', id: 'Jenis Layanan / Proyek' })}
 									</label>
@@ -502,7 +543,7 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 										name='projectType'
 										value={form.projectType}
 										onChange={handleChange}
-										className='w-full rounded-sm border-2 border-[#050505]/75 bg-white px-4 py-3 text-sm font-bold text-[#050505] focus:border-[#050505] focus:bg-[#FAF3CF] focus:shadow-[3px_3px_0_#050505] focus:outline-none cursor-pointer transition-all'
+										className='w-full rounded-[var(--radius-control)] border border-[var(--border-color)] bg-white px-4 py-3 text-sm font-bold text-[#111111] focus:border-[var(--accent-primary)] focus:bg-[var(--bg-accent-soft)]/35 cursor-pointer transition-colors'
 									>
 										{selectOptions.map((opt) => (
 											<option key={opt} value={opt}>
@@ -515,7 +556,7 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 								<div>
 									<label
 										htmlFor='contact-message'
-										className='block font-mono text-xs font-black uppercase text-[#050505] mb-1.5'
+										className='block font-mono text-xs font-black uppercase text-[var(--ink-primary)] mb-1.5'
 									>
 										{t({ en: 'Project Details & Timeline', id: 'Detail Proyek, Referensi & Tenggat' })}
 									</label>
@@ -531,7 +572,7 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 											en: 'Share your topic, aspect ratio (9:16 / 16:9), website goals, or hiring role...',
 											id: 'Jelaskan topik video, rasio layar (9:16 / 16:9), konsep website, referensi gaya, atau posisi kerja...',
 										})}
-										className='w-full rounded-sm border-2 border-[#050505]/75 bg-white px-4 py-3 text-sm font-medium text-[#050505] placeholder:text-[#3B404C]/60 focus:border-[#050505] focus:bg-[#FAF3CF] focus:shadow-[3px_3px_0_#050505] focus:outline-none transition-all'
+										className='w-full rounded-[var(--radius-control)] border border-[var(--border-color)] bg-white px-4 py-3 text-sm font-medium text-[#111111] placeholder:text-[#525763]/70 focus:border-[var(--accent-primary)] focus:bg-[var(--bg-accent-soft)]/35 transition-colors'
 									/>
 								</div>
 
@@ -574,7 +615,7 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 									<button
 										type='submit'
 										data-sfx='bell'
-										className='rounded-lg border-[2.5px] border-[#050505] bg-[#5CE62E] hover:bg-[#FFD426] text-[#050505] px-6 py-3 text-sm font-display font-black inline-flex items-center gap-1.5 cursor-pointer shadow-[4px_4px_0_#050505] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none transition-all'
+										className='rounded-[var(--radius-control)] border-[var(--border-width)] border-[var(--border-color)] bg-[#5CE62E] hover:bg-[var(--accent-highlight)] text-[#111111] px-6 py-3 text-sm font-display font-black inline-flex items-center gap-1.5 cursor-pointer shadow-[var(--shadow-interactive)] hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none transition-all'
 									>
 										<span>
 											{t({
@@ -590,7 +631,7 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 										data-sfx='bell'
 										disabled={loading || cooldownSeconds > 0}
 										onClick={handleEmailSend}
-										className='rounded-lg border-2 border-[#050505]/80 bg-white hover:bg-[#FFD426] px-5 py-3 text-sm font-display font-bold text-[#050505] inline-flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-white transition-colors'
+										className='ds-btn-secondary px-5 py-3 text-sm font-display font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60'
 									>
 										<span>
 											{loading
@@ -607,32 +648,40 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 								</div>
 							</form>
 						</div>
+						</div>
+					</div>
 					</div>
 
 					{/* Right: Direct Channels Card */}
-					<div className='lg:col-span-5 ds-panel rounded-md p-6 sm:p-8 space-y-5 bg-[#FCF0D3]'>
+					<div className='lg:col-span-5 relative ds-editorial-surface p-6 sm:p-8 space-y-5'>
+						{isHandcraft && (
+							<HandInkedSparkles
+								className='hidden sm:block absolute -top-5 -right-4 w-12 h-10 z-10'
+								fill='#F2C044'
+							/>
+						)}
 						<div className='flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-bold'>
-							<span className='inline-flex items-center gap-1.5 text-[#050505]'>
-								<span className='size-2 rounded-full bg-[#5CE62E] border border-[#050505]' />
+							<span className='inline-flex items-center gap-1.5 text-[var(--ink-primary)]'>
+								<span className='size-2 rounded-full bg-[var(--accent-tertiary)] border border-[var(--border-color)]' />
 								<span>{t({ en: 'AVAILABLE FOR PROJECTS', id: 'SIAP UNTUK PROYEK' })}</span>
 							</span>
-							<span className='font-black text-[#3886C0]'>
+							<span className='font-black text-[var(--accent-secondary)]'>
 								{t({ en: 'INDONESIA · REMOTE', id: 'INDONESIA · REMOTE' })}
 							</span>
 						</div>
 
-						<div className='flex items-center gap-3.5 pb-4 border-b border-dashed border-[#050505]/20'>
+						<div className='flex items-center gap-3.5 pb-4 border-b border-dashed border-[var(--border-subtle)]'>
 							<img
 								src='/images/me/studio/avatar-kristianto.webp'
 								alt='Kristianto'
 								loading='lazy'
-								className='size-14 sm:size-16 shrink-0 rounded-sm border-2 border-[#050505] object-cover object-top bg-[#14171D]'
+								className='size-14 sm:size-16 shrink-0 rounded-[var(--radius-control)] border border-[var(--border-color)] object-cover object-top bg-[#14171D]'
 							/>
 							<div className='min-w-0 space-y-0.5'>
-								<p className='font-display font-black text-base text-[#050505] leading-tight truncate'>
+								<p className='font-display font-black text-base text-[var(--ink-primary)] leading-tight truncate'>
 									Kristianto, S.Sn
 								</p>
-								<p className='font-mono text-[11px] font-bold text-[#C5432F] leading-snug'>
+								<p className='font-mono text-[11px] font-bold text-[var(--accent-primary)] leading-snug'>
 									{t({
 										en: 'Video Editor & Creative Technologist',
 										id: 'Video Editor & Creative Producer',
@@ -642,7 +691,7 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 						</div>
 
 						<div className='space-y-3 font-mono text-xs'>
-							<p className='font-black text-[#3B404C] uppercase'>
+							<p className='font-black text-[var(--ink-muted)] uppercase'>
 								{t({ en: 'Direct Channels:', id: 'Kontak Resmi:' })}
 							</p>
 							<a
@@ -650,7 +699,7 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 								target='_blank'
 								rel='noopener noreferrer'
 								data-sfx='bell'
-								className='inline-flex items-center gap-2 px-3.5 py-2 rounded border-2 border-[#050505] bg-[#5CE62E] hover:bg-[#FFD426] text-xs sm:text-sm font-black text-[#050505] shadow-[3px_3px_0_#050505] hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none transition-all'
+								className='inline-flex items-center gap-2 px-3.5 py-2 rounded-[var(--radius-control)] border-[var(--border-width)] border-[var(--border-color)] bg-[#5CE62E] hover:bg-[var(--accent-highlight)] text-xs sm:text-sm font-black text-[#111111] shadow-[var(--shadow-interactive)] hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none transition-all'
 							>
 								<span>WhatsApp: {PUBLIC_CONTACT.whatsappDisplay}</span>
 								<ArrowUpRightIcon className='size-3.5' />

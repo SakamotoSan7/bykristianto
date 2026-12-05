@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { LanguageProvider } from './context/LanguageContext';
 import { SoundProvider } from './context/SoundContext';
+import { DesignVariantProvider } from './context/DesignVariantContext';
 import { SpaghettiSvgDefs } from './components/SpaghettiArt';
+import { HandcraftSvgDefs, StudioSectionDivider } from './components/HandcraftArt';
 import NavBar from './components/NavBar';
 import Hero from './sections/Hero';
 import StudioDeskSection from './sections/StudioDeskSection';
@@ -13,6 +15,7 @@ import ShowcaseSection from './sections/ShowcaseSection';
 import Contact, { type ContactPreselection } from './sections/Contact';
 import Footer from './sections/Footer';
 import AudioUnlockBar from './components/AudioUnlockBar';
+import DesignVariantSwitcher from './components/DesignVariantSwitcher';
 import type { CraftLabTab, LocalizedText } from './data/portfolioData';
 
 const App = () => {
@@ -36,33 +39,61 @@ const App = () => {
 	};
 
 	return (
-		<LanguageProvider>
-			<SoundProvider>
-				<div className='min-h-screen overflow-x-clip bg-[#F6EDD6] text-[#050505] selection:bg-[#FFD426] selection:text-[#050505]'>
-					<SpaghettiSvgDefs />
-					<NavBar onSelectCraftTab={handleSelectCraftTab} />
-					<main>
+		<DesignVariantProvider>
+			<LanguageProvider>
+				<SoundProvider>
+					<div className='min-h-screen overflow-x-clip bg-[var(--bg-page)] text-[var(--ink-primary)] selection:bg-[var(--accent-highlight)] selection:text-[#111111]'>
+						<SpaghettiSvgDefs />
+						<HandcraftSvgDefs />
+						<NavBar onSelectCraftTab={handleSelectCraftTab} />
+					<main className='ds-studio-grid-canvas'>
 						<Hero />
 						<VideoPortfolioSection onSelectStyleForContact={handleSelectPackageForContact} />
+						<StudioSectionDivider
+							variant='ruler'
+							label={{ en: '01 · STUDIO DESK', id: '01 · MEJA STUDIO' }}
+						/>
 						<StudioDeskSection onSelectServiceTrack={setActiveServiceTrack} />
+						<StudioSectionDivider
+							variant='perforation'
+							label={{ en: '02 · WORKFLOW & CRAFT LAB', id: '02 · ALUR & LAB KREATIF' }}
+						/>
 						<BlueprintProcessSection
 							activeTab={activeCraftTab}
 							onTabChange={setActiveCraftTab}
+						/>
+						<StudioSectionDivider
+							variant='clapper-ticks'
+							label={{ en: '03 · PACKAGES & SERVICES', id: '03 · PAKET & JASA' }}
 						/>
 						<ServicesSection
 							activeTrack={activeServiceTrack}
 							onTrackChange={setActiveServiceTrack}
 							onSelectPackageForContact={handleSelectPackageForContact}
 						/>
+						<StudioSectionDivider
+							variant='timecode'
+							label={{ en: '04 · CREDITS & ARCHIVE', id: '04 · KREDIT & ARSIP' }}
+						/>
 						<ExperienceSection />
+						<StudioSectionDivider
+							variant='crop-marks'
+							label={{ en: '05 · WEB BUILDS & STACK', id: '05 · PROYEK WEB & TOOLS' }}
+						/>
 						<ShowcaseSection />
+						<StudioSectionDivider
+							variant='airmail'
+							label={{ en: '06 · DISPATCH BRIEF', id: '06 · KIRIM BRIEF' }}
+						/>
 						<Contact preselectedSelection={preselectedTopic} />
 					</main>
 					<Footer />
 					<AudioUnlockBar />
+					<DesignVariantSwitcher />
 				</div>
 			</SoundProvider>
 		</LanguageProvider>
+		</DesignVariantProvider>
 	);
 };
 

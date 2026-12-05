@@ -4,6 +4,44 @@ import { useSound } from '../context/useSound';
 
 type DiffModeId = 'vertical' | 'horizontal' | 'editing';
 
+let cachedGrainCanvas: HTMLCanvasElement | null = null;
+const grainPatternByCtx = new WeakMap<CanvasRenderingContext2D, CanvasPattern | null>();
+
+function getVariant1aCanvasPattern(ctx: CanvasRenderingContext2D): CanvasPattern | null {
+	if (grainPatternByCtx.has(ctx)) {
+		return grainPatternByCtx.get(ctx) ?? null;
+	}
+	if (!cachedGrainCanvas) {
+		const size = 128;
+		const off = document.createElement('canvas');
+		off.width = size;
+		off.height = size;
+		const octx = off.getContext('2d');
+		if (octx) {
+			const img = octx.createImageData(size, size);
+			const d = img.data;
+			let s = 20261205;
+			for (let i = 0; i < d.length; i += 4) {
+				s = (s * 1664525 + 1013904223) >>> 0;
+				const u = (s >>> 8) / 16777216;
+				const pos = u >= 0.5;
+				d[i] = pos ? 255 : 20;
+				d[i + 1] = pos ? 252 : 19;
+				d[i + 2] = pos ? 244 : 18;
+				s = (s * 1664525 + 1013904223) >>> 0;
+				const mag = (s >>> 24) / 255;
+				// Dark-calibrated subtle Variant 1A alpha matching paper-grain-1a-dark.png
+				d[i + 3] = Math.round(mag * (pos ? 4 : 11));
+			}
+			octx.putImageData(img, 0, 0);
+		}
+		cachedGrainCanvas = off;
+	}
+	const pat = ctx.createPattern(cachedGrainCanvas, 'repeat');
+	grainPatternByCtx.set(ctx, pat);
+	return pat;
+}
+
 interface DiffModeSpec {
 	id: DiffModeId;
 	tabNum: string;
@@ -884,24 +922,15 @@ function HorizontalVideoCanvas({ isAfter }: { isAfter: boolean }) {
 				ctx.textAlign = 'left';
 			} else {
 				// AFTER: Vox-Style 16:9 Widescreen Documentary ("Why Widening Highways Stays Jammed")
-				// Crisp textured warm editorial canvas, NO weird loupe/spotlight circles!
+				// Crisp textured warm editorial paper without grid lines
 				ctx.fillStyle = '#FCF0D3';
 				ctx.fillRect(0, 0, w, h);
 
-				ctx.strokeStyle = 'rgba(56, 134, 192, 0.14)';
-				ctx.lineWidth = 1;
-				const g = Math.max(16, Math.round(w / 18));
-				for (let gx = 0; gx < w; gx += g) {
-					ctx.beginPath();
-					ctx.moveTo(gx, 0);
-					ctx.lineTo(gx, h);
-					ctx.stroke();
-				}
-				for (let gy = 0; gy < h; gy += g) {
-					ctx.beginPath();
-					ctx.moveTo(0, gy);
-					ctx.lineTo(w, gy);
-					ctx.stroke();
+				// Variant 1A whisper stochastic paper grain inside 16:9 canvas (zero dotted rows)
+				const grainPat = getVariant1aCanvasPattern(ctx);
+				if (grainPat) {
+					ctx.fillStyle = grainPat;
+					ctx.fillRect(0, 0, w, h);
 				}
 
 				const scene = phaseT < 2.1 ? 0 : phaseT < 4.3 ? 1 : phaseT < 6.4 ? 2 : 3;
@@ -1240,15 +1269,10 @@ function HorizontalLayer({ isAfter }: { isAfter: boolean }) {
 				isAfter ? 'bg-[#122640]' : 'bg-[#1D2028]'
 			}`}
 		>
-			{/* Blueprint Background */}
+			{/* Subtle Dark-Calibrated Variant 1A Paper Overlay (matches canvas) */}
 			<div
-				className='pointer-events-none absolute inset-0 opacity-20'
-				style={{
-					backgroundImage: isAfter
-						? 'linear-gradient(to right, rgba(252,240,211,0.3) 1px, transparent 1px), linear-gradient(to bottom, rgba(252,240,211,0.3) 1px, transparent 1px)'
-						: 'linear-gradient(to right, rgba(255,255,255,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.18) 1px, transparent 1px)',
-					backgroundSize: '26px 26px',
-				}}
+				className='pointer-events-none absolute inset-0 ds-art-grain opacity-75'
+				aria-hidden='true'
 			/>
 
 			{/* Corner Badge strictly isolated on Before or After side */}
@@ -1443,21 +1467,11 @@ function ReelsVideoCanvas({ isAfter }: { isAfter: boolean }) {
 			}
 			ctx.fillRect(0, 0, w, h);
 
-			// Blueprint grid inside vertical frame
-			ctx.strokeStyle = isAfter ? 'rgba(252,240,211,0.12)' : 'rgba(255,255,255,0.05)';
-			ctx.lineWidth = 1;
-			const step = 18;
-			for (let x = 0; x < w; x += step) {
-				ctx.beginPath();
-				ctx.moveTo(x, 0);
-				ctx.lineTo(x, h);
-				ctx.stroke();
-			}
-			for (let y = 0; y < h; y += step) {
-				ctx.beginPath();
-				ctx.moveTo(0, y);
-				ctx.lineTo(w, y);
-				ctx.stroke();
+			// Variant 1A whisper paper grain inside vertical frame (zero dotted rows)
+			const grainPat = getVariant1aCanvasPattern(ctx);
+			if (grainPat) {
+				ctx.fillStyle = grainPat;
+				ctx.fillRect(0, 0, w, h);
 			}
 
 			if (!isAfter) {
@@ -1509,14 +1523,11 @@ function ReelsVideoCanvas({ isAfter }: { isAfter: boolean }) {
 				ctx.fillStyle = bgGrad;
 				ctx.fillRect(0, 0, w, h);
 
-				// Subtle architectural coordinate lines spanning full portrait viewport
-				ctx.strokeStyle = 'rgba(252, 240, 211, 0.08)';
-				ctx.lineWidth = 1;
-				for (let gy = 28; gy < h; gy += 28) {
-					ctx.beginPath();
-					ctx.moveTo(0, gy);
-					ctx.lineTo(w, gy);
-					ctx.stroke();
+				// Variant 1A whisper paper grain across portrait frame
+				const grainPat = getVariant1aCanvasPattern(ctx);
+				if (grainPat) {
+					ctx.fillStyle = grainPat;
+					ctx.fillRect(0, 0, w, h);
 				}
 
 				// Safe horizontal workspace bounds leaving IG right engagement buttons 100% clear!
@@ -1777,15 +1788,10 @@ function ReelsStageLayer({ isAfter }: { isAfter: boolean }) {
 				isAfter ? 'bg-[#183862]' : 'bg-[#1F232B]'
 			}`}
 		>
-			{/* Studio Backdrop Blueprint Grid */}
+			{/* Subtle Dark-Calibrated Variant 1A Paper Overlay (matches canvas) */}
 			<div
-				className='pointer-events-none absolute inset-0 opacity-20'
-				style={{
-					backgroundImage: isAfter
-						? 'linear-gradient(to right, rgba(252,240,211,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(252,240,211,0.35) 1px, transparent 1px)'
-						: 'linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px)',
-					backgroundSize: '26px 26px',
-				}}
+				className='pointer-events-none absolute inset-0 ds-art-grain opacity-75'
+				aria-hidden='true'
 			/>
 
 			{/* Corner Badge: strictly on BEFORE or AFTER side */}

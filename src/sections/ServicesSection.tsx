@@ -7,6 +7,13 @@ import {
 import TitleHeader from '../components/TitleHeader';
 import { ServicePackageArtwork } from '../components/SpaghettiArt';
 import { useLanguage } from '../context/useLanguage';
+import { useDesignVariant } from '../context/DesignVariantContext';
+import {
+	HandCutOctaBadge,
+	HandDrawnClapperboard,
+	PeekingStarburst,
+} from '../components/HandcraftArt';
+import { SpaghettiBackdropArt } from '../components/SpaghettiBackdropArt';
 import {
 	VIDEO_SERVICE_PACKAGES,
 	WEB_SERVICE_PACKAGES,
@@ -48,6 +55,7 @@ const ServiceCard = ({
 	onSelect,
 }: ServiceCardProps) => {
 	const { t } = useLanguage();
+	const { isHandcraft } = useDesignVariant();
 	const packageTitle = t(pkg.title);
 	const selectionLabel: LocalizedText = addonApplied
 		? {
@@ -59,33 +67,42 @@ const ServiceCard = ({
 
 	return (
 		<article
-			className={`rounded-md border-[3px] border-[#050505] bg-[#FCF0D3] shadow-[5px_5px_0_#050505] overflow-hidden flex flex-col justify-between transition-colors ${className}`}
+			className={`ds-editorial-surface overflow-hidden flex flex-col justify-between transition-colors ${className}`}
 		>
 			<div>
-				{/* Clean Archival Card Header Strip (max 2 visual anchors) */}
-				<div className='flex items-center justify-between gap-2 px-4 py-2 border-b-[2.5px] border-[#050505] bg-[#F6EDD6]'>
+				{/* Clean Archival Card Header Strip */}
+				<div className='flex items-center justify-between gap-2 px-4 py-2.5 border-b border-[var(--border-subtle)] bg-[var(--bg-card-subtle)]'>
 					<div className='flex items-center gap-2 shrink-0'>
 						<span
-							className='size-3 rounded-full border-2 border-[#050505] shrink-0'
+							className='size-2.5 rounded-full border border-[var(--border-color)] shrink-0'
 							style={{ backgroundColor: pkg.accentColor }}
 							aria-hidden='true'
 						/>
-						<span className='font-mono text-[11px] font-black tracking-wide text-[#050505] whitespace-nowrap'>
+						<span className='font-mono text-[11px] font-black tracking-wide text-[var(--ink-primary)] whitespace-nowrap'>
 							{pkg.badge}
 						</span>
 					</div>
 
-					<span
-						className={`px-2 py-0.5 rounded-[2px] border border-[#050505] font-mono text-[9.5px] font-black text-[#050505] uppercase select-none whitespace-nowrap ${
-							addonApplied ? 'bg-[#5CE62E]' : 'bg-[#FFD426]/85'
-						}`}
-					>
-						{addonApplied ? '+ VIDEO' : t(pkg.stickerTag)}
-					</span>
+					{isHandcraft ? (
+						<HandCutOctaBadge
+							tone={addonApplied ? 'mint' : 'mustard'}
+							className='font-mono text-[9.5px] font-black uppercase whitespace-nowrap shrink-0'
+						>
+							{addonApplied ? '+ VIDEO' : t(pkg.stickerTag)}
+						</HandCutOctaBadge>
+					) : (
+						<span
+							className={`px-2 py-0.5 border border-[var(--border-color)] rounded-[3px] font-mono text-[9.5px] font-black text-[#111111] uppercase select-none whitespace-nowrap ${
+								addonApplied ? 'bg-[#5CE62E]' : 'bg-[var(--accent-highlight)]/85'
+							}`}
+						>
+							{addonApplied ? '+ VIDEO' : t(pkg.stickerTag)}
+						</span>
+					)}
 				</div>
 
 				{/* Flush-Top Ligne-Claire Illustration Viewport */}
-				<div className='aspect-[18/11] w-full overflow-hidden border-b-[2.5px] border-[#050505] bg-[#121212]'>
+				<div className='aspect-[18/11] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#121212]'>
 					<ServicePackageArtwork artKey={pkg.artKey} className='w-full h-full block' />
 				</div>
 
@@ -98,20 +115,20 @@ const ServiceCard = ({
 						>
 							{t(pkg.format)}
 						</p>
-						<h3 className='font-display font-black text-xl text-[#050505] leading-snug mt-1'>
+						<h3 className='font-display font-extrabold text-xl text-[var(--ink-primary)] leading-snug mt-1'>
 							{packageTitle}
 						</h3>
 					</div>
 
-					<p className='text-sm text-[#3B404C] leading-relaxed'>
+					<p className='text-sm text-[var(--ink-secondary)] leading-relaxed'>
 						{t(pkg.summary)}
 					</p>
 
-					<ul className='space-y-1.5 pt-3 border-t border-dashed border-[#050505]/20'>
+					<ul className='space-y-1.5 pt-3 border-t border-dashed border-[var(--border-subtle)]'>
 						{pkg.deliverables.map((item) => (
 							<li
 								key={item.en}
-								className='flex items-start gap-2 text-[13px] text-[#050505] leading-snug'
+								className='flex items-start gap-2 text-[13px] text-[var(--ink-primary)] leading-snug'
 							>
 								<CheckIcon className='size-4 text-[#2E6B47] shrink-0 mt-0.5' />
 								<span>{t(item)}</span>
@@ -130,16 +147,16 @@ const ServiceCard = ({
 						aria-checked={addonApplied}
 						data-sfx='switch'
 						onClick={onToggleAddon}
-						className={`w-full py-2 px-3 rounded-lg border-2 font-mono text-[11px] font-black flex items-center justify-between gap-2 cursor-pointer transition-all ${
+						className={`w-full py-2 px-3 rounded-[var(--radius-control)] border border-[var(--border-color)] font-mono text-[11px] font-black flex items-center justify-between gap-2 cursor-pointer transition-colors ${
 							addonApplied
-								? 'border-[#050505] bg-[#5CE62E] text-[#050505] shadow-[2px_2px_0_#050505]'
-								: 'border-[#050505] bg-[#FFFFFF] text-[#050505] hover:bg-[#FCF0D3]'
+								? 'bg-[#5CE62E] text-[#111111]'
+								: 'bg-[var(--bg-card-subtle)] text-[var(--ink-primary)] hover:bg-[var(--bg-accent-soft)]'
 						}`}
 					>
 						<span className='flex items-center gap-2 min-w-0'>
 							<span
-								className={`size-3.5 rounded-[3px] border-[1.5px] border-[#050505] flex items-center justify-center shrink-0 ${
-									addonApplied ? 'bg-[#050505] text-[#5CE62E]' : 'bg-[#FCF0D3]'
+								className={`size-3.5 rounded-[3px] border border-[var(--border-color)] flex items-center justify-center shrink-0 ${
+									addonApplied ? 'bg-[#111111] text-[#5CE62E]' : 'bg-[var(--bg-card)]'
 								}`}
 							>
 								{addonApplied && <CheckIcon className='size-2.5' />}
@@ -152,8 +169,8 @@ const ServiceCard = ({
 						<span
 							className={`px-1.5 py-0.5 rounded-[2px] text-[9px] shrink-0 whitespace-nowrap ${
 								addonApplied
-									? 'bg-[#050505] border border-[#050505] text-[#5CE62E]'
-									: 'bg-[#FCF0D3] border border-[#050505]/35 text-[#3B404C]'
+									? 'bg-[#111111] text-[#5CE62E]'
+									: 'bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--ink-muted)]'
 							}`}
 						>
 							{addonApplied
@@ -167,10 +184,10 @@ const ServiceCard = ({
 					type='button'
 					data-sfx='keycap'
 					onClick={() => onSelect(selectionLabel)}
-					className={`w-full py-2.5 px-4 rounded-lg border-[2.5px] border-[#050505] text-[#050505] text-sm font-display font-black cursor-pointer shadow-[3px_3px_0_#050505] hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#050505] active:translate-y-[2px] active:shadow-none transition-all ${
+					className={`w-full py-2.5 px-4 rounded-[var(--radius-control)] border-[var(--border-width)] border-[var(--border-color)] text-[#111111] text-sm font-display font-black cursor-pointer shadow-[var(--shadow-interactive)] hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none transition-all ${
 						addonApplied
-							? 'bg-[#5CE62E] hover:bg-[#FFD426]'
-							: 'bg-[#FFD426] hover:bg-[#FD6141]'
+							? 'bg-[#5CE62E] hover:bg-[var(--accent-highlight)]'
+							: 'bg-[var(--accent-highlight)] hover:bg-[var(--accent-primary)] hover:text-white'
 					}`}
 				>
 					{addonApplied
@@ -194,6 +211,7 @@ const ServicesSection = ({
 	onSelectPackageForContact,
 }: ServicesSectionProps) => {
 	const { t } = useLanguage();
+	const { isDark, isHandcraft } = useDesignVariant();
 	const [internalTrack, setInternalTrack] = useState<ServiceTrack>('video');
 	const activeTrack = controlledTrack ?? internalTrack;
 	const [addonByCard, setAddonByCard] = useState<Record<string, boolean>>({});
@@ -216,9 +234,10 @@ const ServicesSection = ({
 	return (
 		<section
 			id='services'
-			className='substrate-yellow-mat relative overflow-x-clip border-b-[3.5px] border-[#050505] py-16 sm:py-24 scroll-mt-20'
+			className='substrate-yellow-mat relative overflow-x-clip py-16 sm:py-24 scroll-mt-20'
 		>
-			<div className='max-w-7xl mx-auto px-5 md:px-10'>
+			<SpaghettiBackdropArt section='services' />
+			<div className='max-w-7xl mx-auto px-5 md:px-10 relative z-10'>
 				<TitleHeader
 					figCode='FIG.03'
 					sub={t({
@@ -230,17 +249,23 @@ const ServicesSection = ({
 						id: 'Jasa Video & Website',
 					})}
 					badgeColor='red'
+					onDarkMat={isDark}
+					rightSlot={
+						isHandcraft ? (
+							<HandDrawnClapperboard className='hidden lg:block w-24 h-20 -rotate-3 shrink-0' />
+						) : undefined
+					}
 					description={t({
 						en: 'Pick Video Production or Website Builds below to compare packages.',
 						id: 'Pilih kategori Produksi Video atau Pembuatan Website di bawah.',
 					})}
 				/>
 
-				{/* Progressive Disclosure: Signature Risograph 2-Track Switcher */}
+				{/* Progressive Disclosure: 2-Track Switcher */}
 				<div
 					role='tablist'
 					aria-label={t({ en: 'Service Categories', id: 'Kategori Jasa' })}
-					className='mt-8 inline-flex flex-wrap sm:flex-nowrap w-full sm:w-auto gap-2 p-1.5 rounded-md border-[3px] border-[#050505] bg-[#FCF0D3] shadow-[5px_5px_0_#050505]'
+					className='mt-8 inline-flex flex-wrap sm:flex-nowrap w-full sm:w-auto gap-2 p-1.5 rounded-[var(--radius-card)] border-[var(--border-width)] border-[var(--border-color)] bg-[var(--bg-card)] shadow-[var(--shadow-card)]'
 				>
 					<button
 						type='button'
@@ -249,19 +274,19 @@ const ServicesSection = ({
 						aria-selected={activeTrack === 'video'}
 						aria-pressed={activeTrack === 'video'}
 						onClick={() => switchTrack('video')}
-						className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded font-display font-black text-xs sm:text-sm transition-all cursor-pointer ${
+						className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-[var(--radius-control)] font-display font-extrabold text-xs sm:text-sm transition-colors cursor-pointer ${
 							activeTrack === 'video'
-								? 'bg-[#050505] text-[#FFD426] shadow-[2px_2px_0_#FD6141]'
-								: 'bg-[#FFFFFF]/80 text-[#050505] border border-[#050505]/30 hover:bg-[#FFD426]/40'
+								? 'bg-[var(--ink-primary)] text-[var(--accent-highlight)]'
+								: 'bg-transparent text-[var(--ink-primary)] hover:bg-[var(--bg-accent-soft)]'
 						}`}
 					>
 						<FilmIcon className='size-4 shrink-0' />
 						<span>{t({ en: 'Video Production', id: 'Produksi Video' })}</span>
 						<span
-							className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-black leading-none whitespace-nowrap shrink-0 ${
+							className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-black ds-tabular leading-none whitespace-nowrap shrink-0 ${
 								activeTrack === 'video'
-									? 'bg-[#FFD426] text-[#050505]'
-									: 'bg-[#050505]/10 text-[#3B404C]'
+									? 'bg-[var(--accent-highlight)] text-[#111111]'
+									: 'bg-black/10 text-[var(--ink-muted)]'
 							}`}
 						>
 							4
@@ -275,19 +300,19 @@ const ServicesSection = ({
 						aria-selected={activeTrack === 'website'}
 						aria-pressed={activeTrack === 'website'}
 						onClick={() => switchTrack('website')}
-						className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded font-display font-black text-xs sm:text-sm transition-all cursor-pointer ${
+						className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-[var(--radius-control)] font-display font-extrabold text-xs sm:text-sm transition-colors cursor-pointer ${
 							activeTrack === 'website'
-								? 'bg-[#050505] text-[#FFD426] shadow-[2px_2px_0_#4D9DE0]'
-								: 'bg-[#FFFFFF]/80 text-[#050505] border border-[#050505]/30 hover:bg-[#FFD426]/40'
+								? 'bg-[var(--ink-primary)] text-[var(--accent-highlight)]'
+								: 'bg-transparent text-[var(--ink-primary)] hover:bg-[var(--bg-accent-soft)]'
 						}`}
 					>
 						<CodeIcon className='size-4 shrink-0' />
 						<span>{t({ en: 'Website Builds', id: 'Pembuatan Website' })}</span>
 						<span
-							className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-black leading-none whitespace-nowrap shrink-0 ${
+							className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-black ds-tabular leading-none whitespace-nowrap shrink-0 ${
 								activeTrack === 'website'
-									? 'bg-[#FFD426] text-[#050505]'
-									: 'bg-[#050505]/10 text-[#3B404C]'
+									? 'bg-[var(--accent-highlight)] text-[#111111]'
+									: 'bg-black/10 text-[var(--ink-muted)]'
 							}`}
 						>
 							5<span className='hidden sm:inline'> + ADD-ON</span>
@@ -299,9 +324,9 @@ const ServicesSection = ({
 				{activeTrack === 'video' ? (
 					<div className='mt-8 space-y-6'>
 						{/* Concise Flexibility Strip */}
-						<div className='rounded-md border-2 border-[#050505] bg-[#FCF0D3] px-4 sm:px-5 py-3 flex items-center gap-2.5'>
+						<div className='rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 sm:px-5 py-3 flex items-center gap-2.5'>
 							<CheckIcon className='size-4 text-[#2E6B47] shrink-0' />
-							<p className='text-xs sm:text-[13px] font-bold text-[#050505]'>
+							<p className='text-xs sm:text-[13px] font-bold text-[var(--ink-primary)]'>
 								{t({
 									en: 'All packages include flexible visual style & EN/ID voiceover (or your own recording).',
 									id: 'Semua paket bebas pilih gaya visual & narator EN/ID (atau rekaman suaramu sendiri).',
@@ -323,32 +348,38 @@ const ServicesSection = ({
 				) : (
 					/* TRACK 02: WEBSITE BUILDS */
 					<div className='mt-8 space-y-6'>
-						{/* Sleek Bundle Highlight Banner with Iconic Canary Chrome */}
+						{/* Bundle Highlight Banner */}
+						<div className='relative'>
+							{isHandcraft && (
+								<PeekingStarburst
+									className='hidden sm:block absolute -top-8 -right-6 w-20 h-20 z-0'
+									fill='#F7F1D5'
+								/>
+							)}
 						<aside
 							aria-label={t({
 								en: 'Website + Video Promo Bundle Highlight',
 								id: 'Info Paket Bundel Website + Video Promo',
 							})}
-							className='rounded-md border-[3px] border-[#050505] bg-[#1A2636] shadow-[6px_6px_0_#050505] overflow-hidden'
+							className='relative z-10 rounded-[var(--radius-card)] border border-[var(--border-color)] bg-[#1A212C] shadow-[var(--shadow-card)] overflow-hidden'
 						>
-							<div className='flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-2 bg-[#FFD426] border-b-[3px] border-[#050505]'>
+							<div className='flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-2.5 bg-[var(--accent-highlight)] border-b border-[var(--border-color)]'>
 								<div className='flex items-center gap-2 min-w-0 md:flex-1'>
-									<span className='px-1.5 py-0.5 rounded-[2px] bg-[#050505] font-mono text-[10px] font-black text-[#FFD426] shrink-0 whitespace-nowrap'>
+									<span className='px-1.5 py-0.5 rounded-[2px] bg-[#111111] font-mono text-[10px] font-black text-[var(--accent-highlight)] shrink-0 whitespace-nowrap'>
 										{WEBSITE_VIDEO_BUNDLE_PROMO.badge}
 									</span>
-									<span className='font-mono text-[11px] font-black text-[#050505] uppercase tracking-wider truncate'>
+									<span className='font-mono text-[11px] font-black text-[#111111] uppercase tracking-wider truncate'>
 										{t(WEBSITE_VIDEO_BUNDLE_PROMO.stickerTag)}
 									</span>
-									<div className='hidden lg:block flex-1 h-2.5 ds-titlebar-grips' aria-hidden='true' />
 								</div>
-								<span className='hidden md:inline font-mono text-[10px] font-black text-[#050505] shrink-0'>
+								<span className='hidden md:inline font-mono text-[10px] font-black text-[#111111] shrink-0'>
 									{t(WEBSITE_VIDEO_BUNDLE_PROMO.format)}
 								</span>
 							</div>
 
 							<div className='p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center'>
 								<div className='lg:col-span-4'>
-									<div className='w-full max-w-[300px] mx-auto aspect-[18/11] rounded-[3px] border-2 border-[#050505] shadow-[3px_3px_0_#FFD426] overflow-hidden bg-[#121212]'>
+									<div className='w-full max-w-[300px] mx-auto aspect-[18/11] rounded-[var(--radius-control)] border border-white/20 overflow-hidden bg-[#121212]'>
 										<ServicePackageArtwork
 											artKey={WEBSITE_VIDEO_BUNDLE_PROMO.artKey}
 											className='w-full h-full block'
@@ -356,12 +387,12 @@ const ServicesSection = ({
 									</div>
 								</div>
 
-								<div className='lg:col-span-8 space-y-2.5 text-[#FCF0D3]'>
+								<div className='lg:col-span-8 space-y-2.5 text-[var(--ink-on-dark)]'>
 									<div>
-										<h3 className='font-display font-black text-xl sm:text-2xl text-[#FFD426] leading-snug'>
+										<h3 className='ds-heading-editorial text-xl sm:text-2xl text-[var(--accent-highlight)] leading-snug'>
 											{t(WEBSITE_VIDEO_BUNDLE_PROMO.title)}
 										</h3>
-										<p className='text-sm text-[#FCF0D3]/85 leading-relaxed mt-1'>
+										<p className='text-sm text-[var(--ink-on-dark-muted)] leading-relaxed mt-1'>
 											{t(WEBSITE_VIDEO_BUNDLE_PROMO.summary)}
 										</p>
 									</div>
@@ -370,7 +401,7 @@ const ServicesSection = ({
 										{WEBSITE_VIDEO_BUNDLE_PROMO.deliverables.map((item) => (
 											<li
 												key={item.en}
-												className='flex items-start gap-2 text-xs text-[#FCF0D3]/90 leading-snug'
+												className='flex items-start gap-2 text-xs text-[var(--ink-on-dark-muted)] leading-snug'
 											>
 												<CheckIcon className='size-4 text-[#5CE62E] shrink-0 mt-0.5' />
 												<span>{t(item)}</span>
@@ -380,6 +411,7 @@ const ServicesSection = ({
 								</div>
 							</div>
 						</aside>
+						</div>
 
 						{/* 5 Website Service Cards */}
 						<div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6'>

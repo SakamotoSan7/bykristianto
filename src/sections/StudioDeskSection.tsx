@@ -1,5 +1,13 @@
 import { useState } from 'react';
 import { useLanguage } from '../context/useLanguage';
+import { useDesignVariant } from '../context/DesignVariantContext';
+import {
+	CrayonBracketBar,
+	HandDrawnTimelineMonitor,
+	HandInkedSparkles,
+	PaperClipProp,
+} from '../components/HandcraftArt';
+import { SpaghettiBackdropArt } from '../components/SpaghettiBackdropArt';
 import type { LocalizedText } from '../data/portfolioData';
 
 type VisitorGoalId = 'video' | 'website' | 'hire';
@@ -221,6 +229,8 @@ interface StudioDeskSectionProps {
 
 const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}) => {
 	const { t } = useLanguage();
+	const { isHandcraft } = useDesignVariant();
+	const hasThickBezel = isHandcraft;
 	const [activeGoalId, setActiveGoalId] = useState<VisitorGoalId>('video');
 
 	const activeGoal =
@@ -229,39 +239,50 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 	return (
 		<section
 			id='studio-desk'
-			className='substrate-grid-paper relative overflow-x-clip border-b-[3.5px] border-[#050505] py-14 sm:py-20 scroll-mt-20'
+			className='substrate-grid-paper relative overflow-x-clip py-14 sm:py-20 scroll-mt-20'
 		>
-			<div className='max-w-7xl mx-auto px-5 md:px-10'>
+			<SpaghettiBackdropArt section='studio-desk' />
+			<div className='max-w-7xl mx-auto px-5 md:px-10 relative z-10'>
 				<div className='grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-stretch'>
-					{/* LEFT OS WINDOW: Digital Spaghetti Canary Chrome */}
-					<div className='lg:col-span-6 ds-os-window rounded-md overflow-hidden bg-[#FCF0D3] flex flex-col justify-center'>
-						<div className='flex items-center justify-between gap-2 px-4 sm:px-5 py-2.5 bg-[#FFD426] border-b-[3px] border-[#050505]'>
+					{/* LEFT EDITORIAL COLUMN: Core Profile */}
+					<div className='lg:col-span-6 ds-editorial-surface overflow-hidden flex flex-col justify-between'>
+						<div className='flex items-center justify-between gap-2 px-5 sm:px-6 py-3 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
 							<div className='flex items-center gap-2 min-w-0 flex-1'>
-								<span className='size-3 rounded-full bg-[#FD6141] border-2 border-[#050505] shrink-0' />
-								<span className='font-mono text-[11px] font-black uppercase tracking-wider text-[#050505] truncate'>
+								<span className='size-2 rounded-full bg-[var(--accent-primary)] shrink-0' />
+								<span className='font-mono text-[11px] font-black uppercase tracking-wider text-[var(--ink-primary)] truncate'>
 									{t({ en: 'CORE PROFILE', id: 'PROFIL INTI' })}
 								</span>
-								<div className='hidden sm:block flex-1 h-2.5 ds-titlebar-grips' aria-hidden='true' />
 							</div>
+							<span className='font-mono text-[10px] font-bold text-[var(--ink-muted)]'>
+								01 — 03
+							</span>
 						</div>
 
-						<div className='px-5 sm:px-6 divide-y divide-dashed divide-[#050505]/20 flex-1 flex flex-col justify-center'>
-							{CORE_STRENGTHS.map((item) => (
+						<div className='px-5 sm:px-6 divide-y divide-dashed divide-[var(--border-subtle)] flex-1 flex flex-col justify-center'>
+							{CORE_STRENGTHS.map((item, idx) => (
 								<div key={item.id} className='py-4 sm:py-5'>
-									<div className='flex items-center gap-2 mb-1'>
-										<span
-											className='size-2.5 rounded-full border border-[#050505] shrink-0'
-											style={{ backgroundColor: item.accent }}
-											aria-hidden='true'
-										/>
-										<span className='font-mono text-[10px] font-black tracking-wider text-[#3B404C] uppercase select-none'>
-											{item.tag}
-										</span>
+									<div className='flex items-center justify-between gap-2 mb-1.5'>
+										<div className='flex items-center gap-2 min-w-0'>
+											<span
+												className='size-2 rounded-full shrink-0'
+												style={{ backgroundColor: item.accent }}
+												aria-hidden='true'
+											/>
+											<span className='font-mono text-[10px] font-black tracking-wider text-[var(--ink-muted)] uppercase select-none'>
+												{item.tag}
+											</span>
+										</div>
+										{isHandcraft && (
+											<CrayonBracketBar
+												tone={idx === 0 ? 'red' : idx === 1 ? 'yellow' : 'blue'}
+												className='w-12 h-4'
+											/>
+										)}
 									</div>
-									<h3 className='font-display font-black text-base sm:text-lg text-[#050505] leading-snug'>
+									<h3 className='font-display font-extrabold text-base sm:text-lg text-[var(--ink-primary)] leading-snug'>
 										{t(item.title)}
 									</h3>
-									<p className='text-[13px] sm:text-sm text-[#3B404C] leading-relaxed mt-1'>
+									<p className='text-[13px] sm:text-sm text-[var(--ink-secondary)] leading-relaxed mt-1'>
 										{t(item.desc)}
 									</p>
 								</div>
@@ -269,24 +290,37 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 						</div>
 					</div>
 
-					{/* RIGHT OS WINDOW: Cerulean Retro Chrome + Practical Visitor Goal Router */}
-					<div className='lg:col-span-6 ds-os-window rounded-md overflow-hidden bg-[#FFFFFF] flex flex-col justify-between'>
+					{/* RIGHT EDITORIAL PANEL: Visitor Goal Router */}
+					<div className='lg:col-span-6 relative flex flex-col'>
+						{isHandcraft && (
+							<PaperClipProp
+								className='hidden sm:block absolute -top-5 right-10 w-9 h-12 rotate-6 z-20'
+							/>
+						)}
+					<div
+						className={`flex-1 overflow-hidden flex flex-col justify-between ${
+							hasThickBezel ? 'ds-handcraft-frame-cobalt' : 'ds-editorial-surface'
+						}`}
+					>
+						<div className={hasThickBezel ? 'ds-handcraft-inner-paper flex-1 flex flex-col justify-between overflow-hidden' : 'flex-1 flex flex-col justify-between'}>
 						<div>
-							<div className='flex items-center justify-between gap-2 px-4 sm:px-5 py-2.5 bg-[#4D9DE0] border-b-[3px] border-[#050505]'>
+							<div className='flex items-center justify-between gap-2 px-5 sm:px-6 py-3 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
 								<div className='flex items-center gap-2 min-w-0 flex-1'>
-									<span className='size-3 rounded-full bg-[#FFD426] border-2 border-[#050505] shrink-0' />
-									<span className='font-mono text-[11px] font-black uppercase tracking-wider text-[#050505] truncate'>
+									<span className='size-2 rounded-full bg-[var(--accent-secondary)] shrink-0' />
+									<span className='font-mono text-[11px] font-black uppercase tracking-wider text-[var(--ink-primary)] truncate'>
 										{t({ en: 'HOW WE CAN WORK', id: 'CARA KOLABORASI' })}
 									</span>
-									<div className='hidden sm:block flex-1 h-2.5 ds-titlebar-grips' aria-hidden='true' />
 								</div>
+								<span className='font-mono text-[10px] font-bold text-[var(--ink-muted)]'>
+									{t({ en: 'GUIDE', id: 'PANDUAN' })}
+								</span>
 							</div>
 
-							{/* Unified Clean 3-Tab Switcher with Tactile Active Pop */}
+							{/* Unified Clean 3-Tab Switcher */}
 							<div
 								role='tablist'
 								aria-label={t({ en: 'Visitor goal guide', id: 'Panduan kebutuhan pengunjung' })}
-								className='grid grid-cols-3 gap-2 p-2.5 bg-[#F6EDD6] border-b-2 border-[#050505]'
+								className='grid grid-cols-3 gap-2 p-2.5 bg-[var(--bg-paper-alt)] border-b border-[var(--border-subtle)]'
 							>
 								{VISITOR_GOALS.map((goal) => {
 									const isActive = goal.id === activeGoal.id;
@@ -299,10 +333,10 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 											aria-selected={isActive}
 											aria-pressed={isActive}
 											onClick={() => setActiveGoalId(goal.id)}
-											className={`px-2 py-2 rounded font-mono text-[10px] sm:text-[11px] font-black uppercase transition-all cursor-pointer ${
+											className={`px-2 py-2 rounded-[var(--radius-control)] font-mono text-[10px] sm:text-[11px] font-black uppercase transition-colors cursor-pointer ${
 												isActive
-													? 'bg-[#050505] text-[#FFD426] shadow-[3px_3px_0_#FD6141]'
-													: 'bg-[#FFFFFF]/80 border border-[#050505]/35 text-[#050505] hover:bg-[#FFD426]/40'
+													? 'bg-[var(--ink-primary)] text-[var(--accent-highlight)]'
+													: 'bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--ink-primary)] hover:bg-[var(--bg-accent-soft)]'
 											}`}
 										>
 											{t(goal.tabLabel)}
@@ -314,25 +348,25 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 							{/* Clean Typographic Guide Body */}
 							<div className='p-5 sm:p-6 space-y-4'>
 								<div>
-									<p className='font-mono text-[10px] font-black tracking-wider text-[#C5432F] uppercase select-none'>
+									<p className='font-mono text-[10px] font-black tracking-wider text-[var(--accent-primary)] uppercase select-none'>
 										{t(activeGoal.badge)}
 									</p>
-									<h3 className='font-display font-black text-lg sm:text-xl text-[#050505] leading-snug mt-1'>
+									<h3 className='ds-heading-editorial text-lg sm:text-xl text-[var(--ink-primary)] leading-snug mt-1'>
 										{t(activeGoal.headline)}
 									</h3>
 								</div>
 
-								<ul className='divide-y divide-dashed divide-[#050505]/15'>
+								<ul className='divide-y divide-dashed divide-[var(--border-subtle)]'>
 									{activeGoal.points.map((point, idx) => (
 										<li key={point.title.en} className='py-3 first:pt-0 last:pb-0 flex items-start gap-3'>
-											<span className='font-mono text-xs font-black text-[#3886C0] pt-0.5 shrink-0 select-none'>
+											<span className='font-mono text-xs font-black text-[var(--accent-secondary)] pt-0.5 shrink-0 select-none'>
 												0{idx + 1}
 											</span>
 											<div className='min-w-0'>
-												<p className='font-display font-black text-sm text-[#050505] leading-snug'>
+												<p className='font-display font-extrabold text-sm text-[var(--ink-primary)] leading-snug'>
 													{t(point.title)}
 												</p>
-												<p className='text-[13px] text-[#3B404C] leading-relaxed mt-0.5'>
+												<p className='text-[13px] text-[var(--ink-secondary)] leading-relaxed mt-0.5'>
 													{t(point.desc)}
 												</p>
 											</div>
@@ -343,7 +377,7 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 						</div>
 
 						{/* Contextual Tactile Jump Actions */}
-						<div className='px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-dashed border-[#050505]/15 flex flex-wrap items-center gap-3'>
+						<div className='px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-dashed border-[var(--border-subtle)] flex flex-wrap items-center gap-3'>
 							<a
 								href={activeGoal.primaryCta.href}
 								data-sfx='keycap'
@@ -352,7 +386,7 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 										onSelectServiceTrack?.(activeGoal.id === 'website' ? 'website' : 'video');
 									}
 								}}
-								className='px-5 py-2.5 rounded-lg bg-[#FD6141] border-[2.5px] border-[#050505] text-[#050505] font-display font-black text-sm shadow-[3px_3px_0_#050505] hover:bg-[#FFD426] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none transition-all'
+								className='ds-btn-primary px-5 py-2.5 font-display font-black text-sm'
 							>
 								{t(activeGoal.primaryCta.label)}
 							</a>
@@ -364,38 +398,51 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 										onSelectServiceTrack?.(activeGoal.id === 'website' ? 'website' : 'video');
 									}
 								}}
-								className='px-4 py-2.5 rounded-lg bg-[#FCF0D3] border-2 border-[#050505] text-[#050505] font-display font-bold text-sm shadow-[2px_2px_0_#050505] hover:bg-[#FFD426] hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none transition-all'
+								className='ds-btn-secondary px-4 py-2.5 font-display font-bold text-sm'
 							>
 								{t(activeGoal.secondaryCta.label)}
 							</a>
 						</div>
+						</div>
+					</div>
 					</div>
 				</div>
 
 				{/* Compact 4-Pillar Studio Craft Standards Strip */}
-				<div className='mt-7 rounded-md border-[2.5px] border-[#050505] bg-[#FCF0D3] p-4 sm:p-5 shadow-[4px_4px_0_#050505]'>
-					<div className='flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-dashed border-[#050505]/20'>
-						<span className='font-mono text-[11px] font-black uppercase tracking-wider text-[#050505]'>
+				<div className='relative mt-7 ds-editorial-surface p-4 sm:p-5'>
+					{isHandcraft && (
+						<HandInkedSparkles
+							className='hidden sm:block absolute -top-5 -right-4 w-12 h-10 z-10'
+							fill='#F2C044'
+						/>
+					)}
+					<div className='flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-dashed border-[var(--border-subtle)]'>
+						<span className='font-mono text-[11px] font-black uppercase tracking-wider text-[var(--ink-primary)]'>
 							{t({
 								en: 'STUDIO CRAFT STANDARDS · APPLIED ON EVERY CUT',
 								id: 'STANDAR PRODUKSI STUDIO · DITERAPKAN DI TIAP KARYA',
 							})}
 						</span>
-						<span className='font-mono text-[10.5px] font-bold text-[#3886C0]'>
-							{t({ en: 'Film Discipline + Tech', id: 'Disiplin Film + Teknologi' })}
-						</span>
+						<div className='inline-flex items-center gap-3'>
+							{isHandcraft && (
+								<HandDrawnTimelineMonitor className='hidden sm:block w-14 h-11 -rotate-3 shrink-0' />
+							)}
+							<span className='font-mono text-[10.5px] font-bold text-[var(--accent-secondary)]'>
+								{t({ en: 'Film Discipline + Tech', id: 'Disiplin Film + Teknologi' })}
+							</span>
+						</div>
 					</div>
 					<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
 						{CRAFT_STANDARDS.map((std) => (
 							<div key={std.code} className='flex items-start gap-2.5 min-w-0'>
-								<span className='font-mono text-[11px] font-black text-[#FD6141] pt-0.5 shrink-0 select-none'>
+								<span className='font-mono text-[11px] font-black text-[var(--accent-primary)] pt-0.5 shrink-0 select-none'>
 									{std.code}
 								</span>
 								<div className='min-w-0'>
-									<p className='font-display font-black text-sm text-[#050505] leading-snug'>
+									<p className='font-display font-extrabold text-sm text-[var(--ink-primary)] leading-snug'>
 										{t(std.title)}
 									</p>
-									<p className='text-xs text-[#3B404C] leading-snug mt-0.5'>
+									<p className='text-xs text-[var(--ink-secondary)] leading-snug mt-0.5'>
 										{t(std.detail)}
 									</p>
 								</div>

@@ -100,7 +100,7 @@ export function LanguageSwitchPill({ variant = 'navbar' }: { variant?: ControlVa
 		<div
 			className={
 				isNavbar
-					? 'inline-flex items-center rounded border-2 border-[#050505] bg-[#FFFFFF] p-0.5 text-[10px] min-[360px]:text-[11px] font-mono shadow-[2px_2px_0_#050505] shrink-0'
+					? 'inline-flex items-center rounded-[var(--radius-control)] border-[var(--border-width)] border-[var(--border-color)] bg-[var(--bg-card)] p-0.5 text-[10px] min-[360px]:text-[11px] font-mono shrink-0'
 					: 'inline-flex items-center h-6 sm:h-7 rounded-sm border-2 border-[#050505] bg-[#FFFFFF] p-0.5 text-[9.5px] sm:text-[10.5px] font-mono shadow-[2px_2px_0_#050505] shrink-0'
 			}
 			role='group'
@@ -177,10 +177,10 @@ export function BgmToggleButton({ variant = 'navbar' }: { variant?: ControlVaria
 			aria-pressed={bgmEnabled}
 			aria-label={hint}
 			title={hint}
-			className={`inline-flex items-center justify-center gap-1 border-2 border-[#050505] font-mono font-black shadow-[2px_2px_0_#050505] hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none cursor-pointer transition-all shrink-0 ${
+			className={`inline-flex items-center justify-center gap-1 font-mono font-black cursor-pointer transition-all shrink-0 ${
 				isNavbar
-					? `ds-header-toggle-btn rounded min-w-[28px] h-7 min-[360px]:min-w-[34px] min-[360px]:h-8 min-[390px]:min-w-[36px] min-[390px]:h-9 sm:min-w-0 sm:h-auto sm:px-2 sm:py-1.5 text-[10px] sm:text-[11px] ${bgmUi.navbarClass}`
-					: `rounded-sm w-7 h-6 sm:w-auto sm:h-7 sm:px-2 text-[9.5px] sm:text-[10.5px] leading-none ${bgmUi.chessClass}`
+					? `ds-header-toggle-btn border-[var(--border-width)] border-[var(--border-color)] rounded-[var(--radius-control)] min-w-[28px] h-7 min-[360px]:min-w-[34px] min-[360px]:h-8 min-[390px]:min-w-[36px] min-[390px]:h-9 sm:min-w-0 sm:h-auto sm:px-2 sm:py-1.5 text-[10px] sm:text-[11px] ${bgmUi.navbarClass}`
+					: `border-2 border-[#050505] shadow-[2px_2px_0_#050505] hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none rounded-sm w-7 h-6 sm:w-auto sm:h-7 sm:px-2 text-[9.5px] sm:text-[10.5px] leading-none ${bgmUi.chessClass}`
 			}`}
 		>
 			{bgmLevel === 'full' ? (
@@ -231,10 +231,10 @@ export function SfxToggleButton({ variant = 'navbar' }: { variant?: ControlVaria
 			aria-pressed={soundEnabled}
 			aria-label={hint}
 			title={hint}
-			className={`inline-flex items-center justify-center gap-1 border-2 border-[#050505] font-mono font-black shadow-[2px_2px_0_#050505] hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none cursor-pointer transition-all shrink-0 ${
+			className={`inline-flex items-center justify-center gap-1 font-mono font-black cursor-pointer transition-all shrink-0 ${
 				isNavbar
-					? `ds-header-toggle-btn rounded min-w-[28px] h-7 min-[360px]:min-w-[34px] min-[360px]:h-8 min-[390px]:min-w-[36px] min-[390px]:h-9 sm:min-w-0 sm:h-auto sm:px-2 sm:py-1.5 text-[10px] sm:text-[11px] ${sfxUi.navbarClass}`
-					: `rounded-sm w-7 h-6 sm:w-auto sm:h-7 sm:px-2 text-[9.5px] sm:text-[10.5px] leading-none ${sfxUi.chessClass}`
+					? `ds-header-toggle-btn border-[var(--border-width)] border-[var(--border-color)] rounded-[var(--radius-control)] min-w-[28px] h-7 min-[360px]:min-w-[34px] min-[360px]:h-8 min-[390px]:min-w-[36px] min-[390px]:h-9 sm:min-w-0 sm:h-auto sm:px-2 sm:py-1.5 text-[10px] sm:text-[11px] ${sfxUi.navbarClass}`
+					: `border-2 border-[#050505] shadow-[2px_2px_0_#050505] hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none rounded-sm w-7 h-6 sm:w-auto sm:h-7 sm:px-2 text-[9.5px] sm:text-[10.5px] leading-none ${sfxUi.chessClass}`
 			}`}
 		>
 			{sfxLevel === 'full' ? (

@@ -27,6 +27,12 @@ export const SpaghettiSvgDefs: FC = () => (
 				/>
 				<feDisplacementMap in='SourceGraphic' in2='noise' scale='2.2' />
 			</filter>
+			<pattern id='ds-riso-grain' width='165' height='165' patternUnits='userSpaceOnUse'>
+				<image href='/textures/paper-grain-1a-art.png' width='165' height='165' />
+			</pattern>
+			<pattern id='ds-crayon-chalk' width='256' height='256' patternUnits='userSpaceOnUse'>
+				<image href='/textures/paper-grain-1a-art.png' width='256' height='256' />
+			</pattern>
 		</defs>
 	</svg>
 );
@@ -251,7 +257,7 @@ export const ReelsManualArt: FC<SvgClassProps> = ({ className = 'w-full h-full' 
 			</pattern>
 		</defs>
 
-		{/* Background Newsprint Plate */}
+		{/* Background Matte Construction Paper (Single Uniform Grain Pass at End) */}
 		<rect x='0' y='0' width='360' height='220' fill='#F6EDD6' />
 
 		{/* Center Phone L3 9:16 High-Retention Reel UI Wireframe */}
@@ -311,6 +317,7 @@ export const ReelsManualArt: FC<SvgClassProps> = ({ className = 'w-full h-full' 
 		<text x='298' y='163' textAnchor='middle' fill='#050505' fontFamily="'JetBrains Mono',monospace" fontWeight='700' fontSize='8'>
 			SAFE UI 9:16
 		</text>
+		<rect width='360' height='220' fill='url(#ds-riso-grain)' pointerEvents='none' />
 	</svg>
 );
 
@@ -326,12 +333,6 @@ export const ExplainerIsoArt: FC<SvgClassProps> = ({ className = 'w-full h-full'
 		aria-hidden='true'
 	>
 		<rect x='0' y='0' width='360' height='220' fill='#3886C0' />
-		{/* Blueprint Grid Lines */}
-		<path
-			d='M0 44 H360 M0 88 H360 M0 132 H360 M0 176 H360 M60 0 V220 M120 0 V220 M180 0 V220 M240 0 V220 M300 0 V220'
-			stroke='rgba(205,240,255,0.28)'
-			strokeWidth='1.5'
-		/>
 
 		{/* Back Isometric Layer (Sunset / UI Card) */}
 		<polygon points='115,48 250,24 250,104 115,128' fill='#FD6141' stroke='#050505' strokeWidth='3' strokeLinejoin='round' />
@@ -385,6 +386,7 @@ export const ExplainerIsoArt: FC<SvgClassProps> = ({ className = 'w-full h-full'
 		<text x='294' y='175' textAnchor='middle' fill='#050505' fontFamily="'JetBrains Mono',monospace" fontWeight='700' fontSize='8'>
 			CUSTOM MOTION
 		</text>
+		<rect width='360' height='220' fill='url(#ds-riso-grain)' pointerEvents='none' />
 	</svg>
 );
 
@@ -400,11 +402,6 @@ export const DocumentaryManualArt: FC<SvgClassProps> = ({ className = 'w-full h-
 		aria-hidden='true'
 	>
 		<rect x='0' y='0' width='360' height='220' fill='#39754F' />
-		<path
-			d='M0 44 H360 M0 88 H360 M0 132 H360 M0 176 H360 M60 0 V220 M120 0 V220 M180 0 V220 M240 0 V220 M300 0 V220'
-			stroke='rgba(155,224,178,0.28)'
-			strokeWidth='1.5'
-		/>
 
 		{/* Left Wide 16:9 YouTube Widescreen Storytelling Player */}
 		<rect x='24' y='24' width='228' height='142' rx='4' fill='#050505' />
@@ -460,6 +457,7 @@ export const DocumentaryManualArt: FC<SvgClassProps> = ({ className = 'w-full h-
 		<text x='93' y='189' textAnchor='middle' fill='#050505' fontFamily="'Onest',sans-serif" fontWeight='900' fontSize='9.5'>
 			FULL STORY + AUDIO MIX
 		</text>
+		<rect width='360' height='220' fill='url(#ds-riso-grain)' pointerEvents='none' />
 	</svg>
 );
 
@@ -475,11 +473,6 @@ export const ConversionComboArt: FC<SvgClassProps> = ({ className = 'w-full h-fu
 		aria-hidden='true'
 	>
 		<rect x='0' y='0' width='360' height='220' fill='#C5432F' />
-		<path
-			d='M0 44 H360 M0 88 H360 M0 132 H360 M0 176 H360 M60 0 V220 M120 0 V220 M180 0 V220 M240 0 V220 M300 0 V220'
-			stroke='rgba(255,204,194,0.28)'
-			strokeWidth='1.5'
-		/>
 
 		{/* Back Window: Website Hero Embedding the Promo Video */}
 		<rect x='26' y='26' width='220' height='142' rx='3' fill='#050505' />
@@ -539,6 +532,7 @@ export const ConversionComboArt: FC<SvgClassProps> = ({ className = 'w-full h-fu
 		<text x='65' y='190' textAnchor='middle' fill='#050505' fontFamily="'JetBrains Mono',monospace" fontWeight='900' fontSize='9'>
 			WEB + VIDEO
 		</text>
+		<rect width='360' height='220' fill='url(#ds-riso-grain)' pointerEvents='none' />
 	</svg>
 );
 
@@ -546,10 +540,6 @@ export const ConversionComboArt: FC<SvgClassProps> = ({ className = 'w-full h-fu
 export const CustomVideoArt: FC<SvgClassProps> = ({ className = 'w-full h-auto' }) => (
 	<svg viewBox='0 0 360 220' className={className} aria-hidden='true'>
 		<rect width='360' height='220' fill='#E8B923' />
-		<g stroke='#050505' strokeOpacity='0.14' strokeWidth='1'>
-			<path d='M0 40H360 M0 80H360 M0 120H360 M0 160H360 M0 200H360' />
-			<path d='M45 0V220 M90 0V220 M135 0V220 M180 0V220 M225 0V220 M270 0V220 M315 0V220' />
-		</g>
 
 		{/* Left Sticky Brief Card */}
 		<rect x='24' y='28' width='126' height='142' rx='3' fill='#050505' />
@@ -603,6 +593,7 @@ export const CustomVideoArt: FC<SvgClassProps> = ({ className = 'w-full h-auto' 
 		<text x='282' y='189' textAnchor='middle' fill='#050505' fontFamily="'JetBrains Mono',monospace" fontWeight='900' fontSize='9'>
 			CUSTOM FORMAT
 		</text>
+		<rect width='360' height='220' fill='url(#ds-riso-grain)' pointerEvents='none' />
 	</svg>
 );
 
@@ -610,10 +601,6 @@ export const CustomVideoArt: FC<SvgClassProps> = ({ className = 'w-full h-auto' 
 export const LandingPageArt: FC<SvgClassProps> = ({ className = 'w-full h-auto' }) => (
 	<svg viewBox='0 0 360 220' className={className} aria-hidden='true'>
 		<rect width='360' height='220' fill='#C5432F' />
-		<g stroke='#050505' strokeOpacity='0.14' strokeWidth='1'>
-			<path d='M0 40H360 M0 80H360 M0 120H360 M0 160H360 M0 200H360' />
-			<path d='M45 0V220 M90 0V220 M135 0V220 M180 0V220 M225 0V220 M270 0V220 M315 0V220' />
-		</g>
 
 		{/* Main Desktop Single-Page Offer Funnel Browser */}
 		<rect x='24' y='24' width='226' height='174' rx='4' fill='#050505' />
@@ -674,6 +661,7 @@ export const LandingPageArt: FC<SvgClassProps> = ({ className = 'w-full h-auto' 
 		<text x='296' y='154' textAnchor='middle' fill='#050505' fontFamily="'JetBrains Mono',monospace" fontWeight='800' fontSize='6.5'>
 			MOBILE OK
 		</text>
+		<rect width='360' height='220' fill='url(#ds-riso-grain)' pointerEvents='none' />
 	</svg>
 );
 
@@ -681,10 +669,6 @@ export const LandingPageArt: FC<SvgClassProps> = ({ className = 'w-full h-auto' 
 export const CompanyProfileArt: FC<SvgClassProps> = ({ className = 'w-full h-auto' }) => (
 	<svg viewBox='0 0 360 220' className={className} aria-hidden='true'>
 		<rect width='360' height='220' fill='#27649B' />
-		<g stroke='#FFFFFF' strokeOpacity='0.14' strokeWidth='1'>
-			<path d='M0 40H360 M0 80H360 M0 120H360 M0 160H360 M0 200H360' />
-			<path d='M45 0V220 M90 0V220 M135 0V220 M180 0V220 M225 0V220 M270 0V220 M315 0V220' />
-		</g>
 
 		{/* Main Browser Card */}
 		<rect x='34' y='24' width='290' height='168' rx='4' fill='#050505' />
@@ -747,8 +731,9 @@ export const CompanyProfileArt: FC<SvgClassProps> = ({ className = 'w-full h-aut
 		<rect x='232' y='170' width='108' height='28' rx='3' fill='#050505' />
 		<rect x='228' y='166' width='108' height='28' rx='3' fill='#5CE62E' stroke='#050505' strokeWidth='2.5' />
 		<text x='282' y='184' textAnchor='middle' fill='#050505' fontFamily="'JetBrains Mono',monospace" fontWeight='900' fontSize='9'>
-			TRUST & BRAND
+			TRUST &amp; BRAND
 		</text>
+		<rect width='360' height='220' fill='url(#ds-riso-grain)' pointerEvents='none' />
 	</svg>
 );
 
@@ -756,10 +741,6 @@ export const CompanyProfileArt: FC<SvgClassProps> = ({ className = 'w-full h-aut
 export const PortfolioWebArt: FC<SvgClassProps> = ({ className = 'w-full h-auto' }) => (
 	<svg viewBox='0 0 360 220' className={className} aria-hidden='true'>
 		<rect width='360' height='220' fill='#2D6E5E' />
-		<g stroke='#FFFFFF' strokeOpacity='0.14' strokeWidth='1'>
-			<path d='M0 40H360 M0 80H360 M0 120H360 M0 160H360 M0 200H360' />
-			<path d='M45 0V220 M90 0V220 M135 0V220 M180 0V220 M225 0V220 M270 0V220 M315 0V220' />
-		</g>
 
 		{/* Showcase Browser */}
 		<rect x='34' y='24' width='290' height='168' rx='4' fill='#050505' />
@@ -807,6 +788,7 @@ export const PortfolioWebArt: FC<SvgClassProps> = ({ className = 'w-full h-auto'
 		<text x='70' y='185' textAnchor='middle' fill='#050505' fontFamily="'JetBrains Mono',monospace" fontWeight='900' fontSize='9'>
 			SHOWCASE GRID
 		</text>
+		<rect width='360' height='220' fill='url(#ds-riso-grain)' pointerEvents='none' />
 	</svg>
 );
 
@@ -814,10 +796,6 @@ export const PortfolioWebArt: FC<SvgClassProps> = ({ className = 'w-full h-auto'
 export const MicrositeArt: FC<SvgClassProps> = ({ className = 'w-full h-auto' }) => (
 	<svg viewBox='0 0 360 220' className={className} aria-hidden='true'>
 		<rect width='360' height='220' fill='#1C2338' />
-		<g stroke='#74B9FF' strokeOpacity='0.18' strokeWidth='1'>
-			<path d='M0 40H360 M0 80H360 M0 120H360 M0 160H360 M0 200H360' />
-			<path d='M45 0V220 M90 0V220 M135 0V220 M180 0V220 M225 0V220 M270 0V220 M315 0V220' />
-		</g>
 
 		{/* Stage Frame */}
 		<rect x='34' y='24' width='290' height='168' rx='4' fill='#050505' />
@@ -861,6 +839,7 @@ export const MicrositeArt: FC<SvgClassProps> = ({ className = 'w-full h-auto' })
 		<text x='277' y='185' textAnchor='middle' fill='#050505' fontFamily="'JetBrains Mono',monospace" fontWeight='900' fontSize='9'>
 			MEMORABLE UX
 		</text>
+		<rect width='360' height='220' fill='url(#ds-riso-grain)' pointerEvents='none' />
 	</svg>
 );
 
@@ -868,10 +847,6 @@ export const MicrositeArt: FC<SvgClassProps> = ({ className = 'w-full h-auto' })
 export const CustomWebArt: FC<SvgClassProps> = ({ className = 'w-full h-auto' }) => (
 	<svg viewBox='0 0 360 220' className={className} aria-hidden='true'>
 		<rect width='360' height='220' fill='#D98A16' />
-		<g stroke='#050505' strokeOpacity='0.14' strokeWidth='1'>
-			<path d='M0 40H360 M0 80H360 M0 120H360 M0 160H360 M0 200H360' />
-			<path d='M45 0V220 M90 0V220 M135 0V220 M180 0V220 M225 0V220 M270 0V220 M315 0V220' />
-		</g>
 
 		{/* Dashed Blueprint Connections */}
 		<path d='M110 74 H176 M140 132 H214' stroke='#050505' strokeWidth='2.5' strokeDasharray='5 4' />
@@ -915,6 +890,7 @@ export const CustomWebArt: FC<SvgClassProps> = ({ className = 'w-full h-auto' })
 		<text x='282' y='184' textAnchor='middle' fill='#FCF0D3' fontFamily="'JetBrains Mono',monospace" fontWeight='900' fontSize='9'>
 			YOUR IDEA
 		</text>
+		<rect width='360' height='220' fill='url(#ds-riso-grain)' pointerEvents='none' />
 	</svg>
 );
 
@@ -947,12 +923,8 @@ export const ServicePackageArtwork: FC<SvgClassProps & { artKey: ServiceArtKey }
  */
 export const PortfolioSiteArtwork: FC<SvgClassProps> = ({ className = 'w-full h-full block' }) => (
 	<svg viewBox='0 0 380 340' className={className} aria-hidden='true'>
-		{/* Top Hero Section: Warm Newsprint Grid Paper */}
+		{/* Top Hero Section: Warm Matte Newsprint Paper (Single Uniform Grain Pass) */}
 		<rect width='380' height='252' fill='#F6EDD6' />
-		<g stroke='#050505' strokeOpacity='0.065' strokeWidth='1'>
-			<path d='M0 24H380 M0 48H380 M0 72H380 M0 96H380 M0 120H380 M0 144H380 M0 168H380 M0 192H380 M0 216H380 M0 240H380' />
-			<path d='M24 0V252 M48 0V252 M72 0V252 M96 0V252 M120 0V252 M144 0V252 M168 0V252 M192 0V252 M216 0V252 M240 0V252 M264 0V252 M288 0V252 M312 0V252 M336 0V252 M360 0V252' />
-		</g>
 
 		{/* Decorative Hero Sparkle Star Top Right */}
 		<path
@@ -1181,11 +1153,8 @@ export const PortfolioSiteArtwork: FC<SvgClassProps> = ({ className = 'w-full h-
 			<text x='0' y='1.5' textAnchor='middle' fill='#050505' fontFamily="'JetBrains Mono',monospace" fontWeight='900' fontSize='4.5'>SOUND</text>
 		</g>
 
-		{/* Horizon Seam + Cerulean Blueprint Video Portfolio Section Peeking Below */}
+		{/* Horizon Seam + Cerulean Matte Video Portfolio Section Peeking Below */}
 		<rect x='0' y='252' width='380' height='88' fill='#3886C0' />
-		<g stroke='#CDF0FF' strokeOpacity='0.26' strokeWidth='1'>
-			<path d='M0 278H380 M0 304H380 M0 330H380 M28 252V340 M68 252V340 M108 252V340 M148 252V340 M188 252V340 M228 252V340 M268 252V340 M308 252V340 M348 252V340' />
-		</g>
 		<line x1='0' y1='252' x2='380' y2='252' stroke='#050505' strokeWidth='3.5' />
 
 		{/* FIG.01 Canary Header Pill + Section Title */}
@@ -1233,18 +1202,24 @@ export const PortfolioSiteArtwork: FC<SvgClassProps> = ({ className = 'w-full h-
 		</g>
 		{/* Subtle Lower Console Divider Line Peeking */}
 		<line x1='28' y1='332' x2='350' y2='332' stroke='#050505' strokeOpacity='0.18' strokeDasharray='3 3' strokeWidth='1.2' />
+		<rect width='380' height='340' fill='url(#ds-riso-grain)' pointerEvents='none' />
 	</svg>
 );
 
 export const PixoraShowcaseArtwork = ({ className = 'w-full h-full' }: { className?: string }) => (
 	<div
 		className={`relative overflow-hidden bg-[#FCF0D3] select-none ${className}`}
-		style={{
-			backgroundImage:
-				'linear-gradient(to right, rgba(5, 5, 5, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(5, 5, 5, 0.06) 1px, transparent 1px)',
-			backgroundSize: '20px 20px',
-		}}
 	>
+		{/* Uniform Variant 1A Light Paper Grain */}
+		<div
+			className='pointer-events-none absolute inset-0 z-25'
+			style={{
+				backgroundImage: "url('/textures/paper-grain-1a-light.png')",
+				backgroundSize: '256px 256px',
+				backgroundRepeat: 'repeat',
+			}}
+			aria-hidden='true'
+		/>
 		{/* Angled Cerulean Graphic Ribbon (Digital Spaghetti Studio Accent) */}
 		<div
 			className='pointer-events-none absolute -inset-x-8 bottom-[14%] h-[34%] bg-[#3886C0] border-y-[2.5px] border-[#050505] -rotate-6'
@@ -1318,12 +1293,17 @@ export const PixoraShowcaseArtwork = ({ className = 'w-full h-full' }: { classNa
 export const IgniterShowcaseArtwork = ({ className = 'w-full h-full' }: { className?: string }) => (
 	<div
 		className={`relative overflow-hidden bg-[#FCF0D3] select-none ${className}`}
-		style={{
-			backgroundImage:
-				'linear-gradient(to right, rgba(5, 5, 5, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(5, 5, 5, 0.06) 1px, transparent 1px)',
-			backgroundSize: '20px 20px',
-		}}
 	>
+		{/* Uniform Variant 1A Light Paper Grain */}
+		<div
+			className='pointer-events-none absolute inset-0 z-25'
+			style={{
+				backgroundImage: "url('/textures/paper-grain-1a-light.png')",
+				backgroundSize: '256px 256px',
+				backgroundRepeat: 'repeat',
+			}}
+			aria-hidden='true'
+		/>
 		{/* Angled Vermilion Graphic Ribbon (Digital Spaghetti Studio Accent) */}
 		<div
 			className='pointer-events-none absolute -inset-x-8 top-1/2 -translate-y-1/2 h-[30%] bg-[#FD6141] border-y-[2.5px] border-[#050505] rotate-3'

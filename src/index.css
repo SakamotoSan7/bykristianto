@@ -1,12 +1,98 @@
 @import 'tailwindcss';
 
-:root {
+:root,
+:root[data-design-variant='dark'] {
 	--ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+	/* DARK MODE (Default): Unified Matte Charcoal Studio Desk + Warm Ivory Pasted Paper Cards */
+	--bg-page: #151719;
+	--bg-paper: #151719;
+	--bg-paper-alt: #1d2024;
+	--bg-card: #efe8d8;
+	--bg-card-subtle: #e4dac4;
+	--bg-screening: #191d20;
+	--bg-screening-card: #efe8d8;
+	--bg-screening-card-alt: #e4dac4;
+	--ink-screening-card: #161718;
+	--ink-screening-card-muted: #494c54;
+	--border-screening-card: #141312;
+	--bg-slate: #191d20;
+	--bg-accent-soft: #ead49a;
+
+	--ink-primary: #161718;
+	--ink-secondary: #2e3138;
+	--ink-muted: #494c54;
+	--ink-on-dark: #f2e9d4;
+	--ink-on-dark-muted: rgba(242, 233, 212, 0.86);
+
+	--accent-primary: #c94a34;
+	--accent-primary-ink: #ffffff;
+	--accent-highlight: #e0ac3c;
+	--accent-secondary: #346996;
+	--accent-tertiary: #499e3c;
+
+	--border-width: 2.5px;
+	--border-color: #141312;
+	--border-subtle: rgba(20, 19, 18, 0.24);
+	--shadow-card: 5px 5px 0 #070809;
+	--shadow-card-hover: 7px 7px 0 #070809;
+	--shadow-interactive: 4px 4px 0 #070809;
+	--shadow-window: 7px 7px 0 #070809;
+	--radius-card: 10px;
+	--radius-control: 6px;
+	--font-editorial: 'Bricolage Grotesque', 'Onest', sans-serif;
+	--font-editorial-italic: 'Newsreader', 'Fraunces', Georgia, serif;
+	--heading-weight: 800;
+}
+
+:root[data-design-variant='light'] {
+	--ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+	/* LIGHT MODE: Harmonized Warm Aged Parchment + Deep Forest Cinema Screening Room */
+	--bg-page: #eae2d0;
+	--bg-paper: #eae2d0;
+	--bg-paper-alt: #e1d7c1;
+	--bg-card: #f5efe2;
+	--bg-card-subtle: #eae1ce;
+	--bg-screening: #1d3329;
+	--bg-screening-card: #f5efe2;
+	--bg-screening-card-alt: #eae1ce;
+	--ink-screening-card: #161718;
+	--ink-screening-card-muted: #494c54;
+	--border-screening-card: #141312;
+	--bg-slate: #e1d7c1;
+	--bg-accent-soft: #eed79c;
+
+	--ink-primary: #161718;
+	--ink-secondary: #2e3138;
+	--ink-muted: #494c54;
+	--ink-on-dark: #f2e9d4;
+	--ink-on-dark-muted: rgba(242, 233, 212, 0.88);
+
+	--accent-primary: #c94a34;
+	--accent-primary-ink: #ffffff;
+	--accent-highlight: #e0ac3c;
+	--accent-secondary: #346996;
+	--accent-tertiary: #499e3c;
+
+	--border-width: 2.5px;
+	--border-color: #141312;
+	--border-subtle: rgba(20, 19, 18, 0.24);
+	--shadow-card: 5px 5px 0 #141312;
+	--shadow-card-hover: 7px 7px 0 #141312;
+	--shadow-interactive: 4px 4px 0 #141312;
+	--shadow-window: 7px 7px 0 #141312;
+	--radius-card: 10px;
+	--radius-control: 6px;
+	--font-editorial: 'Bricolage Grotesque', 'Onest', sans-serif;
+	--font-editorial-italic: 'Newsreader', 'Fraunces', Georgia, serif;
+	--heading-weight: 800;
 }
 
 @theme {
 	/* Typography */
 	--font-display: 'Onest', system-ui, -apple-system, sans-serif;
+	--font-editorial: 'Fraunces', 'Newsreader', Georgia, serif;
 	--font-sans: 'Libre Franklin', system-ui, -apple-system, sans-serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
@@ -38,16 +124,16 @@
 	html {
 		scroll-behavior: smooth;
 		overflow-x: clip;
-		background-color: #f6edd6;
-		color: #050505;
+		background-color: var(--bg-page);
+		color: var(--ink-primary);
 		font-family: 'Libre Franklin', system-ui, -apple-system, sans-serif;
 	}
 
 	body {
 		width: 100%;
 		overflow-x: clip;
-		background-color: #f6edd6;
-		color: #050505;
+		background-color: var(--bg-page);
+		color: var(--ink-primary);
 		-webkit-font-smoothing: antialiased;
 	}
 
@@ -58,126 +144,138 @@
 		font-family: 'Onest', system-ui, -apple-system, sans-serif;
 		letter-spacing: -0.025em;
 	}
-}
 
-/* Substrate 1: Archival Cream Newsprint (#F6EDD6) with warm vignette & flecks */
-.substrate-newsprint {
-	background-color: #f6edd6;
-	background-image:
-		radial-gradient(rgba(142, 118, 82, 0.14) 1px, transparent 0),
-		radial-gradient(rgba(182, 160, 120, 0.12) 1.5px, transparent 0),
-		radial-gradient(ellipse at 50% 45%, rgba(255, 250, 238, 0.45) 0%, rgba(212, 192, 152, 0.35) 100%);
-	background-size: 26px 26px, 44px 44px, 100% 100%;
-	background-position: 0 0, 13px 19px, 0 0;
-}
-
-/* Substrate 2: Ruled Archival Drafting Paper (#F6EDD6) with subtle ink graph grid */
-.substrate-grid-paper {
-	background-color: #f6edd6;
-	background-image:
-		linear-gradient(to right, rgba(5, 5, 5, 0.06) 1px, transparent 1px),
-		linear-gradient(to bottom, rgba(5, 5, 5, 0.06) 1px, transparent 1px),
-		radial-gradient(ellipse at 50% 45%, rgba(255, 250, 238, 0.35) 0%, rgba(218, 198, 160, 0.25) 100%);
-	background-size: 38px 38px, 38px 38px, 100% 100%;
-}
-
-/* Substrate 3: Cerulean Blueprint Cutting Mat (#3886C0) */
-.substrate-blue-mat {
-	background-color: #3886c0;
-	background-image:
-		linear-gradient(to right, rgba(205, 240, 255, 0.28) 1px, transparent 1px),
-		linear-gradient(to bottom, rgba(205, 240, 255, 0.28) 1px, transparent 1px),
-		radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.08) 0%, rgba(12, 42, 78, 0.25) 100%);
-	background-size: 52px 52px, 52px 52px, 100% 100%;
-}
-
-/* Substrate 4: Style C Yellow Legal Graph Pad (#FAF3CF) + Crimson Margin Rule */
-.substrate-legal-pad {
-	background-color: #faf3cf;
-	background-image:
-		linear-gradient(to right, rgba(122, 178, 174, 0.3) 1px, transparent 1px),
-		linear-gradient(to bottom, rgba(122, 178, 174, 0.3) 1px, transparent 1px),
-		linear-gradient(
-			to right,
-			transparent 34px,
-			rgba(218, 68, 68, 0.42) 34px,
-			rgba(218, 68, 68, 0.42) 36px,
-			transparent 36px,
-			transparent 41px,
-			rgba(218, 68, 68, 0.42) 41px,
-			rgba(218, 68, 68, 0.42) 43px,
-			transparent 43px
-		);
-	background-size: 42px 42px, 42px 42px, 100% 100%;
-}
-
-@media (max-width: 640px) {
-	.substrate-legal-pad {
-		background-image:
-			linear-gradient(to right, rgba(122, 178, 174, 0.28) 1px, transparent 1px),
-			linear-gradient(to bottom, rgba(122, 178, 174, 0.28) 1px, transparent 1px);
-		background-size: 40px 40px, 40px 40px;
+	:where(a, button, input, select, textarea, [tabindex], [role='button']):focus-visible {
+		outline: 2.5px solid var(--accent-primary);
+		outline-offset: 2px;
 	}
 }
 
-/* Substrate 5: Editorial Mustard-Amber Drafting Mat (#F0B429) */
-.substrate-yellow-mat {
-	background-color: #f0b429;
-	background-image:
-		linear-gradient(to right, rgba(255, 248, 224, 0.34) 1px, transparent 1px),
-		linear-gradient(to bottom, rgba(255, 248, 224, 0.34) 1px, transparent 1px),
-		radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.08) 0%, rgba(140, 74, 8, 0.24) 100%);
-	background-size: 48px 48px, 48px 48px, 100% 100%;
+.font-mono,
+.ds-tabular {
+	font-variant-numeric: tabular-nums;
 }
 
-/* Substrate 6b: Prussian-Charcoal Studio Slate (#1A2636) for calm high-contrast editorial mats */
+.ds-heading-editorial {
+	font-family: var(--font-editorial);
+	font-weight: var(--heading-weight);
+}
+
+.ds-italic-editorial {
+	font-family: var(--font-editorial-italic);
+	font-style: italic;
+}
+
+/* Variant-Aware Hero Word Highlight (replaces boxy cartoon pill with editorial character) */
+.ds-hero-highlight {
+	position: relative;
+	display: inline-grid;
+	place-items: center;
+	overflow: hidden;
+	vertical-align: baseline;
+	padding: 0.04em 0.34em 0.08em;
+	border-radius: var(--radius-control);
+	background: var(--accent-highlight);
+	color: #111111;
+	border: var(--border-width) solid var(--border-color);
+	box-shadow: var(--shadow-interactive);
+	font-family: var(--font-editorial);
+	font-style: italic;
+}
+
+/* Tactile Zine Tape Strip */
+.ds-tape {
+	background-color: var(--accent-highlight);
+	color: #161718;
+	border: var(--border-width) solid var(--border-color);
+	box-shadow: var(--shadow-interactive);
+}
+
+/* Base Section Substrates */
+.substrate-newsprint,
+.substrate-grid-paper,
+.substrate-legal-pad,
+.substrate-yellow-mat,
 .substrate-studio-slate {
-	background-color: #16202e;
-	background-image:
-		linear-gradient(to right, rgba(246, 237, 214, 0.07) 1px, transparent 1px),
-		linear-gradient(to bottom, rgba(246, 237, 214, 0.07) 1px, transparent 1px),
-		radial-gradient(ellipse at 25% 20%, rgba(56, 134, 192, 0.16) 0%, transparent 55%),
-		radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.04) 0%, rgba(10, 16, 24, 0.42) 100%);
-	background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+	background-color: var(--bg-paper);
 }
 
-/* Substrate 7: Lifted Darkroom Carbon (#0E1117) + subtle filmic radial depth & dust specks */
+/* Screening Room Substrate */
+.ds-screening-section {
+	background-color: var(--bg-screening);
+	color: var(--ink-on-dark);
+}
+
+/* Cohesive Matte Steel-Slate Chess Frame (Zero Grid Lines + Dark-Calibrated Variant 1A Paper Grain) */
+.substrate-blue-mat {
+	background-color: #253342;
+	background-image:
+		radial-gradient(ellipse 90% 80% at 50% 45%, transparent 55%, rgba(8, 12, 18, 0.34) 100%),
+		url('/textures/paper-grain-1a-dark.png');
+	background-size: 100% 100%, 256px 256px;
+	background-position: center center, 0 0;
+	background-repeat: no-repeat, repeat;
+}
+
+/* Tactile Digital Spaghetti Variant 1A Whisper Paper-Tooth Overlay (Dark-Safe Uniform Grain) */
+.ds-art-grain {
+	background-image: url('/textures/paper-grain-1a-dark.png');
+	background-size: 256px 256px;
+	background-repeat: repeat;
+}
+
+/* Dedicated Crisp Cream Ruled Paper Ledger for Chess MOVES.PGN */
+.ds-pgn-pad {
+	background-color: #f5efe2;
+	color: #161718;
+	background-image: linear-gradient(
+		to bottom,
+		transparent 27px,
+		rgba(20, 19, 18, 0.08) 28px
+	);
+	background-size: 100% 28px;
+}
+
+/* Substrate 7: Lifted Darkroom Carbon (#0E1117) */
 .substrate-carbon {
 	background-color: #0e1117;
 	background-image:
-		radial-gradient(circle at 22% 28%, rgba(56, 134, 192, 0.14) 0%, transparent 48%),
-		radial-gradient(ellipse at 78% 72%, rgba(253, 97, 65, 0.07) 0%, transparent 52%),
-		radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 0),
-		radial-gradient(rgba(245, 245, 245, 0.12) 1.5px, transparent 0),
-		radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0);
-	background-size: 100% 100%, 100% 100%, 97px 97px, 143px 143px, 61px 61px;
-	background-position: 0 0, 0 0, 12px 18px, 48px 80px, 7px 37px;
+		radial-gradient(circle at 22% 28%, rgba(56, 134, 192, 0.1) 0%, transparent 48%),
+		radial-gradient(ellipse at 78% 72%, rgba(253, 97, 65, 0.05) 0%, transparent 52%);
 }
 
-/* Subtle Monochrome Anti-Banding Film Grain Overlay (Lesson 02) */
+/* Subtle Monochrome Anti-Banding Film Grain Overlay (Variant 1A Tile) */
 .ds-film-grain {
-	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-	opacity: 0.038;
+	background-image: url('/textures/paper-grain-1a-art.png');
+	background-size: 256px 256px;
+	background-repeat: repeat;
 	pointer-events: none;
 }
 
-/* Style A / D Ligne-Claire Panel Frame + Hard Solid #050505 Offset Shadow */
-.ds-panel {
-	background: #fcf0d3;
-	border: 3px solid #050505;
-	box-shadow: 6px 6px 0 #050505;
+/* Variant-Aware Card & Editorial Surface System with Light-Calibrated Variant 1A Paper Grain */
+.ds-panel,
+.ds-panel-paper {
+	background-color: var(--bg-card);
+	background-image: url('/textures/paper-grain-1a-light.png');
+	background-size: 256px 256px;
+	background-repeat: repeat;
+	border: var(--border-width) solid var(--border-color);
+	border-radius: var(--radius-card);
+	box-shadow: var(--shadow-card);
 	transition:
 		transform 180ms cubic-bezier(0.2, 0.9, 0.3, 1),
-		box-shadow 180ms cubic-bezier(0.2, 0.9, 0.3, 1);
+		box-shadow 180ms cubic-bezier(0.2, 0.9, 0.3, 1),
+		border-color 180ms ease;
 }
 
-.ds-panel-paper {
-	background: #f6edd6;
-	border: 3px solid #050505;
-	box-shadow: 6px 6px 0 #050505;
-	transition:
-		transform 180ms cubic-bezier(0.2, 0.9, 0.3, 1),
-		box-shadow 180ms cubic-bezier(0.2, 0.9, 0.3, 1);
+.ds-editorial-surface {
+	background-color: var(--bg-card);
+	background-image: url('/textures/paper-grain-1a-light.png');
+	background-size: 256px 256px;
+	background-repeat: repeat;
+	border: var(--border-width) solid var(--border-color);
+	border-radius: var(--radius-card);
+	box-shadow: var(--shadow-card);
 }
 
 /* Only actually clickable cards lift on hover so static cards never impersonate buttons */
@@ -187,23 +285,63 @@ button.ds-panel:hover,
 .ds-panel-paper[role='button']:hover,
 a.ds-panel-paper:hover,
 button.ds-panel-paper:hover {
-	transform: translate(-2px, -2px);
-	box-shadow: 8px 8px 0 #050505;
+	transform: translate(-1.5px, -1.5px);
+	box-shadow: var(--shadow-card-hover);
 }
 
-/* Style D Retro OS Window Chrome */
+/* Craft Lab Intentional Console Window */
 .ds-os-window {
-	background: #f6edd6;
-	border: 3.5px solid #050505;
-	box-shadow: 9px 9px 0 #050505;
+	background-color: var(--bg-card);
+	background-image: url('/textures/paper-grain-1a-light.png');
+	background-size: 256px 256px;
+	background-repeat: repeat;
+	border: var(--border-width) solid var(--border-color);
+	border-radius: var(--radius-card);
+	box-shadow: var(--shadow-window);
 }
 
-/* Shareware Pinstripes for Retro OS Title Bar */
+/* Tactile Buttons harmonized with active variant */
+.ds-btn-primary {
+	background: var(--accent-primary);
+	color: var(--accent-primary-ink);
+	border: var(--border-width) solid var(--border-color);
+	border-radius: var(--radius-control);
+	box-shadow: var(--shadow-interactive);
+	transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+.ds-btn-primary:hover {
+	background: var(--accent-highlight);
+	color: #111111;
+	transform: translateY(-1px);
+}
+.ds-btn-primary:active {
+	transform: translateY(1px);
+	box-shadow: none;
+}
+
+.ds-btn-secondary {
+	background: var(--bg-card);
+	color: var(--ink-primary);
+	border: var(--border-width) solid var(--border-color);
+	border-radius: var(--radius-control);
+	box-shadow: var(--shadow-card);
+	transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+.ds-btn-secondary:hover {
+	background: var(--bg-accent-soft);
+	transform: translateY(-1px);
+}
+.ds-btn-secondary:active {
+	transform: translateY(1px);
+	box-shadow: none;
+}
+
+/* Shareware Pinstripes (only used sparingly inside Craft Lab window) */
 .ds-titlebar-grips {
 	background-image: repeating-linear-gradient(
 		to bottom,
-		rgba(5, 5, 5, 0.34) 0px,
-		rgba(5, 5, 5, 0.34) 1.5px,
+		rgba(5, 5, 5, 0.25) 0px,
+		rgba(5, 5, 5, 0.25) 1.5px,
 		transparent 1.5px,
 		transparent 4.5px
 	);
@@ -403,7 +541,7 @@ button.ds-panel-paper:hover {
 	.ds-header-pill {
 		padding-top: calc(8px - var(--nav-p, 0) * 2px);
 		padding-bottom: calc(8px - var(--nav-p, 0) * 2px);
-		box-shadow: calc(5px - var(--nav-p, 0) * 1px) calc(5px - var(--nav-p, 0) * 1px) 0 #050505;
+		box-shadow: var(--shadow-card);
 	}
 	.ds-header-mark {
 		width: calc(36px - var(--nav-p, 0) * 4px);
@@ -493,5 +631,262 @@ button.ds-panel-paper:hover {
 	.ds-eq-bar-2,
 	.ds-eq-bar-3 {
 		animation: none;
+	}
+}
+
+/* ==========================================================================
+   HARMONIZED STUDIO CRAFT THEME SYSTEM (DARK MODE DEFAULT + LIGHT MODE)
+   Fast 60fps straight CSS drafting grids; zero full-screen SVG filters or boil loops.
+   ========================================================================== */
+
+.ds-hand-note {
+	font-family: 'Patrick Hand', 'Shantell Sans', cursive, sans-serif;
+	letter-spacing: 0.015em;
+}
+
+/* Digital Spaghetti Variant 1A Calibrated Whisper Paper Tooth (Perceptually Uniform Dark vs Light) */
+:root .ds-studio-grid-canvas,
+:root[data-design-variant='dark'] .ds-studio-grid-canvas {
+	--ds-paper-vignette: rgba(8, 9, 10, 0.22);
+	--ds-grain-bg-url: url('/textures/paper-grain-1a-dark.png');
+	background-color: #15181c;
+}
+
+:root[data-design-variant='light'] .ds-studio-grid-canvas {
+	--ds-paper-vignette: rgba(88, 66, 36, 0.08);
+	--ds-grain-bg-url: url('/textures/paper-grain-1a-light.png');
+	background-color: #ede4d0;
+}
+
+/* Shared Seamless Variant 1A Whisper Paper Grain (Uniform Strength Across Every Section) */
+#hero.substrate-newsprint,
+#videos.ds-screening-section,
+#studio-desk.substrate-grid-paper,
+#blueprint.substrate-legal-pad,
+#services.substrate-yellow-mat,
+#experience.substrate-studio-slate,
+#web-builds.substrate-grid-paper,
+#contact.substrate-legal-pad {
+	background-image:
+		radial-gradient(ellipse 92% 80% at 50% 45%, transparent 58%, var(--ds-paper-vignette) 100%),
+		var(--ds-grain-bg-url);
+	background-size: 100% 100%, 256px 256px;
+	background-position: center center, 0 0;
+	background-repeat: no-repeat, repeat;
+}
+
+/* Solid Physical Paper-Cut Dividers Between Sections */
+:root .ds-studio-divider,
+:root[data-design-variant='dark'] .ds-studio-divider {
+	background-color: #1c1f24;
+	background-image: url('/textures/paper-grain-1a-dark.png');
+	background-size: 256px 256px;
+	background-repeat: repeat;
+	border-top: 2px solid #141312;
+	border-bottom: 2px solid #141312;
+}
+
+:root[data-design-variant='light'] .ds-studio-divider {
+	background-color: #e4d7ba;
+	background-image: url('/textures/paper-grain-1a-light.png');
+	background-size: 256px 256px;
+	background-repeat: repeat;
+	border-top: 2px solid #141312;
+	border-bottom: 2px solid #141312;
+}
+
+/* DARK MODE Solid Cutting-Mat & Studio Construction-Paper Colors */
+:root #hero.substrate-newsprint,
+:root[data-design-variant='dark'] #hero.substrate-newsprint {
+	background-color: #16191e;
+	color: #f2e9d4;
+}
+
+:root #videos.ds-screening-section,
+:root[data-design-variant='dark'] #videos.ds-screening-section {
+	background-color: #143626;
+	color: #f2e9d4;
+}
+
+:root #studio-desk.substrate-grid-paper,
+:root[data-design-variant='dark'] #studio-desk.substrate-grid-paper {
+	background-color: #3a2614;
+	color: #f2e9d4;
+}
+
+:root #blueprint.substrate-legal-pad,
+:root[data-design-variant='dark'] #blueprint.substrate-legal-pad {
+	background-color: #152b4b;
+	color: #f2e9d4;
+}
+
+:root #services.substrate-yellow-mat,
+:root[data-design-variant='dark'] #services.substrate-yellow-mat {
+	background-color: #491d1a;
+	color: #f2e9d4;
+}
+
+:root #experience.substrate-studio-slate,
+:root[data-design-variant='dark'] #experience.substrate-studio-slate {
+	background-color: #2b1b42;
+	color: #f2e9d4;
+}
+
+:root #web-builds.substrate-grid-paper,
+:root[data-design-variant='dark'] #web-builds.substrate-grid-paper {
+	background-color: #12373e;
+	color: #f2e9d4;
+}
+
+:root #contact.substrate-legal-pad,
+:root[data-design-variant='dark'] #contact.substrate-legal-pad {
+	background-color: #362214;
+	color: #f2e9d4;
+}
+
+/* Dark Mode Hero Typography Contrast Rules (Inner Patch Bay Card Stays Charcoal Ink on Parchment) */
+:root[data-design-variant='dark'] #hero [data-hero-copy] h1 {
+	color: #f2e9d4;
+}
+
+:root[data-design-variant='dark'] #hero [data-hero-copy] h1 .ds-hero-highlight {
+	color: #161718;
+}
+
+:root[data-design-variant='dark'] #hero [data-hero-copy] > p {
+	color: rgba(242, 233, 212, 0.86);
+}
+
+:root[data-design-variant='dark'] #hero [data-hero-copy] .ds-hero-spec-val {
+	color: #f2e9d4;
+}
+
+:root[data-design-variant='dark'] #hero [data-hero-copy] .ds-hero-spec-lbl {
+	color: rgba(242, 233, 212, 0.74);
+}
+
+/* LIGHT MODE Solid Varied Pastel Construction-Paper Colors */
+:root[data-design-variant='light'] #hero.substrate-newsprint {
+	background-color: #ede4d0;
+	color: #161718;
+}
+
+:root[data-design-variant='light'] #videos.ds-screening-section {
+	background-color: #cde3cc;
+	color: #161718;
+}
+
+:root[data-design-variant='light'] #studio-desk.substrate-grid-paper {
+	background-color: #f3dfa2;
+	color: #161718;
+}
+
+:root[data-design-variant='light'] #blueprint.substrate-legal-pad {
+	background-color: #c2daf0;
+	color: #161718;
+}
+
+:root[data-design-variant='light'] #services.substrate-yellow-mat {
+	background-color: #f1c4b6;
+	color: #161718;
+}
+
+:root[data-design-variant='light'] #experience.substrate-studio-slate {
+	background-color: #dcd0ee;
+	color: #161718;
+}
+
+:root[data-design-variant='light'] #web-builds.substrate-grid-paper {
+	background-color: #bce3dd;
+	color: #161718;
+}
+
+:root[data-design-variant='light'] #contact.substrate-legal-pad {
+	background-color: #ecd3af;
+	color: #161718;
+}
+
+/* Harmonized Studio Bezels (Concentric 10px Outer - 7px Padding = 3px Inner, Variant 1A Tooth) */
+.ds-handcraft-frame-mustard {
+	padding: 7px;
+	background-color: #d8a63c;
+	background-image: url('/textures/paper-grain-1a-art.png');
+	background-size: 256px 256px;
+	background-repeat: repeat;
+	border: 2.5px solid #141312;
+	border-radius: 10px;
+	box-shadow: var(--shadow-card-hover);
+}
+
+.ds-handcraft-frame-cobalt {
+	padding: 7px;
+	background-color: #c7b89b;
+	background-image: url('/textures/paper-grain-1a-art.png');
+	background-size: 256px 256px;
+	background-repeat: repeat;
+	border: 2.5px solid #141312;
+	border-radius: 10px;
+	box-shadow: var(--shadow-card-hover);
+}
+
+.ds-handcraft-inner-paper {
+	background-color: var(--bg-card);
+	background-image: url('/textures/paper-grain-1a-light.png');
+	background-size: 256px 256px;
+	background-repeat: repeat;
+	color: var(--ink-primary);
+	border: 2px solid #141312;
+	border-radius: 3px;
+}
+
+/* Un-rotated Sharp Hero Highlight over Tilted SVG Backing (NEVER overflow: hidden!) */
+.ds-hero-highlight {
+	overflow: visible;
+	background: transparent;
+	color: #161718;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	transform: none;
+	font-family: var(--font-editorial);
+	font-style: normal;
+	font-weight: 800;
+	padding: 0.06em 0.42em 0.1em;
+}
+
+.ds-tape {
+	background-color: var(--bg-card);
+	color: var(--ink-primary);
+	border: 2px solid #141312;
+	box-shadow: 3px 3px 0 #141312;
+	font-family: 'Patrick Hand', cursive, sans-serif;
+	font-size: 13px;
+}
+
+.ds-editorial-surface,
+.ds-panel,
+.ds-panel-paper {
+	background: var(--bg-card);
+	border: 2.5px solid #141312;
+	border-radius: var(--radius-card);
+	box-shadow: var(--shadow-card);
+}
+
+.ds-os-window {
+	background: var(--bg-card);
+	border: 2.5px solid #141312;
+	border-radius: var(--radius-card);
+	box-shadow: var(--shadow-window);
+}
+
+.ds-btn-primary,
+.ds-btn-secondary {
+	transition: transform 90ms steps(2, end), box-shadow 90ms steps(2, end), background-color 120ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ds-btn-primary,
+	.ds-btn-secondary {
+		transition: none;
 	}
 }
