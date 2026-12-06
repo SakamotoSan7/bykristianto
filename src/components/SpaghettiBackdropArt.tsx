@@ -129,23 +129,42 @@ const TapeScrap: FC<{
 	</svg>
 );
 
+const CORNER_CROP_PATHS: Record<
+	'top-left' | 'top-right' | 'bottom-left' | 'bottom-right',
+	{ d: string; cx: number; cy: number; isRight: boolean }
+> = {
+	'top-left': { d: 'M3 16 V3 H16', cx: 8, cy: 8, isRight: false },
+	'top-right': { d: 'M6 3 H19 V16', cx: 14, cy: 8, isRight: true },
+	'bottom-left': { d: 'M3 6 V19 H16', cx: 8, cy: 14, isRight: false },
+	'bottom-right': { d: 'M6 19 H19 V6', cx: 14, cy: 14, isRight: true },
+};
+
 const CornerCropBracket: FC<{
 	label: string;
 	inkColor: string;
+	corner?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 	className?: string;
-}> = ({ label, inkColor, className = '' }) => (
-	<div
-		aria-hidden='true'
-		className={`pointer-events-none select-none inline-flex items-center gap-2 font-mono text-[9px] font-black tracking-[0.18em] uppercase ${className}`}
-		style={{ color: inkColor }}
-	>
+}> = ({ label, inkColor, corner = 'top-left', className = '' }) => {
+	const spec = CORNER_CROP_PATHS[corner];
+	const bracketSvg = (
 		<svg viewBox='0 0 22 22' fill='none' className='size-4 shrink-0'>
-			<path d='M3 16 V3 H16' stroke={inkColor} strokeWidth='2.2' strokeLinecap='square' />
-			<circle cx='8' cy='8' r='1.5' fill={inkColor} />
+			<path d={spec.d} stroke={inkColor} strokeWidth='2.2' strokeLinecap='square' />
+			<circle cx={spec.cx} cy={spec.cy} r='1.5' fill={inkColor} />
 		</svg>
-		<span>{label}</span>
-	</div>
-);
+	);
+
+	return (
+		<div
+			aria-hidden='true'
+			className={`pointer-events-none select-none inline-flex items-center gap-2 font-mono text-[9px] font-black tracking-[0.18em] uppercase ${className}`}
+			style={{ color: inkColor }}
+		>
+			{!spec.isRight && bracketSvg}
+			<span>{label}</span>
+			{spec.isRight && bracketSvg}
+		</div>
+	);
+};
 
 const CrayonZigzag: FC<{
 	stroke: string;
@@ -248,6 +267,7 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 				<CornerCropBracket
 					label='SCREENING ROOM // CH.01'
 					inkColor={ghostInk}
+					corner='top-right'
 					className='hidden sm:inline-flex absolute top-14 right-6'
 				/>
 				{/* Vintage 35mm Film Reel Cutout (Right Margin) */}
@@ -407,6 +427,7 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 				<CornerCropBracket
 					label='C1 // MOTION GRAPH'
 					inkColor={ghostInk}
+					corner='bottom-right'
 					className='hidden sm:inline-flex absolute bottom-6 right-6'
 				/>
 				<SparkleCluster fill={pastelCard} className='hidden min-[1400px]:block absolute top-[40%] left-2 w-12 h-12' />
@@ -469,6 +490,7 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 				<CornerCropBracket
 					label='ARCHIVE // CREDITS'
 					inkColor={ghostInk}
+					corner='top-right'
 					className='hidden sm:inline-flex absolute top-10 right-8'
 				/>
 				{/* Vintage Wax / Studio Seal Cutout (Right Gutter) */}

@@ -30,8 +30,8 @@ function getVariant1aCanvasPattern(ctx: CanvasRenderingContext2D): CanvasPattern
 				d[i + 2] = pos ? 244 : 18;
 				s = (s * 1664525 + 1013904223) >>> 0;
 				const mag = (s >>> 24) / 255;
-				// Dark-calibrated subtle Variant 1A alpha matching paper-grain-1a-dark.png
-				d[i + 3] = Math.round(mag * (pos ? 4 : 11));
+				// Dark-calibrated Lv 2 (1.3x) Variant 1A alpha matching paper-grain-1a-dark.png
+				d[i + 3] = Math.round(mag * (pos ? 5 : 14));
 			}
 			octx.putImageData(img, 0, 0);
 		}
