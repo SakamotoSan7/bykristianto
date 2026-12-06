@@ -12,7 +12,6 @@ import {
 	MarginCallout,
 	PeekingStarburst,
 	SpaghettiLoopRibbon,
-	StudioPushPin,
 } from '../components/HandcraftArt';
 import SpaghettiCablesCanvas from '../components/SpaghettiCablesCanvas';
 import { SpaghettiBackdropArt } from '../components/SpaghettiBackdropArt';
@@ -262,10 +261,6 @@ const Hero = () => {
 							<PeekingStarburst
 								className='absolute -top-9 -left-9 w-20 h-20 z-0'
 								fill='#EFE8D8'
-							/>
-							<StudioPushPin
-								color='#C94A34'
-								className='hidden sm:block absolute -top-3.5 left-1/2 -translate-x-1/2 w-9 h-8 z-20'
 							/>
 							<SpaghettiLoopRibbon className='hidden xl:block absolute -top-9 -right-6 w-24 h-14 z-20 rotate-6' />
 							<HandInkedSparkles

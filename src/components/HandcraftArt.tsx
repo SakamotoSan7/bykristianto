@@ -236,41 +236,7 @@ export const HandCutHeroHighlightBacking: FC<{
 );
 
 /**
- * 1. Hero Patch Bay Prop: Glossy round red Studio Push-Pin / Thumbtack
- */
-export const StudioPushPin: FC<{
-	className?: string;
-	color?: string;
-}> = ({ className = 'w-9 h-8', color = '#C94A34' }) => (
-	<svg
-		viewBox='0 0 48 38'
-		fill='none'
-		xmlns='http://www.w3.org/2000/svg'
-		className={`pointer-events-none select-none overflow-visible ${className}`}
-		aria-hidden='true'
-	>
-		{/* Contact shadow right under the pushed-in collar */}
-		<ellipse cx='26' cy='28.5' rx='13' ry='6' fill='#070809' opacity='0.38' />
-		{/* Lower pin collar disc + hard ink offset shadow */}
-		<ellipse cx='25.5' cy='26.5' rx='13' ry='6.5' fill='#141312' />
-		<ellipse cx='24' cy='24.5' rx='13' ry='6.5' fill={color} stroke='#141312' strokeWidth='2.3' />
-		{/* Tapered pin neck seated cleanly into collar */}
-		<path
-			d='M17.5 12.5 H30.5 V23 C30.5 25, 17.5 25, 17.5 23 Z'
-			fill={color}
-			stroke='#141312'
-			strokeWidth='2.2'
-			strokeLinejoin='round'
-		/>
-		{/* Domed pin top */}
-		<ellipse cx='24' cy='12' rx='11.5' ry='6' fill={color} stroke='#141312' strokeWidth='2.3' />
-		{/* Specular gloss arc */}
-		<path d='M18 10.5 C20 8.8, 25 8.6, 28.2 9.8' stroke='#F5EFE2' strokeWidth='1.8' strokeLinecap='round' />
-	</svg>
-);
-
-/**
- * 2. Studio Desk Prop: Bent silver/chrome oval Paperclip overlapping card top edge
+ * Studio Desk Prop: Bent silver/chrome oval Paperclip overlapping card top edge
  */
 export const PaperClipProp: FC<{
 	className?: string;
