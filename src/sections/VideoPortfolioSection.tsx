@@ -157,15 +157,16 @@ const VideoPortfolioSection = ({
 				/>
 
 				{/* Purposeful Format Switcher Callout + Format Toggle */}
-				<MarginCallout
-					onDarkMat={isDark}
-					direction='down-right'
-					label={t({
-						en: 'Switch Reels (9:16) & Explainers (16:9)',
-						id: 'Pilih format Reels (9:16) & Explainer (16:9)',
-					})}
-					className='mt-8 ml-2'
-				/>
+				<div className='mt-8 ml-2 sm:ml-0 flex justify-start sm:justify-center sm:pl-[42px]'>
+					<MarginCallout
+						onDarkMat={isDark}
+						direction='down-right'
+						label={t({
+							en: 'Switch Reels (9:16) & Explainers (16:9)',
+							id: 'Pilih format Reels (9:16) & Explainer (16:9)',
+						})}
+					/>
+				</div>
 
 				{/* Dedicated Top-Level Format Toggle (Vertical 9:16 vs Horizontal 16:9) */}
 				<div

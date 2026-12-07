@@ -497,10 +497,86 @@ const drawGrommetPin = (
 	ctx.restore();
 };
 
+interface GrabState {
+	strandIdx: number;
+	pointIdx: number;
+	inputType: 'mouse' | 'touch';
+	pointerId: number | null;
+	touchId: number | null;
+	offsetX: number;
+	offsetY: number;
+	startX: number;
+	startY: number;
+	targetX: number;
+	targetY: number;
+	maxPullDist: number;
+}
+
+const distPointToSegment = (
+	px: number,
+	py: number,
+	ax: number,
+	ay: number,
+	bx: number,
+	by: number
+): { dist: number; t: number } => {
+	const vx = bx - ax;
+	const vy = by - ay;
+	const lenSq = vx * vx + vy * vy;
+	if (lenSq < 0.0001) {
+		return { dist: Math.hypot(px - ax, py - ay), t: 0 };
+	}
+	const t = Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / lenSq));
+	const projX = ax + t * vx;
+	const projY = ay + t * vy;
+	return { dist: Math.hypot(px - projX, py - projY), t };
+};
+
+const clampGrabToAnchors = (
+	gx: number,
+	gy: number,
+	strand: Strand,
+	pointIdx: number,
+	width: number,
+	height: number
+): { x: number; y: number } => {
+	const pts = strand.points;
+	const anchorA = pts[0];
+	const anchorB = pts[pts.length - 1];
+	const maxLeft = Math.max(28, pointIdx * strand.segLen * 1.42);
+	const maxRight = Math.max(28, (pts.length - 1 - pointIdx) * strand.segLen * 1.42);
+
+	let cx = Math.max(12, Math.min(width - 12, gx));
+	let cy = Math.max(14, Math.min(height - 14, gy));
+
+	for (let pass = 0; pass < 2; pass++) {
+		const dxA = cx - anchorA.x;
+		const dyA = cy - anchorA.y;
+		const dA = Math.hypot(dxA, dyA);
+		if (dA > maxLeft && dA > 0.001) {
+			cx = anchorA.x + (dxA / dA) * maxLeft;
+			cy = anchorA.y + (dyA / dA) * maxLeft;
+		}
+		const dxB = cx - anchorB.x;
+		const dyB = cy - anchorB.y;
+		const dB = Math.hypot(dxB, dyB);
+		if (dB > maxRight && dB > 0.001) {
+			cx = anchorB.x + (dxB / dB) * maxRight;
+			cy = anchorB.y + (dyB / dB) * maxRight;
+		}
+	}
+
+	return {
+		x: Math.max(12, Math.min(width - 12, cx)),
+		y: Math.max(14, Math.min(height - 14, cy)),
+	};
+};
+
 /**
  * Interactive Verlet Physics Studio Patch Cords & Loose Ink Strands.
  * Displays 4 labeled cords (`STORY`, `MOTION`, `SOUND`, `CODE`) with obstacle-free tag boxes,
- * zero-snap resize/scroll stability, and Newtonian scroll inertia.
+ * direct cursor/touch grab-and-pull with elastic snap-back, zero-snap resize stability,
+ * and Newtonian scroll inertia.
  */
 const SpaghettiCablesCanvas = ({ onPluck }: SpaghettiCablesCanvasProps) => {
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -550,6 +626,7 @@ const SpaghettiCablesCanvas = ({ onPluck }: SpaghettiCablesCanvasProps) => {
 		};
 
 		let strands: Strand[] = [];
+		let grabState: GrabState | null = null;
 
 		const buildFreshStrands = (
 			nextW: number,
@@ -558,6 +635,7 @@ const SpaghettiCablesCanvas = ({ onPluck }: SpaghettiCablesCanvasProps) => {
 			obstacles: BoxRect[],
 			safeTop: number
 		) => {
+			grabState = null;
 			strands = STRAND_DEFS.map((def, sIdx) => {
 				const ep = endpoints[sIdx];
 				const segLen = computeSegmentLength(ep);
@@ -822,6 +900,8 @@ const SpaghettiCablesCanvas = ({ onPluck }: SpaghettiCablesCanvasProps) => {
 		}
 
 		const CORD_INTERACT_RADIUS = 88;
+		const MOUSE_GRAB_RADIUS = 24;
+		const TOUCH_GRAB_RADIUS = 30;
 		const HINT_DETECT_RADIUS = 96;
 		const HINT_LINGER_RADIUS = 160;
 		const HINT_HOLD_MS = 650;
@@ -831,6 +911,134 @@ const SpaghettiCablesCanvas = ({ onPluck }: SpaghettiCablesCanvasProps) => {
 		let lastPointerType = '';
 		let lastOverBlockedUi = false;
 		let cordInteractUntil = 0;
+
+		const isBlockedUiTarget = (target: EventTarget | null): boolean => {
+			const el = target as HTMLElement | null;
+			return Boolean(
+				el?.closest('button, a, [data-hero-card], [data-hero-copy], [data-audio-unlock-bar], nav')
+			);
+		};
+
+		const findCordHit = (
+			px: number,
+			py: number,
+			maxRadius: number
+		): { strandIdx: number; pointIdx: number; dist: number } | null => {
+			const isMobile = width < 768;
+			let bestStrandIdx = -1;
+			let bestPointIdx = 1;
+			let bestDist = maxRadius;
+
+			for (let sIdx = strands.length - 1; sIdx >= 0; sIdx--) {
+				const strand = strands[sIdx];
+				const pts = strand.points;
+				if (pts.length < 3) continue;
+
+				for (let i = 0; i < pts.length - 1; i++) {
+					const { dist, t } = distPointToSegment(
+						px,
+						py,
+						pts[i].x,
+						pts[i].y,
+						pts[i + 1].x,
+						pts[i + 1].y
+					);
+					if (dist < bestDist) {
+						bestDist = dist;
+						bestStrandIdx = sIdx;
+						bestPointIdx = Math.max(1, Math.min(pts.length - 2, Math.round(i + t)));
+					}
+				}
+
+				// Also allow grabbing directly by the rotated collar tag badge
+				const tagPt = pts[strand.tagIdx];
+				if (tagPt) {
+					const { bw, bh } = getTagDimensions(ctx, strand.tag, isMobile);
+					const cos = Math.cos(-strand.smoothAngle);
+					const sin = Math.sin(-strand.smoothAngle);
+					const rx = px - tagPt.x;
+					const ry = py - tagPt.y;
+					const lx = rx * cos - ry * sin;
+					const ly = rx * sin + ry * cos;
+					const tagDist = Math.hypot(
+						Math.max(0, Math.abs(lx) - bw * 0.5),
+						Math.max(0, Math.abs(ly) - bh * 0.5)
+					);
+					if (tagDist < bestDist) {
+						bestDist = tagDist;
+						bestStrandIdx = sIdx;
+						bestPointIdx = Math.max(1, Math.min(pts.length - 2, strand.tagIdx));
+					}
+				}
+			}
+
+			if (bestStrandIdx < 0) return null;
+			return {
+				strandIdx: bestStrandIdx,
+				pointIdx: bestPointIdx,
+				dist: bestDist,
+			};
+		};
+
+		const syncStageCursor = () => {
+			if (!heroStageEl) return;
+			if (grabState && grabState.inputType === 'mouse') {
+				heroStageEl.style.cursor = 'grabbing';
+				document.body.style.userSelect = 'none';
+				return;
+			}
+			document.body.style.userSelect = '';
+			if (
+				isVisible &&
+				pointer.active &&
+				lastPointerType === 'mouse' &&
+				!lastOverBlockedUi &&
+				findCordHit(pointer.x, pointer.y, MOUSE_GRAB_RADIUS)
+			) {
+				heroStageEl.style.cursor = 'grab';
+				return;
+			}
+			heroStageEl.style.cursor = '';
+		};
+
+		const clearGrab = (applyReleasePhysics = false) => {
+			const activeGrab = grabState;
+			grabState = null;
+			if (activeGrab) {
+				const strand = strands[activeGrab.strandIdx];
+				const p = strand?.points[activeGrab.pointIdx];
+				if (applyReleasePhysics && strand && p && !p.pinned) {
+					if (activeGrab.maxPullDist < 8) {
+						// Quick click/tap without dragging preserves snappy vertical pluck wave
+						const spread = 3;
+						const start = Math.max(1, activeGrab.pointIdx - spread);
+						const end = Math.min(strand.points.length - 2, activeGrab.pointIdx + spread);
+						for (let idx = start; idx <= end; idx++) {
+							const np = strand.points[idx];
+							const falloff = 1 - Math.abs(idx - activeGrab.pointIdx) / (spread + 1);
+							np.oy -= 20 * falloff;
+							np.ox -= (Math.random() - 0.5) * 8 * falloff;
+						}
+					} else {
+						// Gentle extra restoring kick toward chord baseline so release always twangs
+						const pts = strand.points;
+						const midX = (pts[0].x + pts[pts.length - 1].x) * 0.5;
+						const midY = (pts[0].y + pts[pts.length - 1].y) * 0.5 + strand.endpoint.sag * 0.45;
+						const rx = midX - p.x;
+						const ry = midY - p.y;
+						const rDist = Math.hypot(rx, ry);
+						if (rDist > 1) {
+							const kick = Math.min(14, activeGrab.maxPullDist * 0.12);
+							p.ox = p.x - (rx / rDist) * kick;
+							p.oy = p.y - (ry / rDist) * kick;
+						}
+						playPluckRef.current(STRAND_DEFS[activeGrab.strandIdx].freq, true, activeGrab.strandIdx);
+						if (onPluckRef.current) onPluckRef.current(strand.tag);
+					}
+				}
+			}
+			syncStageCursor();
+		};
 
 		const getMinCordDist = (x: number, y: number): number => {
 			let minDist = Infinity;
@@ -860,21 +1068,75 @@ const SpaghettiCablesCanvas = ({ onPluck }: SpaghettiCablesCanvasProps) => {
 			}
 		};
 
+		const beginGrab = (
+			cx: number,
+			cy: number,
+			hit: { strandIdx: number; pointIdx: number },
+			inputType: 'mouse' | 'touch',
+			pointerId: number | null,
+			touchId: number | null
+		) => {
+			const strand = strands[hit.strandIdx];
+			const pt = strand?.points[hit.pointIdx];
+			if (!strand || !pt) return;
+
+			grabState = {
+				strandIdx: hit.strandIdx,
+				pointIdx: hit.pointIdx,
+				inputType,
+				pointerId,
+				touchId,
+				offsetX: Math.max(-18, Math.min(18, cx - pt.x)),
+				offsetY: Math.max(-18, Math.min(18, cy - pt.y)),
+				startX: cx,
+				startY: cy,
+				targetX: cx,
+				targetY: cy,
+				maxPullDist: 0,
+			};
+
+			playPluckRef.current(STRAND_DEFS[hit.strandIdx].freq, true, hit.strandIdx);
+			if (onPluckRef.current) onPluckRef.current(strand.tag);
+			syncStageCursor();
+		};
+
 		const handlePointerMove = (e: PointerEvent) => {
+			if (e.pointerType === 'touch') return;
 			lastClientX = e.clientX;
 			lastClientY = e.clientY;
 			lastPointerType = e.pointerType;
 
 			if (!isVisible) {
 				hideCordHint();
+				if (grabState && grabState.inputType === 'mouse') clearGrab(false);
 				return;
 			}
+
 			const rect = canvas.getBoundingClientRect();
 			const nx = e.clientX - rect.left;
 			const ny = e.clientY - rect.top;
+
+			if (grabState && grabState.inputType === 'mouse' && grabState.pointerId === e.pointerId) {
+				grabState.targetX = nx;
+				grabState.targetY = ny;
+				const pull = Math.hypot(nx - grabState.startX, ny - grabState.startY);
+				if (pull > grabState.maxPullDist) grabState.maxPullDist = pull;
+				pointer.px = nx;
+				pointer.py = ny;
+				pointer.x = nx;
+				pointer.y = ny;
+				pointer.vx = 0;
+				pointer.vy = 0;
+				pointer.active = true;
+				hideCordHint();
+				syncStageCursor();
+				return;
+			}
+
 			if (nx < 0 || ny < 0 || nx > rect.width || ny > rect.height) {
 				pointer.active = false;
 				hideCordHint();
+				syncStageCursor();
 				return;
 			}
 			if (pointer.px < -500) {
@@ -889,11 +1151,9 @@ const SpaghettiCablesCanvas = ({ onPluck }: SpaghettiCablesCanvasProps) => {
 			pointer.y = ny;
 			pointer.active = true;
 
-			const targetEl = e.target as HTMLElement | null;
-			const overBlockedUi = Boolean(
-				targetEl?.closest('button, a, [data-hero-card], [data-hero-copy]')
-			);
+			const overBlockedUi = isBlockedUiTarget(e.target);
 			lastOverBlockedUi = overBlockedUi;
+			syncStageCursor();
 
 			if (audioNeedsUnlockRef.current && e.pointerType === 'mouse' && !overBlockedUi && hintRef.current) {
 				const minDist = getMinCordDist(nx, ny);
@@ -912,10 +1172,10 @@ const SpaghettiCablesCanvas = ({ onPluck }: SpaghettiCablesCanvasProps) => {
 		};
 
 		const handlePointerDown = (e: PointerEvent) => {
+			if (e.pointerType === 'touch' || e.button !== 0) return;
 			hideCordHint();
 			if (!isVisible) return;
-			const targetEl = e.target as HTMLElement | null;
-			if (targetEl?.closest('button, a, [data-hero-card]')) return;
+			if (isBlockedUiTarget(e.target)) return;
 
 			const rect = canvas.getBoundingClientRect();
 			const cx = e.clientX - rect.left;
@@ -928,6 +1188,14 @@ const SpaghettiCablesCanvas = ({ onPluck }: SpaghettiCablesCanvasProps) => {
 			pointer.py = cy;
 			pointer.active = true;
 
+			const hit = findCordHit(cx, cy, MOUSE_GRAB_RADIUS);
+			if (hit) {
+				e.preventDefault();
+				beginGrab(cx, cy, hit, 'mouse', e.pointerId, null);
+				return;
+			}
+
+			// Fallback ambient pluck if clicking open space close to a wire
 			let bestIdx = -1;
 			let bestDist = Infinity;
 
@@ -953,20 +1221,90 @@ const SpaghettiCablesCanvas = ({ onPluck }: SpaghettiCablesCanvasProps) => {
 			}
 		};
 
-		const handlePointerUp = () => {
+		const handlePointerUp = (e: PointerEvent) => {
+			if (e.pointerType === 'touch') return;
+			if (grabState && grabState.inputType === 'mouse' && grabState.pointerId === e.pointerId) {
+				clearGrab(e.type === 'pointerup');
+			}
 			pointer.active = false;
 			pointer.vx = 0;
 			pointer.vy = 0;
 			pointer.px = -9999;
 			pointer.py = -9999;
 			hideCordHint();
+			syncStageCursor();
+		};
+
+		const handleTouchStart = (e: TouchEvent) => {
+			hideCordHint();
+			if (!isVisible) return;
+			if (isBlockedUiTarget(e.target)) return;
+			const touch = e.changedTouches[0];
+			if (!touch) return;
+
+			const rect = canvas.getBoundingClientRect();
+			const cx = touch.clientX - rect.left;
+			const cy = touch.clientY - rect.top;
+			if (cx < 0 || cy < 0 || cx > rect.width || cy > rect.height) return;
+
+			const hit = findCordHit(cx, cy, TOUCH_GRAB_RADIUS);
+			if (!hit) {
+				// Finger landed on empty scroll space -> let native mobile vertical scroll run smoothly
+				return;
+			}
+
+			// Finger landed directly on a wire or collar tag -> lock page scroll & drag this cord
+			if (e.cancelable) e.preventDefault();
+			pointer.x = cx;
+			pointer.y = cy;
+			pointer.px = cx;
+			pointer.py = cy;
+			pointer.vx = 0;
+			pointer.vy = 0;
+			pointer.active = false;
+			beginGrab(cx, cy, hit, 'touch', null, touch.identifier);
+		};
+
+		const handleTouchMove = (e: TouchEvent) => {
+			if (!grabState || grabState.inputType !== 'touch' || grabState.touchId === null) return;
+			const activeTouch = Array.from(e.touches).find((t) => t.identifier === grabState?.touchId);
+			if (!activeTouch) return;
+
+			if (e.cancelable) e.preventDefault();
+			const rect = canvas.getBoundingClientRect();
+			const nx = activeTouch.clientX - rect.left;
+			const ny = activeTouch.clientY - rect.top;
+			grabState.targetX = nx;
+			grabState.targetY = ny;
+			const pull = Math.hypot(nx - grabState.startX, ny - grabState.startY);
+			if (pull > grabState.maxPullDist) grabState.maxPullDist = pull;
+		};
+
+		const handleTouchEnd = (e: TouchEvent) => {
+			if (!grabState || grabState.inputType !== 'touch' || grabState.touchId === null) return;
+			const ended = Array.from(e.changedTouches).some((t) => t.identifier === grabState?.touchId);
+			if (!ended) return;
+			clearGrab(e.type === 'touchend');
+		};
+
+		const handleWindowBlur = () => {
+			clearGrab(false);
+			pointer.active = false;
+			pointer.vx = 0;
+			pointer.vy = 0;
+			hideCordHint();
 		};
 
 		window.addEventListener('pointermove', handlePointerMove, { passive: true });
-		window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+		window.addEventListener('pointerdown', handlePointerDown, { passive: false });
 		window.addEventListener('pointerup', handlePointerUp, { passive: true });
 		window.addEventListener('pointercancel', handlePointerUp, { passive: true });
 		window.addEventListener('pointerleave', handlePointerUp, { passive: true });
+		window.addEventListener('touchstart', handleTouchStart, { passive: false });
+		window.addEventListener('touchmove', handleTouchMove, { passive: false });
+		window.addEventListener('touchend', handleTouchEnd, { passive: true });
+		window.addEventListener('touchcancel', handleTouchEnd, { passive: true });
+		window.addEventListener('blur', handleWindowBlur);
 		window.addEventListener('scroll', hideCordHint, { passive: true });
 
 		const observer = new IntersectionObserver(
@@ -1003,11 +1341,13 @@ const SpaghettiCablesCanvas = ({ onPluck }: SpaghettiCablesCanvasProps) => {
 
 			strands.forEach((strand, sIdx) => {
 				const pts = strand.points;
+				const activeGrab = grabState && grabState.strandIdx === sIdx ? grabState : null;
+				const grabbedIdx = activeGrab ? activeGrab.pointIdx : -1;
 				let hitStrand = false;
 
 				for (let i = 0; i < pts.length; i++) {
 					const p = pts[i];
-					if (p.pinned) continue;
+					if (p.pinned || i === grabbedIdx) continue;
 
 					const vx = (p.x - p.ox) * DAMPING;
 					const vy = (p.y - p.oy) * DAMPING;
@@ -1018,7 +1358,7 @@ const SpaghettiCablesCanvas = ({ onPluck }: SpaghettiCablesCanvasProps) => {
 					p.x += vx + clampedSwayX * strand.swayDir * slackEnv;
 					p.y += vy + GRAVITY + clampedDriveY * strand.weight * slackEnv;
 
-					if (pointer.active) {
+					if (pointer.active && !grabState) {
 						const dx = p.x - pointer.x;
 						const dy = p.y - pointer.y;
 						const dist = Math.hypot(dx, dy);
@@ -1041,7 +1381,32 @@ const SpaghettiCablesCanvas = ({ onPluck }: SpaghettiCablesCanvasProps) => {
 					playPluckRef.current(STRAND_DEFS[sIdx].freq, false, sIdx);
 				}
 
-				relaxConstraints(pts, strand.segLen);
+				if (activeGrab && grabbedIdx >= 1 && grabbedIdx < pts.length - 1) {
+					const gp = pts[grabbedIdx];
+					const clamped = clampGrabToAnchors(
+						activeGrab.targetX - activeGrab.offsetX,
+						activeGrab.targetY - activeGrab.offsetY,
+						strand,
+						grabbedIdx,
+						width,
+						height
+					);
+					const prevX = gp.x;
+					const prevY = gp.y;
+					gp.x += (clamped.x - gp.x) * 0.82;
+					gp.y += (clamped.y - gp.y) * 0.82;
+					const throwVx = Math.max(-22, Math.min(22, (gp.x - prevX) * 0.42));
+					const throwVy = Math.max(-22, Math.min(22, (gp.y - prevY) * 0.42));
+					gp.ox = gp.x - throwVx;
+					gp.oy = gp.y - throwVy;
+
+					// Temporarily pin the grabbed node during constraint solve so both sides flex tautly
+					gp.pinned = true;
+					relaxConstraints(pts, strand.segLen);
+					gp.pinned = false;
+				} else {
+					relaxConstraints(pts, strand.segLen);
+				}
 			});
 
 			if (
@@ -1091,6 +1456,9 @@ const SpaghettiCablesCanvas = ({ onPluck }: SpaghettiCablesCanvasProps) => {
 
 		return () => {
 			disposed = true;
+			grabState = null;
+			document.body.style.userSelect = '';
+			if (heroStageEl) heroStageEl.style.cursor = '';
 			cancelAnimationFrame(rafId);
 			observer.disconnect();
 			heroResizeObserver?.disconnect();
@@ -1100,6 +1468,11 @@ const SpaghettiCablesCanvas = ({ onPluck }: SpaghettiCablesCanvasProps) => {
 			window.removeEventListener('pointerup', handlePointerUp);
 			window.removeEventListener('pointercancel', handlePointerUp);
 			window.removeEventListener('pointerleave', handlePointerUp);
+			window.removeEventListener('touchstart', handleTouchStart);
+			window.removeEventListener('touchmove', handleTouchMove);
+			window.removeEventListener('touchend', handleTouchEnd);
+			window.removeEventListener('touchcancel', handleTouchEnd);
+			window.removeEventListener('blur', handleWindowBlur);
 			window.removeEventListener('scroll', hideCordHint);
 		};
 	}, []);

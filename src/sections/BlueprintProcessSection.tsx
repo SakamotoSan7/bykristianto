@@ -441,8 +441,8 @@ const BlueprintProcessSection = ({
 						onDarkMat={isDark}
 						direction='down-right'
 						label={t({
-							en: 'Try visual diff, sound pads & chess!',
-							id: 'Coba diff visual, pad suara & catur!',
+							en: 'Try visual diff, chess & sound pads!',
+							id: 'Coba diff visual, catur & pad suara!',
 						})}
 						className='hidden sm:inline-flex mb-2 ml-4'
 					/>

@@ -213,6 +213,143 @@ const DoodleLoop: FC<{
 	</svg>
 );
 
+const ClapperCutout: FC<{
+	className?: string;
+}> = ({ className = 'w-16 h-14' }) => (
+	<svg
+		viewBox='0 0 96 86'
+		fill='none'
+		className={`pointer-events-none select-none ${className}`}
+		aria-hidden='true'
+	>
+		<rect x='14' y='30' width='72' height='48' rx='4' fill='#141312' />
+		<polygon points='12,24 78,8 83,22 17,38' fill='#141312' />
+		<rect
+			x='10'
+			y='26'
+			width='72'
+			height='48'
+			rx='4'
+			fill='#EFE8D8'
+			stroke='#141312'
+			strokeWidth='2.4'
+		/>
+		<line x1='22' y1='42' x2='68' y2='42' stroke='#141312' strokeWidth='2.2' strokeLinecap='round' />
+		<line x1='22' y1='56' x2='54' y2='56' stroke='#D65A3E' strokeWidth='3' strokeLinecap='round' />
+		<polygon
+			points='8,20 74,4 79,18 13,34'
+			fill='#E5AF32'
+			stroke='#141312'
+			strokeWidth='2.2'
+			strokeLinejoin='round'
+		/>
+		<line x1='25' y1='17' x2='22' y2='31' stroke='#141312' strokeWidth='3.2' />
+		<line x1='45' y1='12' x2='42' y2='26' stroke='#141312' strokeWidth='3.2' />
+		<line x1='64' y1='7' x2='61' y2='21' stroke='#141312' strokeWidth='3.2' />
+		<rect x='10' y='26' width='72' height='48' rx='4' fill='url(#ds-crayon-chalk)' />
+	</svg>
+);
+
+const PlayheadMarker: FC<{
+	className?: string;
+}> = ({ className = 'w-12 h-14' }) => (
+	<svg
+		viewBox='0 0 72 88'
+		fill='none'
+		className={`pointer-events-none select-none ${className}`}
+		aria-hidden='true'
+	>
+		<line x1='38' y1='32' x2='38' y2='82' stroke='#141312' strokeWidth='4' strokeLinecap='round' />
+		<polygon points='20,12 56,12 56,30 38,44 20,30' fill='#141312' />
+		<line x1='34' y1='28' x2='34' y2='78' stroke='#D65A3E' strokeWidth='2.6' strokeLinecap='round' />
+		<polygon
+			points='16,8 52,8 52,26 34,40 16,26'
+			fill='#E5AF32'
+			stroke='#141312'
+			strokeWidth='2.3'
+			strokeLinejoin='round'
+		/>
+		<circle cx='34' cy='21' r='3.5' fill='#EFE8D8' stroke='#141312' strokeWidth='1.8' />
+		<polygon points='16,8 52,8 52,26 34,40 16,26' fill='url(#ds-crayon-chalk)' />
+	</svg>
+);
+
+const KeyframeTrack: FC<{
+	stroke: string;
+	className?: string;
+}> = ({ stroke, className = 'w-32 h-9' }) => (
+	<svg
+		viewBox='0 0 148 40'
+		fill='none'
+		className={`pointer-events-none select-none ${className}`}
+		aria-hidden='true'
+	>
+		<path
+			d='M16 20 Q 74 8 132 20'
+			stroke={stroke}
+			strokeWidth='2.2'
+			strokeDasharray='5 5'
+			strokeLinecap='round'
+		/>
+		<polygon points='19,12 29,21 19,30 9,21' fill='#141312' />
+		<polygon
+			points='16,9 26,18 16,27 6,18'
+			fill='#E5AF32'
+			stroke='#141312'
+			strokeWidth='2'
+			strokeLinejoin='round'
+		/>
+		<polygon points='135,12 145,21 135,30 125,21' fill='#141312' />
+		<polygon
+			points='132,9 142,18 132,27 122,18'
+			fill='#4D9DE0'
+			stroke='#141312'
+			strokeWidth='2'
+			strokeLinejoin='round'
+		/>
+		<circle cx='74' cy='14' r='3.2' fill='#D65A3E' stroke='#141312' strokeWidth='1.8' />
+	</svg>
+);
+
+const PencilCutout: FC<{
+	className?: string;
+}> = ({ className = 'w-24 h-8' }) => (
+	<svg
+		viewBox='0 0 122 38'
+		fill='none'
+		className={`pointer-events-none select-none ${className}`}
+		aria-hidden='true'
+	>
+		<polygon points='12,13 94,13 114,22 94,31 12,31' fill='#141312' />
+		<rect x='8' y='9' width='14' height='18' rx='3' fill='#D65A3E' stroke='#141312' strokeWidth='2.2' />
+		<rect x='22' y='9' width='68' height='18' fill='#E5AF32' stroke='#141312' strokeWidth='2.2' />
+		<polygon points='90,9 110,18 90,27' fill='#EFE8D8' stroke='#141312' strokeWidth='2.2' strokeLinejoin='round' />
+		<polygon points='102,14.5 110,18 102,21.5' fill='#141312' />
+		<rect x='8' y='9' width='102' height='18' fill='url(#ds-crayon-chalk)' />
+	</svg>
+);
+
+const CassetteWheel: FC<{
+	className?: string;
+}> = ({ className = 'w-14 h-14' }) => (
+	<svg
+		viewBox='0 0 88 88'
+		fill='none'
+		className={`pointer-events-none select-none ${className}`}
+		aria-hidden='true'
+	>
+		<circle cx='47' cy='47' r='31' fill='#141312' />
+		<circle cx='43' cy='43' r='31' fill='#EFE8D8' stroke='#141312' strokeWidth='2.4' />
+		<circle cx='43' cy='43' r='16' fill='#4D9DE0' stroke='#141312' strokeWidth='2.2' />
+		<circle cx='43' cy='43' r='6.5' fill='#141312' />
+		<rect x='40.5' y='21' width='5' height='8' rx='1' fill='#141312' />
+		<rect x='40.5' y='57' width='5' height='8' rx='1' fill='#141312' />
+		<rect x='21' y='40.5' width='8' height='5' rx='1' fill='#141312' />
+		<rect x='57' y='40.5' width='8' height='5' rx='1' fill='#141312' />
+		<circle cx='43' cy='43' r='31' fill='url(#ds-crayon-chalk)' />
+	</svg>
+);
+
 /**
  * Rich, lightweight 2D Digital Spaghetti zine & studio desk artwork mounted per section.
  * Pure static vector props + halftone print patches on z-0 so foreground cards at z-10 stay crisp at 60fps.
@@ -234,25 +371,28 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 				<CornerCropBracket
 					label='STUDIO // 30FPS'
 					inkColor={ghostInk}
-					className='hidden sm:inline-flex absolute top-24 left-5 lg:left-8'
+					className='hidden sm:inline-flex absolute top-24 left-6 lg:left-10'
 				/>
 				<HalftoneCloud
 					dotColor={softHalftone}
-					className='hidden md:block absolute top-20 right-[42%] w-28 h-24 opacity-80'
+					className='hidden md:block absolute top-24 right-[44%] w-28 h-24 opacity-80'
 				/>
 				<StarburstPatch
 					fill={mustard}
-					className='hidden min-[1400px]:block absolute top-32 left-1 w-16 h-16 -rotate-12 opacity-90'
-				/>
-				<CrayonZigzag
-					stroke={isDark ? 'rgba(229, 175, 50, 0.34)' : 'rgba(201, 74, 52, 0.30)'}
-					className='hidden xl:block absolute bottom-28 left-4 w-28 h-7 -rotate-6'
+					className='hidden min-[1400px]:block absolute top-40 left-3 w-14 h-14 -rotate-12 opacity-90'
 				/>
 				<SparkleCluster
 					fill={pastelCard}
-					className='hidden lg:block absolute bottom-14 left-10 w-12 h-12 opacity-90'
+					className='hidden min-[1400px]:block absolute bottom-24 left-3 w-12 h-12 opacity-90'
 				/>
-				<TapeScrap className='hidden min-[1400px]:block absolute top-56 -left-1 w-16 h-6 rotate-12 opacity-85' />
+				<KeyframeTrack
+					stroke={ghostInk}
+					className='hidden min-[1400px]:block absolute bottom-6 left-[55%] w-28 h-8 opacity-85'
+				/>
+				<CrayonZigzag
+					stroke={isDark ? 'rgba(229, 175, 50, 0.34)' : 'rgba(201, 74, 52, 0.30)'}
+					className='hidden lg:block absolute bottom-6 left-10 w-24 h-6 -rotate-3'
+				/>
 			</div>
 		);
 	}
@@ -262,19 +402,19 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 			<div aria-hidden='true' className='pointer-events-none select-none absolute inset-0 overflow-hidden z-0'>
 				<HalftoneCloud
 					dotColor={isDark ? 'rgba(229, 175, 50, 0.18)' : 'rgba(20, 19, 18, 0.14)'}
-					className='hidden sm:block absolute top-14 left-6 w-28 h-24'
+					className='hidden sm:block absolute top-12 left-6 w-28 h-24'
 				/>
 				<CornerCropBracket
 					label='SCREENING ROOM // CH.01'
 					inkColor={ghostInk}
 					corner='top-right'
-					className='hidden sm:inline-flex absolute top-14 right-6'
+					className='hidden sm:inline-flex absolute top-12 right-6'
 				/>
 				{/* Vintage 35mm Film Reel Cutout (Right Margin) */}
 				<svg
 					viewBox='0 0 96 96'
 					fill='none'
-					className='hidden min-[1400px]:block absolute top-36 right-1 w-16 h-16 rotate-12 opacity-90'
+					className='hidden min-[1400px]:block absolute top-32 right-3 w-16 h-16 rotate-12 opacity-90'
 				>
 					<circle cx='50' cy='50' r='36' fill='#141312' />
 					<circle cx='46' cy='46' r='36' fill={pastelCard} stroke='#141312' strokeWidth='2.6' />
@@ -289,7 +429,7 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 				<svg
 					viewBox='0 0 36 160'
 					fill='none'
-					className='hidden min-[1400px]:block absolute top-[44%] left-1 w-8 h-36 -rotate-3 opacity-85'
+					className='hidden min-[1400px]:block absolute top-[40%] left-4 w-8 h-36 -rotate-3 opacity-85'
 				>
 					<rect x='6' y='6' width='26' height='148' rx='3' fill='#141312' />
 					<rect x='3' y='3' width='26' height='148' rx='3' fill='#282A2E' stroke='#141312' strokeWidth='2.2' />
@@ -297,9 +437,10 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 						<rect key={y} x='9' y={y} width='14' height='10' rx='1.5' fill={pastelCard} />
 					))}
 				</svg>
+				<ClapperCutout className='hidden min-[1400px]:block absolute top-[66%] right-3 w-16 h-14 -rotate-6 opacity-90' />
 				<StarburstPatch
 					fill={coral}
-					className='hidden min-[1400px]:block absolute bottom-20 left-1 w-16 h-16 rotate-6 opacity-90'
+					className='hidden min-[1400px]:block absolute bottom-24 left-3 w-14 h-14 rotate-6 opacity-90'
 				/>
 				{/* Hand-Inked Audio Waveform Scrap (Bottom Right) */}
 				<svg
@@ -351,7 +492,7 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 				<svg
 					viewBox='0 0 100 100'
 					fill='none'
-					className='hidden min-[1400px]:block absolute top-[45%] left-1 w-16 h-16 -rotate-12 opacity-90'
+					className='hidden min-[1400px]:block absolute top-[44%] left-3 w-16 h-16 -rotate-12 opacity-90'
 				>
 					<polygon points='18,86 18,16 88,86' fill='#141312' />
 					<polygon
@@ -370,11 +511,16 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 					/>
 					<polygon points='14,82 14,12 84,82' fill='url(#ds-crayon-chalk)' />
 				</svg>
+				<PencilCutout className='hidden min-[1400px]:block absolute top-[34%] right-3 w-16 h-6 rotate-12 opacity-90' />
 				<StarburstPatch
 					fill={cobalt}
-					className='hidden min-[1400px]:block absolute bottom-16 right-1 w-16 h-16 rotate-12 opacity-90'
+					className='hidden min-[1400px]:block absolute bottom-20 right-3 w-14 h-14 rotate-12 opacity-90'
 				/>
-				<TapeScrap className='hidden lg:block absolute bottom-4 left-8 w-20 h-7 rotate-3' />
+				<TapeScrap className='hidden lg:block absolute bottom-5 left-8 w-20 h-7 rotate-3' />
+				<SparkleCluster
+					fill={mustard}
+					className='hidden xl:block absolute bottom-5 left-[44%] w-10 h-10 opacity-90'
+				/>
 				<DoodleLoop stroke={ghostInk} className='hidden lg:block absolute bottom-4 right-24 w-28 h-16' />
 			</div>
 		);
@@ -385,13 +531,13 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 			<div aria-hidden='true' className='pointer-events-none select-none absolute inset-0 overflow-hidden z-0'>
 				<HalftoneCloud
 					dotColor={isDark ? 'rgba(130, 190, 255, 0.16)' : 'rgba(20, 19, 18, 0.13)'}
-					className='hidden sm:block absolute top-10 left-5 w-28 h-24'
+					className='hidden sm:block absolute top-10 left-6 w-28 h-24'
 				/>
 				{/* Hand-Inked Bezier Curve with Tangent Handles */}
 				<svg
 					viewBox='0 0 210 92'
 					fill='none'
-					className='hidden lg:block absolute top-10 right-[22%] w-44 h-20 opacity-85'
+					className='hidden lg:block absolute top-8 right-[20%] w-44 h-20 opacity-85'
 				>
 					<path
 						d='M16 70 C54 14 140 78 190 22'
@@ -406,11 +552,12 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 					<rect x='11' y='65' width='10' height='10' fill={pastelCard} stroke='#141312' strokeWidth='2' />
 					<rect x='185' y='17' width='10' height='10' fill={pastelCard} stroke='#141312' strokeWidth='2' />
 				</svg>
+				<PlayheadMarker className='hidden min-[1400px]:block absolute top-[28%] left-3.5 w-12 h-14 -rotate-6 opacity-90' />
 				{/* Taped Storyboard Sketch Frame (Right Gutter) */}
 				<svg
 					viewBox='0 0 96 86'
 					fill='none'
-					className='hidden min-[1400px]:block absolute top-[48%] right-1 w-16 h-16 rotate-6 opacity-90'
+					className='hidden min-[1400px]:block absolute top-[44%] right-3 w-16 h-16 rotate-6 opacity-90'
 				>
 					<rect x='10' y='18' width='78' height='58' rx='4' fill='#141312' />
 					<rect x='6' y='14' width='78' height='58' rx='4' fill={pastelCard} stroke='#141312' strokeWidth='2.3' />
@@ -420,9 +567,14 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 					<rect x='26' y='4' width='38' height='13' rx='1.5' fill='#E3CB96' stroke='#141312' strokeWidth='1.8' />
 					<rect x='6' y='14' width='78' height='58' rx='4' fill='url(#ds-crayon-chalk)' />
 				</svg>
+				<SparkleCluster fill={pastelCard} className='hidden min-[1400px]:block absolute top-[56%] left-3.5 w-12 h-12' />
 				<StarburstPatch
 					fill={mustard}
-					className='hidden min-[1400px]:block absolute bottom-20 left-1 w-16 h-16 -rotate-6 opacity-90'
+					className='hidden min-[1400px]:block absolute bottom-24 left-3 w-14 h-14 -rotate-6 opacity-90'
+				/>
+				<KeyframeTrack
+					stroke={ghostInk}
+					className='hidden lg:block absolute bottom-6 left-10 w-32 h-9 opacity-85'
 				/>
 				<CornerCropBracket
 					label='C1 // MOTION GRAPH'
@@ -430,7 +582,6 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 					corner='bottom-right'
 					className='hidden sm:inline-flex absolute bottom-6 right-6'
 				/>
-				<SparkleCluster fill={pastelCard} className='hidden min-[1400px]:block absolute top-[40%] left-2 w-12 h-12' />
 			</div>
 		);
 	}
@@ -447,11 +598,12 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 					dotColor={softHalftone}
 					className='hidden md:block absolute top-10 right-6 w-28 h-24'
 				/>
+				<TapeScrap className='hidden min-[1400px]:block absolute top-[30%] left-3 w-16 h-6 -rotate-6 opacity-85' />
 				{/* Hand-Cut Spec Ticket Cutout (Strictly Outside Left Gutter, Lower Mid) */}
 				<svg
 					viewBox='0 0 92 104'
 					fill='none'
-					className='hidden min-[1400px]:block absolute top-[54%] left-1 w-16 h-18 -rotate-12 opacity-90'
+					className='hidden min-[1400px]:block absolute top-[56%] left-3 w-16 h-18 -rotate-12 opacity-90'
 				>
 					<polygon points='22,12 78,12 84,30 84,96 14,96 14,30' fill='#141312' />
 					<polygon
@@ -467,15 +619,16 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 					<line x1='22' y1='72' x2='64' y2='72' stroke='#141312' strokeWidth='2.2' strokeLinecap='round' strokeDasharray='4 4' />
 					<polygon points='18,8 74,8 80,26 80,92 10,92 10,26' fill='url(#ds-crayon-chalk)' />
 				</svg>
+				<SparkleCluster fill={mint} className='hidden min-[1400px]:block absolute top-[40%] right-3 w-12 h-12' />
 				<StarburstPatch
 					fill={mustard}
-					className='hidden min-[1400px]:block absolute bottom-24 right-1 w-16 h-16 rotate-12 opacity-90'
+					className='hidden min-[1400px]:block absolute bottom-24 right-3 w-14 h-14 rotate-12 opacity-90'
 				/>
 				<CrayonZigzag
 					stroke={isDark ? 'rgba(239, 232, 216, 0.25)' : 'rgba(20, 19, 18, 0.22)'}
 					className='hidden lg:block absolute bottom-6 left-10 w-28 h-7 rotate-3'
 				/>
-				<SparkleCluster fill={mint} className='hidden min-[1400px]:block absolute top-[50%] right-2 w-12 h-12' />
+				<PencilCutout className='hidden lg:block absolute bottom-6 right-12 w-24 h-8 -rotate-6 opacity-90' />
 			</div>
 		);
 	}
@@ -493,11 +646,12 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 					corner='top-right'
 					className='hidden sm:inline-flex absolute top-10 right-8'
 				/>
+				<SparkleCluster fill={pastelCard} className='hidden min-[1400px]:block absolute top-[32%] left-3.5 w-12 h-12' />
 				{/* Vintage Wax / Studio Seal Cutout (Right Gutter) */}
 				<svg
 					viewBox='0 0 92 92'
 					fill='none'
-					className='hidden min-[1400px]:block absolute top-[46%] right-1 w-16 h-16 rotate-12 opacity-90'
+					className='hidden min-[1400px]:block absolute top-[46%] right-3 w-16 h-16 rotate-12 opacity-90'
 				>
 					<circle cx='49' cy='49' r='34' fill='#141312' />
 					<circle cx='45' cy='45' r='34' fill={coral} stroke='#141312' strokeWidth='2.4' />
@@ -511,12 +665,13 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 					/>
 					<circle cx='45' cy='45' r='34' fill='url(#ds-crayon-chalk)' />
 				</svg>
+				<CassetteWheel className='hidden min-[1400px]:block absolute top-[58%] left-3 w-14 h-14 -rotate-12 opacity-90' />
 				<StarburstPatch
 					fill={cobalt}
-					className='hidden min-[1400px]:block absolute bottom-24 left-1 w-16 h-16 -rotate-12 opacity-90'
+					className='hidden min-[1400px]:block absolute bottom-20 left-3 w-14 h-14 -rotate-12 opacity-90'
 				/>
+				<DoodleLoop stroke={ghostInk} className='hidden lg:block absolute bottom-4 left-12 w-24 h-14 opacity-80' />
 				<TapeScrap className='hidden lg:block absolute bottom-6 right-12 w-20 h-7 -rotate-6' />
-				<SparkleCluster fill={pastelCard} className='hidden min-[1400px]:block absolute top-[48%] left-2 w-12 h-12' />
 			</div>
 		);
 	}
@@ -533,11 +688,12 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 					dotColor={softHalftone}
 					className='hidden md:block absolute top-10 right-8 w-28 h-24'
 				/>
-				{/* Hand-Drawn Isometric Paper Cube (Strictly Outside Left Gutter, Lower Mid) */}
+				<SparkleCluster fill={mint} className='hidden min-[1400px]:block absolute top-[34%] right-3 w-12 h-12' />
+				{/* Hand-Drawn Isometric Paper Cube (Strictly Outside Left Gutter, Mid) */}
 				<svg
 					viewBox='0 0 90 94'
 					fill='none'
-					className='hidden min-[1400px]:block absolute top-[54%] left-1 w-16 h-16 -rotate-6 opacity-90'
+					className='hidden min-[1400px]:block absolute top-[50%] left-3 w-16 h-16 -rotate-6 opacity-90'
 				>
 					<polygon points='46,10 80,28 80,68 46,86 12,68 12,28' fill='#141312' />
 					<polygon points='42,6 76,24 42,42 8,24' fill={mustard} stroke='#141312' strokeWidth='2.3' strokeLinejoin='round' />
@@ -549,7 +705,7 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 				<svg
 					viewBox='0 0 96 86'
 					fill='none'
-					className='hidden min-[1400px]:block absolute bottom-20 right-1 w-16 h-14 rotate-6 opacity-90'
+					className='hidden min-[1400px]:block absolute bottom-20 right-3 w-16 h-14 rotate-6 opacity-90'
 				>
 					<rect x='10' y='14' width='76' height='56' rx='5' fill='#141312' />
 					<rect x='6' y='10' width='76' height='56' rx='5' fill={pastelCard} stroke='#141312' strokeWidth='2.4' />
@@ -557,8 +713,9 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 					<polygon points='68,48 86,58 76,62 72,72' fill={coral} stroke='#141312' strokeWidth='2' strokeLinejoin='round' />
 					<rect x='6' y='10' width='76' height='56' rx='5' fill='url(#ds-crayon-chalk)' />
 				</svg>
-				<StarburstPatch fill={mint} className='hidden min-[1400px]:block absolute bottom-16 left-1 w-14 h-14 rotate-12 opacity-90' />
+				<StarburstPatch fill={mint} className='hidden min-[1400px]:block absolute bottom-16 left-3 w-14 h-14 rotate-12 opacity-90' />
 				<DoodleLoop stroke={ghostInk} className='hidden lg:block absolute bottom-6 left-24 w-28 h-16' />
+				<KeyframeTrack stroke={ghostInk} className='hidden lg:block absolute bottom-6 right-12 w-32 h-9 opacity-85' />
 			</div>
 		);
 	}
@@ -575,11 +732,12 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 				inkColor={ghostInk}
 				className='hidden sm:inline-flex absolute top-10 left-6'
 			/>
+			<SparkleCluster fill={pastelCard} className='hidden min-[1400px]:block absolute top-[42%] right-3.5 w-12 h-12' />
 			{/* Folded Paper Airplane + Flight Loop (Strictly Outside Left Gutter, Lower Mid) */}
 			<svg
 				viewBox='0 0 116 92'
 				fill='none'
-				className='hidden min-[1400px]:block absolute top-[56%] left-1 w-16 h-14 -rotate-6 opacity-90'
+				className='hidden min-[1400px]:block absolute top-[54%] left-3 w-16 h-14 -rotate-6 opacity-90'
 			>
 				<path
 					d='M6 76 C24 62 36 74 44 58'
@@ -593,9 +751,9 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 				<polygon points='52,44 98,12 58,52' fill={mustard} stroke='#141312' strokeWidth='2' strokeLinejoin='round' />
 				<polygon points='30,30 98,12 64,62 52,44' fill='url(#ds-crayon-chalk)' />
 			</svg>
-			<StarburstPatch fill={coral} className='hidden min-[1400px]:block absolute bottom-20 right-1 w-16 h-16 rotate-6 opacity-90' />
+			<StarburstPatch fill={coral} className='hidden min-[1400px]:block absolute bottom-22 right-3 w-14 h-14 rotate-6 opacity-90' />
 			<TapeScrap className='hidden lg:block absolute bottom-6 left-12 w-20 h-7 -rotate-3' />
-			<SparkleCluster fill={pastelCard} className='hidden min-[1400px]:block absolute top-[50%] right-2 w-12 h-12' />
+			<PencilCutout className='hidden lg:block absolute bottom-6 right-14 w-24 h-8 rotate-3 opacity-90' />
 		</div>
 	);
 });
