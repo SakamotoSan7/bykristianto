@@ -331,10 +331,10 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 							<AudioIcon className='size-3 text-[#050505]' />
 						</span>
 						<div className='min-w-0 flex-1 sm:w-full'>
-							<p className='font-display font-bold text-[11px] leading-tight'>
+							<p className='font-display font-bold text-[11px] text-[#111111] group-hover:text-white leading-tight'>
 								{t({ en: 'Meme SFX', id: 'Meme SFX' })}
 							</p>
-							<p className='font-mono text-[9.5px] font-bold opacity-80 leading-tight mt-0.5'>
+							<p className='font-mono text-[9.5px] font-bold text-[var(--ink-muted)] group-hover:text-white leading-tight mt-0.5'>
 								{t({ en: '8-Pad Memory', id: 'Memori 8 Pad' })}
 							</p>
 						</div>
@@ -548,7 +548,13 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 							<CloseIcon className='size-3.5' />
 						</button>
 					</div>
-					<nav className='p-3.5 sm:p-4 bg-[var(--bg-paper)] flex flex-col gap-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain'>
+					<nav
+						className='p-3.5 sm:p-4 bg-[var(--bg-card-subtle)] flex flex-col gap-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain'
+						style={{
+							backgroundImage: "url('/textures/paper-grain-1a-light.png')",
+							backgroundSize: '256px 256px',
+						}}
+					>
 						{NAV_LINKS.map((item) => {
 							if (item.href === '#videos' || item.href === '#craft-lab') {
 								const isPortfolio = item.href === '#videos';

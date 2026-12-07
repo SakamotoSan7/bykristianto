@@ -1,14 +1,18 @@
 import { useLanguage } from '../context/useLanguage';
 import { useDesignVariant } from '../context/DesignVariantContext';
 
-const DesignVariantSwitcher = () => {
+const DesignVariantSwitcher = ({ inline = false }: { inline?: boolean }) => {
 	const { t } = useLanguage();
 	const { variant, setVariant } = useDesignVariant();
 
 	return (
 		<aside
 			aria-label={t({ en: 'Theme mode switch', id: 'Pilihan tema tampilan' })}
-			className='fixed bottom-16 left-3 sm:bottom-3.5 sm:left-3.5 z-[85]'
+			className={
+				inline
+					? 'pointer-events-auto shrink-0'
+					: 'fixed bottom-3 left-3 sm:bottom-3.5 sm:left-3.5 z-[85]'
+			}
 		>
 			<div className='inline-flex items-center gap-1 rounded-[8px] border-2 border-[#141312] bg-[#EFE8D8] p-1 shadow-[3px_3px_0_#070809]'>
 				<button

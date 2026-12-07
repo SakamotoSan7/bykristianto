@@ -88,8 +88,10 @@ const App = () => {
 						<Contact preselectedSelection={preselectedTopic} />
 					</main>
 					<Footer />
-					<AudioUnlockBar />
-					<DesignVariantSwitcher />
+					<div className='pointer-events-none fixed inset-x-0 bottom-3 sm:bottom-3.5 z-[90] px-3 sm:px-3.5 grid grid-cols-[auto_minmax(0,1fr)] min-[820px]:grid-cols-[auto_minmax(0,1fr)_72px] items-center gap-2.5 sm:gap-3'>
+						<DesignVariantSwitcher inline />
+						<AudioUnlockBar inline />
+					</div>
 				</div>
 			</SoundProvider>
 		</LanguageProvider>
