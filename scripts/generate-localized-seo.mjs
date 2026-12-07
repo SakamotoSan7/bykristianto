@@ -115,7 +115,7 @@ const idJsonLdObject = {
 			},
 			primaryImageOfPage: {
 				'@type': 'ImageObject',
-				url: 'https://bykristianto.my.id/og-preview.jpg',
+				url: 'https://bykristianto.my.id/og-preview-v2.jpg',
 				width: 1200,
 				height: 630,
 			},
