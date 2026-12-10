@@ -472,8 +472,8 @@ const BlueprintProcessSection = ({
 							</span>
 							<p className='font-display font-extrabold text-sm sm:text-base text-[#111111] leading-snug truncate'>
 								{t({
-									en: 'Craft Lab — Inspect Code, Visuals & Play',
-									id: 'Lab Kreatif — Uji Kode, Visual & Main',
+									en: 'Craft Lab: Inspect Code, Visuals & Play',
+									id: 'Lab Kreatif: Uji Kode, Visual & Main',
 								})}
 							</p>
 							<div className='hidden xl:block flex-1 h-2.5 ds-titlebar-grips' aria-hidden='true' />

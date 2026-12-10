@@ -10,15 +10,15 @@ const SEO_HEAD_META: Record<
 	}
 > = {
 	en: {
-		title: 'bykristianto — Kristianto | Video Editor, Motion Producer & Creative Technologist',
+		title: 'bykristianto | Kristianto: Video Editor, Motion Producer & Creative Technologist',
 		description:
-			'bykristianto — Official portfolio of Kristianto, Video Editor, Motion Explainer Producer & Creative Technologist. Film & TV storytelling paired with Premiere/AE editing, code-driven animation (Remotion, Canvas 2D, Three.js), crisp sound design, and interactive websites.',
+			'bykristianto | Official portfolio of Kristianto, Video Editor, Motion Explainer Producer & Creative Technologist. Film & TV storytelling paired with Premiere/AE editing, code-driven animation (Remotion, Canvas 2D, Three.js), crisp sound design, and interactive websites.',
 		canonical: 'https://bykristianto.my.id/',
 	},
 	id: {
-		title: 'bykristianto — Kristianto | Video Editor, Motion Explainer Producer & Creative Web Builder',
+		title: 'bykristianto | Kristianto: Video Editor, Motion Explainer Producer & Creative Web Builder',
 		description:
-			'bykristianto — Portofolio resmi Kristianto, Video Editor, Produser Motion Explainer & Creative Web Builder. Menggabungkan teknik Film & TV dengan editing Premiere/AE, animasi berbasis kode (Remotion, Canvas 2D, Three.js), tata suara jernih, dan website interaktif.',
+			'bykristianto | Portofolio resmi Kristianto, Video Editor, Produser Motion Explainer & Creative Web Builder. Menggabungkan teknik Film & TV dengan editing Premiere/AE, animasi berbasis kode (Remotion, Canvas 2D, Three.js), tata suara jernih, dan website interaktif.',
 		canonical: 'https://bykristianto.my.id/id',
 	},
 };

@@ -58,7 +58,7 @@ export const SparkleStar: FC<{
 );
 
 /**
- * Hand-inked Kristianto Brand Mark — K01 Gold Director Signature (ChessAvatars Ligne-Claire style)
+ * Hand-inked Kristianto Brand Mark: K01 Gold Director Signature (ChessAvatars Ligne-Claire style)
  */
 export const SpaghettiBrandMark: FC<SvgClassProps> = ({ className = 'size-10' }) => {
 	const uid = useId().replace(/:/g, '');

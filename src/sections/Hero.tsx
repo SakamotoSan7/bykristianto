@@ -15,6 +15,7 @@ import {
 } from '../components/HandcraftArt';
 import SpaghettiCablesCanvas from '../components/SpaghettiCablesCanvas';
 import { SpaghettiBackdropArt } from '../components/SpaghettiBackdropArt';
+import { VIDEO_WORKS } from '../data/portfolioData';
 
 const HERO_WORDS_EN = ['Motion', 'Explainers', '9:16 Reels', 'Websites'];
 const HERO_WORDS_ID = ['Motion', 'Explainer', 'Reels 9:16', 'Website'];
@@ -189,8 +190,8 @@ const Hero = () => {
 								className='ds-btn-primary px-6 py-3 text-sm sm:text-base font-display font-black cursor-pointer'
 							>
 								{t({
-									en: 'Watch 14 Video Works ↓',
-									id: 'Tonton 14 Karya Video ↓',
+									en: `Watch ${VIDEO_WORKS.length} Video Works ↓`,
+									id: `Tonton ${VIDEO_WORKS.length} Karya Video ↓`,
 								})}
 							</button>
 
@@ -215,7 +216,7 @@ const Hero = () => {
 						>
 							{[
 								{
-									val: t({ en: '14 Videos', id: '14 Video' }),
+									val: t({ en: `${VIDEO_WORKS.length} Videos`, id: `${VIDEO_WORKS.length} Video` }),
 									lbl: { en: '9:16 · 16:9 Formats', id: 'Format 9:16 · 16:9' },
 								},
 								{

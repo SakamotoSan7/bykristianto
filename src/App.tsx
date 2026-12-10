@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { LanguageProvider } from './context/LanguageContext';
 import { SoundProvider } from './context/SoundContext';
 import { DesignVariantProvider } from './context/DesignVariantContext';
@@ -17,6 +17,10 @@ import Footer from './sections/Footer';
 import AudioUnlockBar from './components/AudioUnlockBar';
 import DesignVariantSwitcher from './components/DesignVariantSwitcher';
 import type { CraftLabTab, LocalizedText } from './data/portfolioData';
+
+const LocalCatalogAdmin = import.meta.env.DEV
+	? lazy(() => import('./components/LocalCatalogAdmin'))
+	: null;
 
 const App = () => {
 	const [preselectedTopic, setPreselectedTopic] = useState<ContactPreselection | null>(null);
@@ -92,6 +96,11 @@ const App = () => {
 						<DesignVariantSwitcher inline />
 						<AudioUnlockBar inline />
 					</div>
+					{LocalCatalogAdmin && (
+						<Suspense fallback={null}>
+							<LocalCatalogAdmin />
+						</Suspense>
+					)}
 				</div>
 			</SoundProvider>
 		</LanguageProvider>

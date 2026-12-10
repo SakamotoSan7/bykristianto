@@ -14,7 +14,9 @@ import {
 } from '../components/HandcraftArt';
 import { SpaghettiBackdropArt } from '../components/SpaghettiBackdropArt';
 import {
+	VIDEO_CATEGORIES,
 	VIDEO_WORKS,
+	getVideoCountByRatio,
 	type LocalizedText,
 	type VideoCategory,
 	type VideoLanguage,
@@ -31,13 +33,6 @@ interface VideoPortfolioSectionProps {
 	onSelectStyleForContact: (styleSummary: LocalizedText) => void;
 }
 
-const CATEGORY_CHROME: Record<VideoCategory, { dot: string }> = {
-	editorial: { dot: 'bg-[#FD6141]' },
-	'3d-shader': { dot: 'bg-[#3886C0]' },
-	'systems-data': { dot: 'bg-[#FFD426]' },
-	remotion: { dot: 'bg-[#5CE62E]' },
-};
-
 const VideoPortfolioSection = ({
 	onSelectStyleForContact,
 }: VideoPortfolioSectionProps) => {
@@ -50,10 +45,7 @@ const VideoPortfolioSection = ({
 	const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
 
 	const formatVideos = useMemo(() => {
-		return VIDEO_WORKS.filter((item) => item.aspectRatio === activeFormat).sort((a, b) => {
-			if (a.language !== b.language) return a.language === 'EN' ? -1 : 1;
-			return Number(a.badgeNumber) - Number(b.badgeNumber);
-		});
+		return VIDEO_WORKS.filter((item) => item.aspectRatio === activeFormat);
 	}, [activeFormat]);
 
 	const enCount = useMemo(
@@ -95,13 +87,24 @@ const VideoPortfolioSection = ({
 		}
 	}, [activeIndex, filteredVideos]);
 
+	const categoryDotMap = useMemo(() => {
+		const map: Record<string, string> = {};
+		for (const cat of VIDEO_CATEGORIES) {
+			map[cat.id] = cat.dotColor;
+		}
+		return map;
+	}, []);
+
+	const verticalCount = useMemo(() => getVideoCountByRatio('9:16'), []);
+	const horizontalCount = useMemo(() => getVideoCountByRatio('16:9'), []);
+
 	const categories = useMemo(() => {
 		const allCategories: { value: CategoryFilter; label: { en: string; id: string } }[] = [
 			{ value: 'ALL', label: { en: 'All Styles', id: 'Semua Gaya' } },
-			{ value: 'editorial', label: { en: 'Editorial & Collage', id: 'Editorial & Kolase' } },
-			{ value: '3d-shader', label: { en: '3D & Shaders', id: '3D & Shader' } },
-			{ value: 'systems-data', label: { en: 'Data & Typography', id: 'Data & Tipografi' } },
-			{ value: 'remotion', label: { en: 'React Video (Remotion)', id: 'Video React (Remotion)' } },
+			...VIDEO_CATEGORIES.map((cat) => ({
+				value: cat.id,
+				label: cat.label,
+			})),
 		];
 		return allCategories.filter(
 			(cat) =>
@@ -140,8 +143,8 @@ const VideoPortfolioSection = ({
 				<TitleHeader
 					figCode='FIG.01'
 					sub={t({
-						en: '14 SELECTED WORKS',
-						id: '14 KARYA TERPILIH',
+						en: `${VIDEO_WORKS.length} SELECTED WORKS`,
+						id: `${VIDEO_WORKS.length} KARYA TERPILIH`,
 					})}
 					title={t({
 						en: 'Selected Video & Motion Explainer Works',
@@ -182,7 +185,7 @@ const VideoPortfolioSection = ({
 									en: '9:16 Vertical · Reels & Shorts',
 									id: '9:16 Vertikal · Reels & Shorts',
 								},
-								count: 8,
+								count: verticalCount,
 							},
 							{
 								format: '16:9' as const,
@@ -190,7 +193,7 @@ const VideoPortfolioSection = ({
 									en: '16:9 Horizontal · YouTube & Explainers',
 									id: '16:9 Horizontal · YouTube & Explainer',
 								},
-								count: 6,
+								count: horizontalCount,
 							},
 						] as const
 					).map((tab) => {
@@ -327,13 +330,10 @@ const VideoPortfolioSection = ({
 								: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
 						}
 					>
-						{filteredVideos.map((video: VideoWork, idx: number) => {
+						{filteredVideos.map((video: VideoWork) => {
 							const isVertical = video.aspectRatio === '9:16';
-							const headerTheme = CATEGORY_CHROME[video.category];
-							const handcraftFrameCls =
-								idx % 2 === 0
-									? 'ds-handcraft-frame-mustard'
-									: 'ds-handcraft-frame-cobalt';
+							const dotColor = categoryDotMap[video.category] ?? '#FD6141';
+							const handcraftFrameCls = 'ds-handcraft-frame-mustard';
 
 							return (
 								<article
@@ -356,7 +356,8 @@ const VideoPortfolioSection = ({
 									<div className='flex items-center justify-between gap-2 px-3.5 py-2 bg-[var(--bg-screening-card-alt)] border-b border-[var(--border-screening-card)]'>
 										<div className='flex items-center gap-2 min-w-0'>
 											<span
-												className={`size-2 rounded-full shrink-0 ${headerTheme.dot}`}
+												className='size-2 rounded-full shrink-0'
+												style={{ backgroundColor: dotColor }}
 												aria-hidden='true'
 											/>
 											<span className='font-mono text-[11px] font-bold truncate'>
@@ -417,20 +418,31 @@ const VideoPortfolioSection = ({
 														<span>{video.aspectRatio}</span>
 													</span>
 												</div>
-												{video.subtitlePath && (
-													<span className='px-1.5 py-0.5 rounded-[3px] bg-black/10 dark:bg-white/10 font-mono text-[10px] font-black leading-none'>
-														CC
-													</span>
-												)}
+												<div className='flex items-center gap-1.5 shrink-0'>
+													{video.projectBadge && (
+														<span className='px-1.5 py-0.5 rounded-[3px] border border-[var(--border-screening-card)] bg-[var(--bg-screening-card-alt)] font-mono text-[9.5px] font-black uppercase leading-none'>
+															{t(video.projectBadge)}
+														</span>
+													)}
+												</div>
 											</div>
 
 											<h3 className='font-display font-extrabold text-base sm:text-lg leading-snug line-clamp-2 group-hover:text-[var(--accent-primary)] transition-colors'>
 												{t(video.title)}
 											</h3>
 
-											<p className='text-[13px] text-[var(--ink-screening-card-muted)] leading-relaxed line-clamp-2'>
-												{t(video.caseStudy.hook)}
+											<p className='text-[13px] font-medium text-[var(--ink-screening-card)] leading-snug line-clamp-2'>
+												{t(video.styleTagline)}
 											</p>
+
+											<div className='pt-1 flex items-baseline gap-1.5 text-[11px] leading-snug text-[var(--ink-screening-card-muted)]'>
+												<span className='font-mono text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-[3px] bg-black/8 dark:bg-white/10 text-[var(--ink-screening-card)] shrink-0'>
+													{t({ en: 'FOR', id: 'UNTUK' })}
+												</span>
+												<span className='truncate font-medium'>
+													{t(video.caseStudy.idealFor)}
+												</span>
+											</div>
 										</div>
 
 										<div className='pt-3 border-t border-dashed border-[var(--border-screening-card)] flex items-center justify-between gap-2'>

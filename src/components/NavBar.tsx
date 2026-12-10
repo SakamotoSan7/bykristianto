@@ -1,5 +1,11 @@
 import { useState, useEffect, useRef, type CSSProperties } from 'react';
-import { NAV_LINKS, type CraftLabTab, type LocalizedText } from '../data/portfolioData';
+import {
+	getVideoCountByRatio,
+	NAV_LINKS,
+	VIDEO_WORKS,
+	type CraftLabTab,
+	type LocalizedText,
+} from '../data/portfolioData';
 import { useLanguage } from '../context/useLanguage';
 import { isPageScrollLocked, useScrollLock } from '../utils/scrollLock';
 import { SpaghettiBrandMark } from './SpaghettiArt';
@@ -29,17 +35,20 @@ interface DropdownRowItem {
 	hoverBg: string;
 }
 
+const VERTICAL_VIDEO_COUNT = getVideoCountByRatio('9:16');
+const HORIZONTAL_VIDEO_COUNT = getVideoCountByRatio('16:9');
+
 const PORTFOLIO_DROPDOWN_ITEMS: DropdownRowItem[] = [
 	{
 		href: '#videos',
 		num: '01',
-		badge: { en: '14 VIDEOS', id: '14 VIDEO' },
+		badge: { en: `${VIDEO_WORKS.length} VIDEOS`, id: `${VIDEO_WORKS.length} VIDEO` },
 		tileBg: 'bg-[#FFD426] text-[#050505]',
 		icon: 'film',
 		title: { en: 'Watch All Video Works', id: 'Tonton Semua Karya Video' },
 		subtitle: {
-			en: '8 vertical Reels (9:16) & 6 horizontal Explainers (16:9)',
-			id: '8 Reels vertikal (9:16) & 6 Explainer horizontal (16:9)',
+			en: `${VERTICAL_VIDEO_COUNT} vertical Reels (9:16) & ${HORIZONTAL_VIDEO_COUNT} horizontal Explainers (16:9)`,
+			id: `${VERTICAL_VIDEO_COUNT} Reels vertikal (9:16) & ${HORIZONTAL_VIDEO_COUNT} Explainer horizontal (16:9)`,
 		},
 		hoverBg: 'hover:bg-[#F6EDD6]',
 	},
@@ -590,7 +599,7 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 												)}
 												<span>
 													{isPortfolio
-														? t({ en: '14 VIDEOS', id: '14 VIDEO' })
+														? t({ en: `${VIDEO_WORKS.length} VIDEOS`, id: `${VIDEO_WORKS.length} VIDEO` })
 														: t({ en: '3 MODES', id: '3 MODE' })}
 												</span>
 												<span aria-hidden='true'>{isExpanded ? '▴' : '▾'}</span>

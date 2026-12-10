@@ -5,6 +5,8 @@ const distDir = path.resolve(process.cwd(), 'dist');
 const enHtmlPath = path.join(distDir, 'index.html');
 const idDir = path.join(distDir, 'id');
 const idHtmlPath = path.join(idDir, 'index.html');
+const catalogPath = path.resolve(process.cwd(), 'src', 'data', 'videos-catalog.json');
+const videoCount = JSON.parse(fs.readFileSync(catalogPath, 'utf8')).videos?.length ?? 24;
 
 const JSONLD_START = '<!-- SEO_JSONLD_START -->';
 const JSONLD_END = '<!-- SEO_JSONLD_END -->';
@@ -42,9 +44,9 @@ function replaceBetweenMarkers(html, startMarker, endMarker, replacement, label)
 	);
 }
 
-const idTitle = 'bykristianto — Kristianto | Video Editor, Motion Explainer Producer & Creative Web Builder';
+const idTitle = 'bykristianto | Kristianto: Video Editor, Motion Explainer Producer & Creative Web Builder';
 const idDescription =
-	'bykristianto — Portofolio resmi Kristianto, Video Editor, Produser Motion Explainer & Creative Web Builder. Menggabungkan teknik Film & TV dengan editing Premiere/AE, animasi berbasis kode (Remotion, Canvas 2D, Three.js), tata suara jernih, dan website interaktif.';
+	'bykristianto | Portofolio resmi Kristianto, Video Editor, Produser Motion Explainer & Creative Web Builder. Menggabungkan teknik Film & TV dengan editing Premiere/AE, animasi berbasis kode (Remotion, Canvas 2D, Three.js), tata suara jernih, dan website interaktif.';
 
 const idJsonLdObject = {
 	'@context': 'https://schema.org',
@@ -115,7 +117,7 @@ const idJsonLdObject = {
 			},
 			primaryImageOfPage: {
 				'@type': 'ImageObject',
-				url: 'https://bykristianto.my.id/og-preview-v2.jpg',
+				url: 'https://bykristianto.my.id/og-preview-v3.jpg',
 				width: 1200,
 				height: 630,
 			},
@@ -237,7 +239,7 @@ const idJsonLdObject = {
 					position: 2,
 					item: {
 						'@type': 'CreativeWork',
-						name: 'Kenapa AI Tidak Membaca Kata — Peta Makna Vector Embeddings',
+						name: 'Kenapa AI Tidak Membaca Kata: Peta Makna Vector Embeddings',
 						description:
 							'Video explainer 16:9 berbasis Canvas 2D dan partikel generatif.',
 						creator: { '@id': 'https://bykristianto.my.id/#person' },
@@ -248,7 +250,7 @@ const idJsonLdObject = {
 					position: 3,
 					item: {
 						'@type': 'CreativeWork',
-						name: 'IGNITER — Platform Pitching Startup & Kolaborasi',
+						name: 'IGNITER: Platform Pitching Startup & Kolaborasi',
 						url: 'https://igniter-theta.vercel.app/',
 						description:
 							'Platform pitching startup berbasis Next.js 15, TypeScript, Tailwind CSS, login GitHub, dan Sanity CMS.',
@@ -260,7 +262,7 @@ const idJsonLdObject = {
 					position: 4,
 					item: {
 						'@type': 'CreativeWork',
-						name: 'Pixora — Aplikasi Eksplorasi Film Lintas Platform',
+						name: 'Pixora: Aplikasi Eksplorasi Film Lintas Platform',
 						description:
 							'Aplikasi eksplorasi film mobile berbasis Expo, React Native, NativeWind, TypeScript, dan Appwrite.',
 						creator: { '@id': 'https://bykristianto.my.id/#person' },
@@ -273,7 +275,7 @@ const idJsonLdObject = {
 
 const idNoscriptHtml = `\t\t<noscript>
 			<main>
-				<h1>bykristianto — Kristianto | Video Editor, Produser Motion Explainer &amp; Creative Web Builder</h1>
+				<h1>bykristianto | Kristianto: Video Editor, Produser Motion Explainer &amp; Creative Web Builder</h1>
 				<p>
 					Lulusan Cum Laude S-1 Televisi &amp; Film (IPK 3,76, Institut Seni Indonesia Padang Panjang) berbasis di Indonesia.
 					Memproduksi video explainer, reels 9:16, motion berbasis kode (Remotion, Canvas 2D, Three.js, WebGL2),
@@ -292,9 +294,9 @@ const idNoscriptHtml = `\t\t<noscript>
 				<section>
 					<h2>Karya Pilihan &amp; Proyek Web</h2>
 					<ul>
-						<li>14 Karya Video (Remotion, Editorial Ink, 3D Shader, dan Data Explainer)</li>
-						<li><a href="https://igniter-theta.vercel.app/">IGNITER</a> — Platform Pitching Startup &amp; Kolaborasi (Next.js 15, TypeScript, Sanity CMS)</li>
-						<li>Pixora — Aplikasi Eksplorasi Film Lintas Platform (React Native, Expo, Appwrite)</li>
+						<li>${videoCount} Karya Video (Remotion, Editorial Ink, 3D Shader, Data Explainer, dan Edit Komersial / Naratif)</li>
+						<li><a href="https://igniter-theta.vercel.app/">IGNITER</a>: Platform Pitching Startup &amp; Kolaborasi (Next.js 15, TypeScript, Sanity CMS)</li>
+						<li>Pixora: Aplikasi Eksplorasi Film Lintas Platform (React Native, Expo, Appwrite)</li>
 					</ul>
 				</section>
 				<section>

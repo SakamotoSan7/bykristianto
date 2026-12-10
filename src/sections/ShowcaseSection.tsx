@@ -48,8 +48,7 @@ const ShowcaseSection = () => {
 				<div className='mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7'>
 					{WEB_PROJECTS.map((project, idx) => {
 						const dotHex = WINDOW_BAR_COLORS[idx % WINDOW_BAR_COLORS.length];
-						const frameCls =
-							idx % 2 === 0 ? 'ds-handcraft-frame-mustard' : 'ds-handcraft-frame-cobalt';
+						const frameCls = 'ds-handcraft-frame-mustard';
 						return (
 							<article
 								key={project.id}

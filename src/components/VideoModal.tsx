@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../context/useLanguage';
 import { useSound } from '../context/useSound';
-import { getVideoSrc, type LocalizedText, type VideoWork } from '../data/portfolioData';
+import { resolveVideoPlayback, type LocalizedText, type VideoWork } from '../data/portfolioData';
 import { useScrollLock } from '../utils/scrollLock';
 import {
 	ArrowUpRightIcon,
@@ -70,7 +70,7 @@ const VideoModal = ({
 	if (!video) return null;
 
 	const isVertical = video.aspectRatio === '9:16';
-	const videoUrl = getVideoSrc(video.fileName);
+	const playback = resolveVideoPlayback(video);
 
 	return (
 		<div
@@ -144,16 +144,25 @@ const VideoModal = ({
 									: 'aspect-video lg:max-w-[min(100%,calc((92dvh-165px)*16/9))]'
 							}`}
 						>
-							{!loadError ? (
+							{playback.kind === 'youtube' ? (
+								<iframe
+									key={video.id}
+									src={playback.embedUrl}
+									title={t(video.title)}
+									allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
+									allowFullScreen
+									className='absolute inset-0 w-full h-full border-0 bg-black'
+								/>
+							) : !loadError ? (
 								<video
 									key={`${video.id}-${retryCount}`}
-									src={videoUrl}
+									src={playback.src}
 									poster={video.thumbnailPath}
 									controls
 									playsInline
 									preload='metadata'
 									onError={() => {
-										console.warn('[VideoModal] Unable to stream video:', videoUrl);
+										console.warn('[VideoModal] Unable to stream video:', playback.src);
 										setLoadError(true);
 									}}
 									className='absolute inset-0 w-full h-full object-contain bg-black'
@@ -207,76 +216,99 @@ const VideoModal = ({
 					{/* Right Production Spec Sheet + Pinned Action Bar */}
 					<div className='max-lg:shrink-0 lg:col-span-5 flex flex-col min-h-0 bg-[#FCF0D3] lg:max-h-[calc(92dvh-58px)]'>
 						<div className='flex-1 min-h-0 p-5 sm:p-6 lg:overflow-y-auto lg:overscroll-contain space-y-4'>
-							<div className='border-b-2 border-[#050505]/15 pb-4 space-y-2'>
+							<div className='border-b-2 border-[#050505]/15 pb-4 space-y-2.5'>
 								<div className='flex flex-wrap items-center justify-between gap-2'>
-									<p className='font-mono text-[11px] font-black uppercase tracking-wider text-[#3886C0]'>
-										{t(video.styleTagline)}
-									</p>
-									<span className='inline-flex items-center gap-1.5 font-mono text-[11px] font-extrabold text-[#050505]'>
-										<AspectFrameIcon orientation={video.aspectRatio} className='size-3.5 shrink-0' />
-										<span>{video.aspectRatio}</span>
-										<span className='text-[#050505]/35'>·</span>
-										<LanguageFlagIcon lang={video.language} className='w-3.5 h-2.5 shrink-0' />
-										<span>{video.language === 'EN' ? 'ENGLISH' : 'INDONESIA'}</span>
-										{video.subtitlePath && (
-											<span className='ml-0.5 px-1.5 py-0.5 rounded-[2px] bg-[#050505] text-[#FFD426] text-[9.5px] font-black leading-none'>
-												CC
+									<div className='flex flex-wrap items-center gap-2'>
+										<p className='font-mono text-[11px] font-black uppercase tracking-wider text-[#20598A]'>
+											{video.style}
+										</p>
+										{video.projectBadge && (
+											<span className='px-1.5 py-0.5 rounded-[2px] border border-[#050505]/35 bg-[#F6EDD6] font-mono text-[9.5px] font-black uppercase text-[#050505] leading-none'>
+												{t(video.projectBadge)}
 											</span>
 										)}
-									</span>
+									</div>
 								</div>
+
 								<h3
 									id='video-modal-title'
 									className='font-display font-black text-xl sm:text-2xl text-[#050505] leading-snug'
 								>
 									{t(video.title)}
 								</h3>
+
+								<p className='text-xs sm:text-[13px] font-semibold text-[#1F242D] leading-snug'>
+									{t(video.styleTagline)}
+								</p>
+
+								{/* At-a-Glance Quick Specs Strip */}
+								<div className='pt-1 flex flex-wrap items-center gap-1.5 font-mono text-[10.5px] font-bold text-[#050505]'>
+									<span className='inline-flex items-center gap-1 px-2 py-1 rounded-[3px] border border-[#050505]/25 bg-[#F6EDD6]'>
+										<AspectFrameIcon orientation={video.aspectRatio} className='size-3 shrink-0' />
+										{video.aspectRatio}
+									</span>
+									<span className='inline-flex items-center gap-1 px-2 py-1 rounded-[3px] border border-[#050505]/25 bg-[#F6EDD6]'>
+										<LanguageFlagIcon lang={video.language} className='w-3.5 h-2.5 shrink-0' />
+										{video.language === 'EN' ? 'EN' : 'ID'}
+									</span>
+									<span className='px-2 py-1 rounded-[3px] border border-[#050505]/25 bg-[#F6EDD6]'>
+										{video.durationLabel}
+									</span>
+									<span className='px-2 py-1 rounded-[3px] border border-[#050505]/25 bg-[#EFE3C4] truncate max-w-full'>
+										{video.renderTech}
+									</span>
+								</div>
 							</div>
 
 							<div className='divide-y divide-[#050505]/15 text-sm'>
-								<div className='pb-3.5 first:pt-0'>
-									<div className='flex items-center gap-2 font-display font-black text-[#050505] mb-1.5'>
+								<div className='pb-3.5 first:pt-0 space-y-2'>
+									<div className='flex items-center gap-2 font-display font-black text-[#050505]'>
 										<span className='size-6 rounded-[3px] border border-[#050505] bg-[#FD6141] flex items-center justify-center shrink-0'>
 											<FilmIcon className='size-3.5 text-[#050505]' />
 										</span>
 										<span>{t({ en: 'Story & Hook', id: 'Cerita & Hook' })}</span>
 									</div>
-									<p className='text-[#050505] leading-relaxed text-xs sm:text-sm font-medium'>
-										{t(video.caseStudy.hook)}
-									</p>
-									<p className='text-[#3B404C] text-xs mt-1.5 leading-relaxed'>
-										{t(video.caseStudy.storyAngle)}
-									</p>
+									<ul className='space-y-1.5 text-xs sm:text-[13px] text-[#1F242D] leading-relaxed'>
+										<li className='flex items-start gap-2'>
+											<span className='font-mono text-[10px] font-black uppercase px-1.5 py-0.5 mt-0.5 rounded-[2px] bg-[#050505]/10 text-[#050505] shrink-0'>
+												{t({ en: 'HOOK', id: 'HOOK' })}
+											</span>
+											<span>{t(video.caseStudy.hook)}</span>
+										</li>
+										<li className='flex items-start gap-2'>
+											<span className='font-mono text-[10px] font-black uppercase px-1.5 py-0.5 mt-0.5 rounded-[2px] bg-[#050505]/10 text-[#050505] shrink-0'>
+												{t({ en: 'ANGLE', id: 'ALUR' })}
+											</span>
+											<span>{t(video.caseStudy.storyAngle)}</span>
+										</li>
+									</ul>
 								</div>
 
-								<div className='py-3.5'>
-									<div className='flex items-center gap-2 font-display font-black text-[#050505] mb-1.5'>
+								<div className='py-3.5 space-y-1.5'>
+									<div className='flex items-center gap-2 font-display font-black text-[#050505]'>
 										<span className='size-6 rounded-[3px] border border-[#050505] bg-[#3886C0] flex items-center justify-center shrink-0'>
 											<CodeIcon className='size-3.5 text-[#FFFFFF]' />
 										</span>
 										<span>{t({ en: 'Visual Craft', id: 'Teknik Visual' })}</span>
 									</div>
-									<p className='text-xs font-mono font-extrabold text-[#204275] mb-1'>
-										{video.renderTech}
-									</p>
-									<p className='text-[#3B404C] text-xs sm:text-sm leading-relaxed'>
+									<p className='text-[#1F242D] text-xs sm:text-[13px] leading-relaxed'>
 										{t(video.caseStudy.visualCraft)}
 									</p>
 								</div>
 
-								<div className='py-3.5'>
-									<div className='flex items-center gap-2 font-display font-black text-[#050505] mb-1.5'>
+								<div className='py-3.5 space-y-1.5'>
+									<div className='flex items-center gap-2 font-display font-black text-[#050505]'>
 										<span className='size-6 rounded-[3px] border border-[#050505] bg-[#5CE62E] flex items-center justify-center shrink-0'>
 											<AudioIcon className='size-3.5 text-[#050505]' />
 										</span>
 										<span>{t({ en: 'Sound Design', id: 'Tata Suara' })}</span>
 									</div>
-									<p className='text-[#3B404C] text-xs sm:text-sm leading-relaxed'>
+									<p className='text-[#1F242D] text-xs sm:text-[13px] leading-relaxed'>
 										{t(video.caseStudy.audioDesign)}
 									</p>
 								</div>
 
-								<div className='pt-3.5 flex items-start gap-2 text-xs text-[#2C313A]'>
+								<div className='pt-3.5 flex items-start gap-2 text-xs sm:text-[13px] text-[#1F242D]'>
 									<LayersIcon className='size-4 shrink-0 text-[#050505] mt-0.5' />
 									<span>
 										<strong className='text-[#050505]'>
@@ -285,6 +317,11 @@ const VideoModal = ({
 										{t(video.caseStudy.idealFor)}
 									</span>
 								</div>
+								{video.disclaimer && (
+									<p className='pt-3 font-mono text-[10.5px] leading-relaxed text-[#474C57]'>
+										* {t(video.disclaimer)}
+									</p>
+								)}
 							</div>
 						</div>
 

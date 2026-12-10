@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../context/useLanguage';
 import {
-	CrayonBracketBar,
 	HandDrawnTimelineMonitor,
 	HandInkedSparkles,
 	PaperClipProp,
@@ -96,8 +95,8 @@ const VISITOR_GOALS: VisitorGoalConfig[] = [
 			{
 				title: { en: 'Flexible Visual Style & Voice', id: 'Bebas Pilih Gaya & Suara' },
 				desc: {
-					en: 'Choose any style above plus EN/ID voiceover—or send your own audio.',
-					id: 'Pilih gaya dari portofolio di atas dan narator ID/EN—atau pakai rekamanmu sendiri.',
+					en: 'Choose any style above plus EN/ID voiceover, or send your own audio.',
+					id: 'Pilih gaya dari portofolio di atas dan narator ID/EN, atau pakai rekamanmu sendiri.',
 				},
 			},
 			{
@@ -251,12 +250,12 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 								</span>
 							</div>
 							<span className='font-mono text-[10px] font-bold text-[var(--ink-muted)]'>
-								01 — 03
+								01 - 03
 							</span>
 						</div>
 
 						<div className='px-5 sm:px-6 divide-y divide-dashed divide-[var(--border-subtle)] flex-1 flex flex-col justify-center'>
-							{CORE_STRENGTHS.map((item, idx) => (
+							{CORE_STRENGTHS.map((item) => (
 								<div key={item.id} className='py-4 sm:py-5'>
 									<div className='flex items-center justify-between gap-2 mb-1.5'>
 										<div className='flex items-center gap-2 min-w-0'>
@@ -269,10 +268,6 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 												{item.tag}
 											</span>
 										</div>
-										<CrayonBracketBar
-											tone={idx === 0 ? 'red' : idx === 1 ? 'yellow' : 'blue'}
-											className='w-12 h-4'
-										/>
 									</div>
 									<h3 className='font-display font-extrabold text-base sm:text-lg text-[var(--ink-primary)] leading-snug'>
 										{t(item.title)}

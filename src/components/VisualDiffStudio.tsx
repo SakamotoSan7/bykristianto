@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { useLanguage, type LocalizedText } from '../context/useLanguage';
 import { useSound } from '../context/useSound';
+import { VIDEO_WORKS } from '../data/portfolioData';
 
 type DiffModeId = 'vertical' | 'horizontal' | 'editing';
 
@@ -2239,7 +2240,7 @@ export default function VisualDiffStudio() {
 						onClick={jumpToVideos}
 						className='px-3 py-1 rounded-sm border-2 border-[#050505] bg-[#FFD426] hover:bg-[#5CE62E] font-mono text-[10px] sm:text-[11px] font-black text-[#050505] shadow-[2px_2px_0_#050505] cursor-pointer transition-colors'
 					>
-						{t({ en: 'Watch All 14 Final Cuts ↑', id: 'Tonton Semua 14 Karya ↑' })}
+						{t({ en: `Watch All ${VIDEO_WORKS.length} Final Cuts ↑`, id: `Tonton Semua ${VIDEO_WORKS.length} Karya ↑` })}
 					</button>
 				</div>
 			</div>
