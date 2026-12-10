@@ -1,8 +1,9 @@
-import type { FC } from 'react';
+import { type FC, useId } from 'react';
 
 export type StackLogoId =
 	| 'premiere'
 	| 'after-effects'
+	| 'davinci-resolve'
 	| 'capcut'
 	| 'photoshop'
 	| 'remotion'
@@ -29,6 +30,7 @@ interface StackLogoProps {
  * consistent 1:1 rounded ink frame (#050505 stroke) pairing authentic software geometry with archival craft.
  */
 export const StackLogoIcon: FC<StackLogoProps> = ({ id, className = 'size-9' }) => {
+	const uid = useId().replace(/:/g, '');
 	switch (id) {
 		case 'premiere':
 			return (
@@ -55,6 +57,66 @@ export const StackLogoIcon: FC<StackLogoProps> = ({ id, className = 'size-9' }) 
 					</g>
 				</svg>
 			);
+
+		case 'davinci-resolve': {
+			const rimId = `dvr-rim-${uid}`;
+			const topId = `dvr-top-${uid}`;
+			const leftId = `dvr-left-${uid}`;
+			const rightId = `dvr-right-${uid}`;
+			return (
+				<svg viewBox='0 0 36 36' className={className} aria-hidden='true'>
+					<defs>
+						<linearGradient id={rimId} x1='0%' y1='0%' x2='100%' y2='100%'>
+							<stop offset='0%' stopColor='#4ADE80' />
+							<stop offset='45%' stopColor='#38BDF8' />
+							<stop offset='78%' stopColor='#818CF8' />
+							<stop offset='100%' stopColor='#FB7185' />
+						</linearGradient>
+						<radialGradient id={topId} cx='50%' cy='28%' r='68%'>
+							<stop offset='0%' stopColor='#7AE8FF' />
+							<stop offset='60%' stopColor='#38A8FF' />
+							<stop offset='100%' stopColor='#8A7CF8' />
+						</radialGradient>
+						<radialGradient id={leftId} cx='35%' cy='62%' r='68%'>
+							<stop offset='0%' stopColor='#C7F44A' />
+							<stop offset='62%' stopColor='#74DF3C' />
+							<stop offset='100%' stopColor='#F4F066' />
+						</radialGradient>
+						<radialGradient id={rightId} cx='65%' cy='62%' r='68%'>
+							<stop offset='0%' stopColor='#FF9368' />
+							<stop offset='58%' stopColor='#FF4D4D' />
+							<stop offset='100%' stopColor='#F46FA6' />
+						</radialGradient>
+					</defs>
+					<rect x='1' y='1' width='34' height='34' rx='5.5' fill='#152336' stroke='#050505' strokeWidth='2' />
+					<rect
+						x='2.6'
+						y='2.6'
+						width='30.8'
+						height='30.8'
+						rx='4'
+						fill='none'
+						stroke={`url(#${rimId})`}
+						strokeWidth='1.15'
+						opacity='0.88'
+					/>
+					<g transform='translate(4.1 4.6) scale(1.16)'>
+						<path
+							fill={`url(#${topId})`}
+							d='M11.961 4.353c-1.976.089-3.204 1.658-3.214 3.29.019 1.443 1.635 3.481 2.884 4.53.12.099.154.109.33.18.062.025.198-.047.327-.135.36-.245.993-.947 1.648-1.738a7.67 7.67 0 0 0 1.031-1.683c.409-.89.261-1.599.235-1.888a3.983 3.983 0 0 0-.99-1.692 3.36 3.36 0 0 0-2.251-.864z'
+						/>
+						<path
+							fill={`url(#${rightId})`}
+							d='M16.133 12.275a10.185 10.185 0 0 0-3.244.61c-.15.058-.26.1-.374.17-.057.036-.11.135-.105.292.017.433.29 1.278.624 2.27.384 1.135 1.066 2.27 1.844 2.74a3.23 3.23 0 0 0 2.53.342c.832-.243 1.595-.868 1.962-1.546.986-1.818.19-3.548-1.121-4.417-.447-.296-1.133-.445-1.89-.46-.074 0-.15-.002-.226-.001z'
+						/>
+						<path
+							fill={`url(#${leftId})`}
+							d='M7.701 12.313a6.201 6.201 0 0 0-.752.047c-.596.078-.932.273-1.29.51a3.177 3.177 0 0 0-1.365 1.979c-.075.552-.086 1.053.033 1.507.433 1.389 1.326 2.222 2.847 2.452.636.028 1.37-.063 1.99-.45 1.269-.782 2.08-3.17 2.412-4.742.053-.176.035-.357-.013-.42-.005-.067-.044-.113-.19-.183-.398-.192-1.32-.417-2.375-.6a7.68 7.68 0 0 0-1.297-.1z'
+						/>
+					</g>
+				</svg>
+			);
+		}
 
 		case 'capcut':
 			return (

@@ -843,6 +843,11 @@ export const CREATIVE_TOOLS: { name: string; category: LocalizedText; logoKey: S
 		logoKey: 'after-effects',
 	},
 	{
+		name: 'DaVinci Resolve',
+		category: { en: 'Editing, Fusion & Color', id: 'Editing, Fusion & Warna' },
+		logoKey: 'davinci-resolve',
+	},
+	{
 		name: 'CapCut',
 		category: { en: 'Fast Vertical Edits (9:16)', id: 'Edit Cepat Vertikal (9:16)' },
 		logoKey: 'capcut',
