@@ -97,21 +97,20 @@ const ServiceCard = ({
 
 				{/* Card Body */}
 				<div className='p-5 sm:p-6 space-y-3'>
-					<div>
-						<p
-							className='font-mono text-[11px] font-black uppercase tracking-wider'
-							style={{ color: formatColor }}
-						>
-							{t(pkg.format)}
-						</p>
-						<h3 className='font-display font-extrabold text-xl text-[var(--ink-primary)] leading-snug mt-1'>
-							{packageTitle}
-						</h3>
-					</div>
+					<h3 className='font-display font-extrabold text-xl text-[var(--ink-primary)] leading-snug'>
+						{packageTitle}
+					</h3>
 
 					<p className='text-sm text-[var(--ink-secondary)] leading-relaxed'>
 						{t(pkg.summary)}
 					</p>
+
+					<span
+						className='inline-block px-2 py-0.5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-subtle)] font-mono text-[10px] font-black uppercase tracking-wider'
+						style={{ color: formatColor }}
+					>
+						{t(pkg.format)}
+					</span>
 
 					<ul className='space-y-1.5 pt-3 border-t border-dashed border-[var(--border-subtle)]'>
 						{pkg.deliverables.map((item) => (
@@ -336,7 +335,7 @@ const ServicesSection = ({
 						{/* Bundle Highlight Banner */}
 						<div className='relative'>
 							<PeekingStarburst
-								className='hidden sm:block absolute -top-8 -right-6 w-20 h-20 z-0'
+								className='hidden sm:block absolute -top-8 -right-4 md:-right-6 w-20 h-20 z-0'
 								fill='#F7F1D5'
 							/>
 						<aside

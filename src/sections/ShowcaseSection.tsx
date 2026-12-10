@@ -48,13 +48,11 @@ const ShowcaseSection = () => {
 				<div className='mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7'>
 					{WEB_PROJECTS.map((project, idx) => {
 						const dotHex = WINDOW_BAR_COLORS[idx % WINDOW_BAR_COLORS.length];
-						const frameCls = 'ds-handcraft-frame-mustard';
 						return (
 							<article
 								key={project.id}
-								className={`group flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5 ${frameCls}`}
+								className='group ds-editorial-surface overflow-hidden flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5'
 							>
-								<div className='ds-handcraft-inner-paper flex-1 flex flex-col justify-between overflow-hidden'>
 								<div>
 									{/* Minimal Editorial Browser Header */}
 									<div className='flex items-center justify-between gap-2 px-4 py-2.5 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
@@ -82,7 +80,7 @@ const ShowcaseSection = () => {
 									{/* Exact aspect-[19/17] Preview Screenshot or Custom Website Artwork */}
 									<div className='relative aspect-[19/17] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#121212]'>
 										{project.customArtwork === 'portfolio-site' ? (
-											<PortfolioSiteArtwork className='w-full h-full block transition-transform duration-500 hover:scale-[1.03]' />
+											<PortfolioSiteArtwork className='w-full h-full block scale-[0.94] group-hover:scale-100 origin-center transition-transform duration-300 ease-out' />
 										) : project.customArtwork === 'pixora-showcase' ? (
 											<PixoraShowcaseArtwork className='w-full h-full block' />
 										) : project.customArtwork === 'igniter-showcase' ? (
@@ -98,21 +96,19 @@ const ShowcaseSection = () => {
 									</div>
 
 									{/* Body Info */}
-									<div className='p-5 space-y-3'>
-										<div>
-											<p className='font-mono text-[11px] font-black text-[var(--accent-secondary)] uppercase'>
-												{t(project.subtitle)}
-											</p>
-											<h3 className='font-display font-extrabold text-2xl text-[var(--ink-primary)] mt-0.5'>
-												{project.name}
-											</h3>
-										</div>
+									<div className='p-5 space-y-2.5'>
+										<h3 className='font-display font-extrabold text-2xl text-[var(--ink-primary)] leading-tight'>
+											{project.name}
+										</h3>
 
 										<p className='text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed'>
 											{t(project.description)}
 										</p>
 
 										<div className='flex flex-wrap gap-1.5 pt-1'>
+											<span className='px-2 py-0.5 rounded-[3px] bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)] font-mono text-[10px] font-black text-[var(--accent-secondary)] uppercase select-none'>
+												{t(project.subtitle)}
+											</span>
 											{project.tags.map((tag) => (
 												<span
 													key={tag}
@@ -153,7 +149,6 @@ const ShowcaseSection = () => {
 											})}
 										</div>
 									)}
-								</div>
 								</div>
 							</article>
 						);

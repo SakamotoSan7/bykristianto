@@ -912,9 +912,9 @@ export const ServicePackageArtwork: FC<SvgClassProps & { artKey: ServiceArtKey }
  * open metrics, and Cerulean Blueprint Video Portfolio section peeking below.
  */
 export const PortfolioSiteArtwork: FC<SvgClassProps> = ({ className = 'w-full h-full block' }) => (
-	<svg viewBox='0 0 380 340' className={className} aria-hidden='true'>
-		{/* Top Hero Section: Warm Matte Newsprint Paper (Single Uniform Grain Pass) */}
-		<rect width='380' height='252' fill='#F6EDD6' />
+	<svg viewBox='0 0 380 340' className={`overflow-visible ${className}`} aria-hidden='true'>
+		{/* Top Hero Section: Warm Matte Newsprint Paper (Extended bleed for clean zoom-out breathing room) */}
+		<rect x='-40' y='-40' width='460' height='292' fill='#F6EDD6' />
 
 		{/* Decorative Hero Sparkle Star Top Right */}
 		<path
@@ -1144,8 +1144,8 @@ export const PortfolioSiteArtwork: FC<SvgClassProps> = ({ className = 'w-full h-
 		</g>
 
 		{/* Horizon Seam + Cerulean Matte Video Portfolio Section Peeking Below */}
-		<rect x='0' y='252' width='380' height='88' fill='#3886C0' />
-		<line x1='0' y1='252' x2='380' y2='252' stroke='#050505' strokeWidth='3.5' />
+		<rect x='-40' y='252' width='460' height='128' fill='#3886C0' />
+		<line x1='-40' y1='252' x2='420' y2='252' stroke='#050505' strokeWidth='3.5' />
 
 		{/* FIG.01 Canary Header Pill + Section Title */}
 		<rect x='19.5' y='262.5' width='104' height='13' rx='2' fill='#050505' />
@@ -1192,7 +1192,7 @@ export const PortfolioSiteArtwork: FC<SvgClassProps> = ({ className = 'w-full h-
 		</g>
 		{/* Subtle Lower Console Divider Line Peeking */}
 		<line x1='28' y1='332' x2='350' y2='332' stroke='#050505' strokeOpacity='0.18' strokeDasharray='3 3' strokeWidth='1.2' />
-		<rect width='380' height='340' fill='url(#ds-riso-grain)' pointerEvents='none' />
+		<rect x='-40' y='-40' width='460' height='420' fill='url(#ds-riso-grain)' pointerEvents='none' />
 	</svg>
 );
 

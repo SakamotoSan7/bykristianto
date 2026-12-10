@@ -67,7 +67,7 @@ const ExperienceSection = () => {
 				/>
 
 				{/* Top Editorial Profile + Interactive Field Archive Row */}
-				<div className='mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch'>
+				<div className='mt-10 lg:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch'>
 					{/* Left Plate: Creator Profile Dossier */}
 					<div className='lg:col-span-7 ds-editorial-surface overflow-hidden flex flex-col'>
 						<div className='flex items-center justify-between gap-2 px-5 py-2.5 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
@@ -173,11 +173,7 @@ const ExperienceSection = () => {
 					</div>
 
 					{/* Right Plate: Interactive Behind-The-Scenes & Milestone Photo Switcher */}
-					<div className='lg:col-span-5 relative flex flex-col'>
-						<PeekingStarburst
-							className='hidden sm:block absolute -top-9 -right-7 w-20 h-20 z-0'
-							fill='#EFE8D8'
-						/>
+					<div className='lg:col-span-5 lg:relative flex flex-col'>
 						<MarginCallout
 							onDarkMat={isDark}
 							direction='down-right'
@@ -185,22 +181,26 @@ const ExperienceSection = () => {
 								en: 'Real studio & set archive',
 								id: 'Arsip asli studio & set',
 							})}
-							className='hidden md:inline-flex absolute -top-11 left-8 z-20'
+							className='inline-flex mb-1.5 ml-3 lg:mb-0 lg:ml-0 lg:absolute lg:-top-11 lg:left-8 z-20'
 						/>
-						<PhotoCornerMount
-							corner='top-left'
-							className='hidden sm:block absolute -top-1.5 -left-1.5 w-8 h-8 z-20'
-						/>
-						<PhotoCornerMount
-							corner='top-right'
-							className='hidden sm:block absolute -top-1.5 -right-1.5 w-8 h-8 z-20'
-						/>
-						<HandInkedSparkles
-							className='hidden sm:block absolute -bottom-6 -left-5 w-12 h-10 z-20'
-							fill='#EFE8D8'
-						/>
-					<div className='relative z-10 flex-1 overflow-hidden flex flex-col ds-handcraft-frame-mustard'>
-						<div className='ds-handcraft-inner-paper flex-1 flex flex-col overflow-hidden'>
+						<div className='relative flex-1 flex flex-col'>
+							<PeekingStarburst
+								className='hidden lg:block absolute -top-9 -right-5 w-20 h-20 z-0'
+								fill='#EFE8D8'
+							/>
+							<PhotoCornerMount
+								corner='top-left'
+								className='hidden sm:block absolute -top-1.5 -left-1.5 w-8 h-8 z-20'
+							/>
+							<PhotoCornerMount
+								corner='top-right'
+								className='hidden sm:block absolute -top-1.5 -right-1.5 w-8 h-8 z-20'
+							/>
+							<HandInkedSparkles
+								className='hidden sm:block absolute -bottom-6 -left-3 sm:-left-5 w-12 h-10 z-20'
+								fill='#EFE8D8'
+							/>
+						<div className='relative z-10 flex-1 ds-editorial-surface overflow-hidden flex flex-col'>
 						<div className='flex items-center justify-between gap-2 px-4 py-2.5 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
 							<div className='flex items-center gap-2 min-w-0 flex-1'>
 								<span className='size-2 rounded-full bg-[var(--accent-secondary)] inline-block shrink-0' />

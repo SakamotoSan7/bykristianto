@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import TitleHeader from '../components/TitleHeader';
@@ -29,6 +29,16 @@ const VideoModal = lazy(() => import('../components/VideoModal'));
 type LangFilter = 'ALL' | VideoLanguage;
 type CategoryFilter = 'ALL' | VideoCategory;
 
+const MAX_INITIAL_ROWS = 3;
+const ROWS_PER_STEP = 2;
+
+function getGridColumns(format: VideoRatio, width: number): number {
+	if (format === '9:16') {
+		return width >= 1024 ? 4 : width >= 640 ? 2 : 1;
+	}
+	return width >= 1024 ? 3 : width >= 768 ? 2 : 1;
+}
+
 interface VideoPortfolioSectionProps {
 	onSelectStyleForContact: (styleSummary: LocalizedText) => void;
 }
@@ -42,7 +52,26 @@ const VideoPortfolioSection = ({
 	const [activeFormat, setActiveFormat] = useState<VideoRatio>('9:16');
 	const [langFilter, setLangFilter] = useState<LangFilter>('ALL');
 	const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('ALL');
+	const [extraRows, setExtraRows] = useState<number>(0);
+	const [viewportWidth, setViewportWidth] = useState<number>(() =>
+		typeof window === 'undefined' ? 1280 : window.innerWidth
+	);
 	const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
+	const toggleWrapRef = useRef<HTMLDivElement | null>(null);
+	const pendingScrollRef = useRef<
+		| { type: 'more'; scrollY: number }
+		| { type: 'less'; btnViewportTop: number }
+		| null
+	>(null);
+	const lockedScrollYRef = useRef<number | null>(null);
+
+	useEffect(() => {
+		const handleResize = () => {
+			setViewportWidth(window.innerWidth);
+		};
+		window.addEventListener('resize', handleResize);
+		return () => window.removeEventListener('resize', handleResize);
+	}, []);
 
 	const formatVideos = useMemo(() => {
 		return VIDEO_WORKS.filter((item) => item.aspectRatio === activeFormat);
@@ -65,10 +94,53 @@ const VideoPortfolioSection = ({
 		});
 	}, [formatVideos, langFilter, categoryFilter]);
 
+	const columnsPerRow = getGridColumns(activeFormat, viewportWidth);
+	const maxInitialVisible = columnsPerRow * MAX_INITIAL_ROWS;
+	const maxVisibleLimit = columnsPerRow * (MAX_INITIAL_ROWS + extraRows);
+	const visibleVideos = useMemo(() => {
+		return filteredVideos.slice(0, maxVisibleLimit);
+	}, [filteredVideos, maxVisibleLimit]);
+
+	const remainingCount = Math.max(0, filteredVideos.length - visibleVideos.length);
+	const hasMoreWorks = remainingCount > 0;
+	const isExpanded = extraRows > 0 && filteredVideos.length > maxInitialVisible;
+	const nextBatchCount = Math.min(remainingCount, columnsPerRow * ROWS_PER_STEP);
+
+	useLayoutEffect(() => {
+		const pending = pendingScrollRef.current;
+		if (!pending) return;
+		pendingScrollRef.current = null;
+
+		if (pending.type === 'more') {
+			lockedScrollYRef.current = pending.scrollY;
+			window.scrollTo({ top: pending.scrollY, behavior: 'instant' as ScrollBehavior });
+			return;
+		}
+
+		const wrapEl = toggleWrapRef.current;
+		if (!wrapEl) return;
+		const newTop = wrapEl.getBoundingClientRect().top;
+		const nextScrollY = Math.max(0, window.scrollY + (newTop - pending.btnViewportTop));
+		lockedScrollYRef.current = nextScrollY;
+		window.scrollTo({ top: nextScrollY, behavior: 'instant' as ScrollBehavior });
+	}, [visibleVideos.length]);
+
 	useEffect(() => {
 		gsap.registerPlugin(ScrollTrigger);
 		ScrollTrigger.refresh();
-	}, [filteredVideos.length]);
+		const targetY = lockedScrollYRef.current;
+		if (targetY !== null) {
+			lockedScrollYRef.current = null;
+			if (Math.abs(window.scrollY - targetY) > 1) {
+				window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
+			}
+			window.requestAnimationFrame(() => {
+				if (Math.abs(window.scrollY - targetY) > 1) {
+					window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
+				}
+			});
+		}
+	}, [visibleVideos.length]);
 
 	const activeIndex = useMemo(
 		() => filteredVideos.findIndex((v) => v.id === activeVideoId),
@@ -114,6 +186,7 @@ const VideoPortfolioSection = ({
 
 	const handleSwitchFormat = (nextFormat: VideoRatio) => {
 		setActiveFormat(nextFormat);
+		setExtraRows(0);
 		if (
 			categoryFilter !== 'ALL' &&
 			!VIDEO_WORKS.some(
@@ -127,6 +200,21 @@ const VideoPortfolioSection = ({
 	const resetFilters = () => {
 		setLangFilter('ALL');
 		setCategoryFilter('ALL');
+		setExtraRows(0);
+	};
+
+	const handleShowMoreRows = () => {
+		pendingScrollRef.current = { type: 'more', scrollY: window.scrollY };
+		setExtraRows((prev) => prev + ROWS_PER_STEP);
+	};
+
+	const handleShowLessRows = () => {
+		const btnRect = toggleWrapRef.current?.getBoundingClientRect();
+		pendingScrollRef.current = {
+			type: 'less',
+			btnViewportTop: btnRect ? btnRect.top : Math.round(window.innerHeight * 0.72),
+		};
+		setExtraRows(0);
 	};
 
 	return (
@@ -233,7 +321,7 @@ const VideoPortfolioSection = ({
 				{/* Tactile Filter Console (Language & Style) */}
 				<div className='relative mb-10'>
 					<PeekingStarburst
-						className='hidden sm:block absolute -top-9 -right-7 w-20 h-20 z-0'
+						className='hidden sm:block absolute -top-9 -right-4 md:-right-6 w-20 h-20 z-0'
 						fill='#F2C044'
 					/>
 					<div className='relative z-10 rounded-[var(--radius-card)] border border-[var(--border-screening-card)] bg-[var(--bg-screening-card)] text-[var(--ink-screening-card)] p-4 sm:p-5 shadow-[var(--shadow-card)] space-y-3.5'>
@@ -255,7 +343,10 @@ const VideoPortfolioSection = ({
 									type='button'
 									data-sfx='paper'
 									aria-pressed={langFilter === btn.val}
-									onClick={() => setLangFilter(btn.val)}
+									onClick={() => {
+										setLangFilter(btn.val);
+										setExtraRows(0);
+									}}
 									className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[var(--radius-control)] text-xs font-mono font-bold border transition-colors cursor-pointer ${
 										langFilter === btn.val
 											? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
@@ -290,7 +381,10 @@ const VideoPortfolioSection = ({
 								type='button'
 								data-sfx='paper'
 								aria-pressed={categoryFilter === cat.value}
-								onClick={() => setCategoryFilter(cat.value)}
+								onClick={() => {
+									setCategoryFilter(cat.value);
+									setExtraRows(0);
+								}}
 								className={`px-2.5 py-1 rounded-[var(--radius-control)] text-xs font-bold border transition-colors cursor-pointer ${
 									categoryFilter === cat.value
 										? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
@@ -323,17 +417,18 @@ const VideoPortfolioSection = ({
 						</button>
 					</div>
 				) : (
-					<div
-						className={
-							activeFormat === '9:16'
-								? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6'
-								: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
-						}
-					>
-						{filteredVideos.map((video: VideoWork) => {
+					<>
+						<div
+							style={{ overflowAnchor: 'none' }}
+							className={
+								activeFormat === '9:16'
+									? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6'
+									: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
+							}
+						>
+							{visibleVideos.map((video: VideoWork) => {
 							const isVertical = video.aspectRatio === '9:16';
 							const dotColor = categoryDotMap[video.category] ?? '#FD6141';
-							const handcraftFrameCls = 'ds-handcraft-frame-mustard';
 
 							return (
 								<article
@@ -349,9 +444,8 @@ const VideoPortfolioSection = ({
 											setActiveVideoId(video.id);
 										}
 									}}
-									className={`hover:-translate-y-1 flex flex-col cursor-pointer group transition-transform ${handcraftFrameCls}`}
+									className='ds-editorial-surface overflow-hidden hover:-translate-y-1 flex flex-col cursor-pointer group transition-transform'
 								>
-									<div className='ds-handcraft-inner-paper flex-1 flex flex-col overflow-hidden'>
 									{/* Clean Editorial Card Header (no AI accent left stripe) */}
 									<div className='flex items-center justify-between gap-2 px-3.5 py-2 bg-[var(--bg-screening-card-alt)] border-b border-[var(--border-screening-card)]'>
 										<div className='flex items-center gap-2 min-w-0'>
@@ -410,12 +504,15 @@ const VideoPortfolioSection = ({
 														<span>{video.language}</span>
 													</span>
 													<span className='opacity-35' aria-hidden='true'>·</span>
-													<span className='inline-flex items-center gap-1'>
+													<span
+														title={video.aspectRatio}
+														aria-label={video.aspectRatio}
+														className='inline-flex items-center'
+													>
 														<AspectFrameIcon
 															orientation={video.aspectRatio}
-															className='size-3 shrink-0'
+															className='size-3.5 shrink-0'
 														/>
-														<span>{video.aspectRatio}</span>
 													</span>
 												</div>
 												<div className='flex items-center gap-1.5 shrink-0'>
@@ -434,15 +531,6 @@ const VideoPortfolioSection = ({
 											<p className='text-[13px] font-medium text-[var(--ink-screening-card)] leading-snug line-clamp-2'>
 												{t(video.styleTagline)}
 											</p>
-
-											<div className='pt-1 flex items-baseline gap-1.5 text-[11px] leading-snug text-[var(--ink-screening-card-muted)]'>
-												<span className='font-mono text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-[3px] bg-black/8 dark:bg-white/10 text-[var(--ink-screening-card)] shrink-0'>
-													{t({ en: 'FOR', id: 'UNTUK' })}
-												</span>
-												<span className='truncate font-medium'>
-													{t(video.caseStudy.idealFor)}
-												</span>
-											</div>
 										</div>
 
 										<div className='pt-3 border-t border-dashed border-[var(--border-screening-card)] flex items-center justify-between gap-2'>
@@ -454,11 +542,47 @@ const VideoPortfolioSection = ({
 											</span>
 										</div>
 									</div>
-									</div>
 								</article>
 							);
 						})}
-					</div>
+						</div>
+
+						{(hasMoreWorks || isExpanded) && (
+							<div
+								ref={toggleWrapRef}
+								style={{ overflowAnchor: 'none' }}
+								className='mt-9 flex justify-center'
+							>
+								{hasMoreWorks ? (
+									<button
+										type='button'
+										data-sfx='keycap'
+										aria-expanded={isExpanded}
+										onClick={handleShowMoreRows}
+										className='px-6 py-3 rounded-[var(--radius-control)] border-[var(--border-width)] border-[var(--border-color)] bg-[var(--accent-highlight)] hover:bg-[var(--bg-screening-card)] text-[#111111] font-display font-black text-sm sm:text-base shadow-[var(--shadow-interactive)] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none transition-all cursor-pointer'
+									>
+										{t({
+											en: `Show More (+${nextBatchCount} Videos) ↓`,
+											id: `Tampilkan Lebih Banyak (+${nextBatchCount} Video) ↓`,
+										})}
+									</button>
+								) : (
+									<button
+										type='button'
+										data-sfx='keycap'
+										aria-expanded={true}
+										onClick={handleShowLessRows}
+										className='px-6 py-3 rounded-[var(--radius-control)] border-[var(--border-width)] border-[var(--border-color)] bg-[var(--accent-highlight)] hover:bg-[var(--bg-screening-card)] text-[#111111] font-display font-black text-sm sm:text-base shadow-[var(--shadow-interactive)] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none transition-all cursor-pointer'
+									>
+										{t({
+											en: `Show Less (Top ${maxInitialVisible}) ↑`,
+											id: `Tampilkan Lebih Sedikit (${maxInitialVisible} Teratas) ↑`,
+										})}
+									</button>
+								)}
+							</div>
+						)}
+					</>
 				)}
 			</div>
 

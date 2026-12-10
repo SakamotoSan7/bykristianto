@@ -51,114 +51,8 @@
   ],
   "videos": [
     {
-      "id": "agency-onboarding-motion-reel",
-      "badgeNumber": "01",
-      "style": "Agency Motion Reel",
-      "styleTagline": {
-        "en": "Snappy A-roll pacing paired with crisp browser & pill UI cards",
-        "id": "Ritme talking-head dinamis berpadu kartu UI & pil animasi"
-      },
-      "renderTech": "DaVinci Resolve · Motion Graphics",
-      "category": "creator-edits",
-      "language": "EN",
-      "aspectRatio": "9:16",
-      "title": {
-        "en": "Creative Team Onboarding: Motion UI Reel",
-        "id": "Onboarding Tim Kreatif: Reel Motion UI"
-      },
-      "durationSeconds": 60.01,
-      "durationLabel": "01:00",
-      "resolution": "1080 × 1920 · 25fps",
-      "fileName": "agency-onboarding-motion-reel.mp4",
-      "videoUrl": null,
-      "thumbnailPath": "/thumbnails/agency-onboarding-motion-reel.webp",
-      "subtitlePath": null,
-      "projectBadge": {
-        "en": "Editing Sample",
-        "id": "Sampel Editing"
-      },
-      "disclaimer": {
-        "en": "Editing & motion showcase · raw talking-head footage belongs to respective creator.",
-        "id": "Showcase editing & motion · rekaman mentah pembicara milik kreator terkait."
-      },
-      "caseStudy": {
-        "hook": {
-          "en": "Alternates between tight A-roll speaker energy and clean grid-paper UI cards from the first 5 seconds.",
-          "id": "Memadukan energi pembicara dengan kartu UI berlatar kertas grid sejak 5 detik pertama untuk menahan atensi."
-        },
-        "storyAngle": {
-          "en": "Turns an internal recruitment announcement into an engaging 60-second vertical visual pitch.",
-          "id": "Mengemas pengumuman rekrutmen menjadi video vertikal 60 detik yang dinamis dan meyakinkan."
-        },
-        "visualCraft": {
-          "en": "Animated dashed pointer arrows, popping skill pill badges, browser checklist animations, and crisp color-accented captions.",
-          "id": "Panah putus-putus animasi, badge pil keahlian yang muncul bertahap, animasi daftar periksa, dan caption beraksen warna."
-        },
-        "audioDesign": {
-          "en": "Snappy click/pop UI SFX synced to visual reveals over an upbeat instrumental bed with clean speech presence.",
-          "id": "Efek suara klik dan pop UI presisi pada tiap kemunculan grafis di atas musik instrumental bertempo ringan."
-        },
-        "idealFor": {
-          "en": "Creative agencies, B2B LinkedIn/Reels, & employer branding",
-          "id": "Agensi kreatif, konten LinkedIn/Reels B2B, & employer branding"
-        }
-      }
-    },
-    {
-      "id": "automotive-night-vision-reel",
-      "badgeNumber": "02",
-      "style": "Commercial Automotive Reel",
-      "styleTagline": {
-        "en": "Beat-synced speed ramps, tracked glass labels & punchy mix",
-        "id": "Speed ramp sinkron ketukan, label tracking & audio bertenaga"
-      },
-      "renderTech": "Motion Tracking · Speed Ramps",
-      "category": "commercial-edu",
-      "language": "EN",
-      "aspectRatio": "9:16",
-      "title": {
-        "en": "Dark Outside, Crystal Clear Inside: Auto Spec Reel",
-        "id": "Gelap di Luar, Jernih di Dalam: Reel Otomotif"
-      },
-      "durationSeconds": 30.0,
-      "durationLabel": "00:30",
-      "resolution": "1080 × 1920 · 30fps",
-      "fileName": "automotive-night-vision-reel.mp4",
-      "videoUrl": null,
-      "thumbnailPath": "/thumbnails/automotive-night-vision-reel.webp",
-      "subtitlePath": null,
-      "featured": true,
-      "projectBadge": {
-        "en": "Product Reel",
-        "id": "Reel Produk"
-      },
-      "disclaimer": null,
-      "caseStudy": {
-        "hook": {
-          "en": "Opens on aggressive Land Rover grille typography synced to bass hits and rapid specular-flare transitions.",
-          "id": "Dibuka dengan tipografi tajam di kap Land Rover yang tersinkron presisi dengan dentuman bass dan transisi kilau cahaya."
-        },
-        "storyAngle": {
-          "en": "Highlights product craft in 3 clear beats: precision install, privacy exterior, and crystal-clear night vision interior.",
-          "id": "Menonjolkan keunggulan kaca film dalam 3 babak cepat: instalasi presisi, privasi luar, dan visibilitas jernih dari dalam."
-        },
-        "visualCraft": {
-          "en": "Optical flow speed ramps, motion-tracked glass callout labels, high-contrast dark grading, and crisp logo reveal.",
-          "id": "Speed ramp mulus, label callout kaca yang mengikuti gerak kamera, grading kontras tinggi, dan reveal logo bersih."
-        },
-        "audioDesign": {
-          "en": "Trap-percussion beat matching every whip-pan cut plus subtle mechanical swoosh & shutter textures.",
-          "id": "Potongan whip-pan yang mengunci tepat di ketukan musik dengan aksen swoosh mekanis dan rana kamera."
-        },
-        "idealFor": {
-          "en": "Automotive brands, lifestyle products, & 30s performance ads",
-          "id": "Brand otomotif, produk gaya hidup, & iklan vertikal 30 detik"
-        }
-      }
-    },
-    {
       "id": "ai-workflow-setup-reel",
-      "badgeNumber": "03",
+      "badgeNumber": "01",
       "style": "Product & Collage Reel",
       "styleTagline": {
         "en": "Taped paper hooks, polaroid cutouts & live product walkthroughs",
@@ -212,7 +106,7 @@
     },
     {
       "id": "ai-models-commodity-reel",
-      "badgeNumber": "04",
+      "badgeNumber": "02",
       "style": "Founder Talking-Head",
       "styleTagline": {
         "en": "Depth-masked behind-head typography & staggered UI cards",
@@ -266,7 +160,7 @@
     },
     {
       "id": "multi-agent-team-systems-reel",
-      "badgeNumber": "05",
+      "badgeNumber": "03",
       "style": "Founder Storytelling Reel",
       "styleTagline": {
         "en": "Animated org-chart node diagrams & workspace UI mockups",
@@ -320,7 +214,7 @@
     },
     {
       "id": "aegean-iris-narrative-drama",
-      "badgeNumber": "06",
+      "badgeNumber": "04",
       "style": "Vertical Micro-Drama",
       "styleTagline": {
         "en": "24fps narrative pacing & layered restaurant sound pressure",
@@ -373,8 +267,60 @@
       }
     },
     {
+      "id": "automotive-night-vision-reel",
+      "badgeNumber": "05",
+      "style": "Commercial Automotive Reel",
+      "styleTagline": {
+        "en": "Beat-synced speed ramps, tracked glass labels & punchy mix",
+        "id": "Speed ramp sinkron ketukan, label tracking & audio bertenaga"
+      },
+      "renderTech": "Motion Tracking · Speed Ramps",
+      "category": "commercial-edu",
+      "language": "EN",
+      "aspectRatio": "9:16",
+      "title": {
+        "en": "Dark Outside, Crystal Clear Inside: Auto Spec Reel",
+        "id": "Gelap di Luar, Jernih di Dalam: Reel Otomotif"
+      },
+      "durationSeconds": 30,
+      "durationLabel": "00:30",
+      "resolution": "1080 × 1920 · 30fps",
+      "fileName": "automotive-night-vision-reel.mp4",
+      "videoUrl": null,
+      "thumbnailPath": "/thumbnails/automotive-night-vision-reel.webp",
+      "subtitlePath": null,
+      "featured": true,
+      "projectBadge": {
+        "en": "Product Reel",
+        "id": "Reel Produk"
+      },
+      "disclaimer": null,
+      "caseStudy": {
+        "hook": {
+          "en": "Opens on aggressive Land Rover grille typography synced to bass hits and rapid specular-flare transitions.",
+          "id": "Dibuka dengan tipografi tajam di kap Land Rover yang tersinkron presisi dengan dentuman bass dan transisi kilau cahaya."
+        },
+        "storyAngle": {
+          "en": "Highlights product craft in 3 clear beats: precision install, privacy exterior, and crystal-clear night vision interior.",
+          "id": "Menonjolkan keunggulan kaca film dalam 3 babak cepat: instalasi presisi, privasi luar, dan visibilitas jernih dari dalam."
+        },
+        "visualCraft": {
+          "en": "Optical flow speed ramps, motion-tracked glass callout labels, high-contrast dark grading, and crisp logo reveal.",
+          "id": "Speed ramp mulus, label callout kaca yang mengikuti gerak kamera, grading kontras tinggi, dan reveal logo bersih."
+        },
+        "audioDesign": {
+          "en": "Trap-percussion beat matching every whip-pan cut plus subtle mechanical swoosh & shutter textures.",
+          "id": "Potongan whip-pan yang mengunci tepat di ketukan musik dengan aksen swoosh mekanis dan rana kamera."
+        },
+        "idealFor": {
+          "en": "Automotive brands, lifestyle products, & 30s performance ads",
+          "id": "Brand otomotif, produk gaya hidup, & iklan vertikal 30 detik"
+        }
+      }
+    },
+    {
       "id": "reassurance-seeking-explainer-reel",
-      "badgeNumber": "07",
+      "badgeNumber": "06",
       "style": "Social Psychology Explainer",
       "styleTagline": {
         "en": "Chat UI motion, taped grid cards & multi-speaker mixing",
@@ -420,6 +366,60 @@
         "idealFor": {
           "en": "HealthTech platforms, psychology creators, & educational campaigns",
           "id": "Platform HealthTech, kreator psikologi, & kampanye edukasi publik"
+        }
+      }
+    },
+    {
+      "id": "agency-onboarding-motion-reel",
+      "badgeNumber": "07",
+      "style": "Agency Motion Reel",
+      "styleTagline": {
+        "en": "Snappy A-roll pacing paired with crisp browser & pill UI cards",
+        "id": "Ritme talking-head dinamis berpadu kartu UI & pil animasi"
+      },
+      "renderTech": "DaVinci Resolve · Motion Graphics",
+      "category": "creator-edits",
+      "language": "EN",
+      "aspectRatio": "9:16",
+      "title": {
+        "en": "Creative Team Onboarding: Motion UI Reel",
+        "id": "Onboarding Tim Kreatif: Reel Motion UI"
+      },
+      "durationSeconds": 60.01,
+      "durationLabel": "01:00",
+      "resolution": "1080 × 1920 · 25fps",
+      "fileName": "agency-onboarding-motion-reel.mp4",
+      "videoUrl": null,
+      "thumbnailPath": "/thumbnails/agency-onboarding-motion-reel.webp",
+      "subtitlePath": null,
+      "projectBadge": {
+        "en": "Editing Sample",
+        "id": "Sampel Editing"
+      },
+      "disclaimer": {
+        "en": "Editing & motion showcase · raw talking-head footage belongs to respective creator.",
+        "id": "Showcase editing & motion · rekaman mentah pembicara milik kreator terkait."
+      },
+      "caseStudy": {
+        "hook": {
+          "en": "Alternates between tight A-roll speaker energy and clean grid-paper UI cards from the first 5 seconds.",
+          "id": "Memadukan energi pembicara dengan kartu UI berlatar kertas grid sejak 5 detik pertama untuk menahan atensi."
+        },
+        "storyAngle": {
+          "en": "Turns an internal recruitment announcement into an engaging 60-second vertical visual pitch.",
+          "id": "Mengemas pengumuman rekrutmen menjadi video vertikal 60 detik yang dinamis dan meyakinkan."
+        },
+        "visualCraft": {
+          "en": "Animated dashed pointer arrows, popping skill pill badges, browser checklist animations, and crisp color-accented captions.",
+          "id": "Panah putus-putus animasi, badge pil keahlian yang muncul bertahap, animasi daftar periksa, dan caption beraksen warna."
+        },
+        "audioDesign": {
+          "en": "Snappy click/pop UI SFX synced to visual reveals over an upbeat instrumental bed with clean speech presence.",
+          "id": "Efek suara klik dan pop UI presisi pada tiap kemunculan grafis di atas musik instrumental bertempo ringan."
+        },
+        "idealFor": {
+          "en": "Creative agencies, B2B LinkedIn/Reels, & employer branding",
+          "id": "Agensi kreatif, konten LinkedIn/Reels B2B, & employer branding"
         }
       }
     },
@@ -527,59 +527,8 @@
       }
     },
     {
-      "id": "remotion-constitutional-3d",
-      "badgeNumber": "10",
-      "style": "Remotion · 3D Cel-Shaded",
-      "styleTagline": {
-        "en": "Cel-shaded 3D architecture, characters & timeline motion",
-        "id": "Animasi arsitektur & karakter 3D cel-shaded di Remotion"
-      },
-      "renderTech": "Remotion 4.0 · 3D Cel-Shaded Scenes",
-      "category": "remotion",
-      "language": "EN",
-      "aspectRatio": "9:16",
-      "title": {
-        "en": "One Court Exception That Shook Parliament (3D Essay)",
-        "id": "Satu Celah Hukum yang Mengguncang Parlemen (Esai 3D)"
-      },
-      "durationSeconds": 87.07,
-      "durationLabel": "01:27",
-      "resolution": "1080 × 1920 · 30fps",
-      "fileName": "v10_ricks_master.mp4",
-      "videoUrl": null,
-      "thumbnailPath": "/thumbnails/v10-constitutional-loophole-3d.webp",
-      "subtitlePath": null,
-      "projectBadge": {
-        "en": "Studio Original",
-        "id": "Karya Studio"
-      },
-      "disclaimer": null,
-      "caseStudy": {
-        "hook": {
-          "en": "Drops viewers straight outside parliament 2 hours before an impeachment vote in bold cel-shaded 3D storytelling.",
-          "id": "Membuka adegan dua jam sebelum pemakzulan dengan visual diorama gedung parlemen dan karakter 3D bergaya cel-shaded."
-        },
-        "storyAngle": {
-          "en": "Visualizes a dramatic constitutional timeline to demonstrate structured 3D storytelling in a tight vertical format.",
-          "id": "Visualisasi alur peristiwa hukum dan ketatanegaraan secara ringkas melalui penceritaan animasi 3D."
-        },
-        "visualCraft": {
-          "en": "Full 3D architectural scenes, character acting, animated clocks, courthouse scales, & sunset epilogue rendered via Remotion.",
-          "id": "Lingkungan arsitektur 3D penuh, karakter animasi, jam analog, timbangan pengadilan, & epilog senja dalam Remotion."
-        },
-        "audioDesign": {
-          "en": "Authoritative English commentary pacing synced cleanly with dramatic court & timeline cues.",
-          "id": "Narasi berbahasa Inggris yang tegas dan sinkron presisi dengan tiap ketukan pergantian adegan 3D."
-        },
-        "idealFor": {
-          "en": "YouTube Shorts essays, explainer channels, & 3D narrative reels",
-          "id": "Kanal YouTube Shorts analitik, esai visual, & konten 3D naratif"
-        }
-      }
-    },
-    {
       "id": "05-kinetic-typography",
-      "badgeNumber": "11",
+      "badgeNumber": "10",
       "style": "Kinetic Typography",
       "styleTagline": {
         "en": "Razor-sharp 125 BPM retention hook & bold kinetic type",
@@ -630,7 +579,7 @@
     },
     {
       "id": "14-flat-vector",
-      "badgeNumber": "12",
+      "badgeNumber": "11",
       "style": "Flat Vector",
       "styleTagline": {
         "en": "Clean 2D science morphing & calm medical storytelling",
@@ -676,6 +625,58 @@
         "idealFor": {
           "en": "HealthTech, science channels, & educational institutions",
           "id": "HealthTech, kanal sains, & platform edukasi daring"
+        }
+      }
+    },
+    {
+      "id": "01-paper-cut-out",
+      "badgeNumber": "12",
+      "style": "Paper Cut-Out",
+      "styleTagline": {
+        "en": "Stop-motion paper cutouts with 42 real foley paper SFX",
+        "id": "Kolase kertas stop-motion dengan 42 efek suara kertas nyata"
+      },
+      "renderTech": "Canvas 2D · Paper Texture & Shadows",
+      "category": "editorial",
+      "language": "ID",
+      "aspectRatio": "9:16",
+      "title": {
+        "en": "Why We Procrastinate: Emotional Alarm, Not Laziness",
+        "id": "Kenapa Kita Menunda: Alarm Emosi, Bukan Malas"
+      },
+      "durationSeconds": 66.27,
+      "durationLabel": "01:06",
+      "resolution": "1080 × 1920 · 30fps",
+      "fileName": "video-01-paper-cut-out-final.mp4",
+      "videoUrl": null,
+      "thumbnailPath": "/thumbnails/video-01-paper-cut-out.webp",
+      "subtitlePath": "/subtitles/video-01-paper-cut-out.vtt",
+      "featured": true,
+      "projectBadge": {
+        "en": "Studio Original",
+        "id": "Karya Studio"
+      },
+      "disclaimer": null,
+      "caseStudy": {
+        "hook": {
+          "en": "Opens with a relatable daily habit (\"reaching for your phone\") backed by Mood-Repair Theory and brain scan findings.",
+          "id": "Dibuka dari kebiasaan sehari-hari (\"tangan otomatis meraih HP\"), lalu menjelaskan alasannya lewat riset psikologi emosi otak."
+        },
+        "storyAngle": {
+          "en": "Cites Pychyl & Sirois (2013) plus amygdala brain scan findings in crisp, easy-to-follow vertical storytelling.",
+          "id": "Mengacu riset Pychyl & Sirois (2013) serta studi pemindaian otak amigdala dalam format vertikal yang mudah dipahami."
+        },
+        "visualCraft": {
+          "en": "Stop-motion style paper cutouts with smooth desk camera loop back to frame 0 and UI-safe vertical captions.",
+          "id": "Potongan kertas bergaya stop-motion dengan gerakan kamera meja yang berulang (loop) mulus serta posisi subtitle aman di ponsel."
+        },
+        "audioDesign": {
+          "en": "42 real paper sound effects / foley (scissors, flips, crumples) paired with soft felt-piano music and crisp narration.",
+          "id": "42 efek suara kertas nyata / foley (gunting, lipatan, lembar kertas) dipadukan piano lembut dengan narasi tetap jernih."
+        },
+        "idealFor": {
+          "en": "Mental health, edutech, & high-retention Reels/TikTok",
+          "id": "Konten edukasi, kesehatan mental, & Reels/TikTok dengan retensi tinggi"
         }
       }
     },
@@ -731,29 +732,28 @@
       }
     },
     {
-      "id": "01-paper-cut-out",
+      "id": "remotion-constitutional-3d",
       "badgeNumber": "14",
-      "style": "Paper Cut-Out",
+      "style": "Remotion · 3D Cel-Shaded",
       "styleTagline": {
-        "en": "Stop-motion paper cutouts with 42 real foley paper SFX",
-        "id": "Kolase kertas stop-motion dengan 42 efek suara kertas nyata"
+        "en": "Cel-shaded 3D architecture, characters & timeline motion",
+        "id": "Animasi arsitektur & karakter 3D cel-shaded di Remotion"
       },
-      "renderTech": "Canvas 2D · Paper Texture & Shadows",
-      "category": "editorial",
-      "language": "ID",
+      "renderTech": "Remotion 4.0 · 3D Cel-Shaded Scenes",
+      "category": "remotion",
+      "language": "EN",
       "aspectRatio": "9:16",
       "title": {
-        "en": "Why We Procrastinate: Emotional Alarm, Not Laziness",
-        "id": "Kenapa Kita Menunda: Alarm Emosi, Bukan Malas"
+        "en": "One Court Exception That Shook Parliament (3D Essay)",
+        "id": "Satu Celah Hukum yang Mengguncang Parlemen (Esai 3D)"
       },
-      "durationSeconds": 66.27,
-      "durationLabel": "01:06",
+      "durationSeconds": 87.07,
+      "durationLabel": "01:27",
       "resolution": "1080 × 1920 · 30fps",
-      "fileName": "video-01-paper-cut-out-final.mp4",
+      "fileName": "v10_ricks_master.mp4",
       "videoUrl": null,
-      "thumbnailPath": "/thumbnails/video-01-paper-cut-out.webp",
-      "subtitlePath": "/subtitles/video-01-paper-cut-out.vtt",
-      "featured": true,
+      "thumbnailPath": "/thumbnails/v10-constitutional-loophole-3d.webp",
+      "subtitlePath": null,
       "projectBadge": {
         "en": "Studio Original",
         "id": "Karya Studio"
@@ -761,24 +761,24 @@
       "disclaimer": null,
       "caseStudy": {
         "hook": {
-          "en": "Opens with a relatable daily habit (\"reaching for your phone\") backed by Mood-Repair Theory and brain scan findings.",
-          "id": "Dibuka dari kebiasaan sehari-hari (\"tangan otomatis meraih HP\"), lalu menjelaskan alasannya lewat riset psikologi emosi otak."
+          "en": "Drops viewers straight outside parliament 2 hours before an impeachment vote in bold cel-shaded 3D storytelling.",
+          "id": "Membuka adegan dua jam sebelum pemakzulan dengan visual diorama gedung parlemen dan karakter 3D bergaya cel-shaded."
         },
         "storyAngle": {
-          "en": "Cites Pychyl & Sirois (2013) plus amygdala brain scan findings in crisp, easy-to-follow vertical storytelling.",
-          "id": "Mengacu riset Pychyl & Sirois (2013) serta studi pemindaian otak amigdala dalam format vertikal yang mudah dipahami."
+          "en": "Visualizes a dramatic constitutional timeline to demonstrate structured 3D storytelling in a tight vertical format.",
+          "id": "Visualisasi alur peristiwa hukum dan ketatanegaraan secara ringkas melalui penceritaan animasi 3D."
         },
         "visualCraft": {
-          "en": "Stop-motion style paper cutouts with smooth desk camera loop back to frame 0 and UI-safe vertical captions.",
-          "id": "Potongan kertas bergaya stop-motion dengan gerakan kamera meja yang berulang (loop) mulus serta posisi subtitle aman di ponsel."
+          "en": "Full 3D architectural scenes, character acting, animated clocks, courthouse scales, & sunset epilogue rendered via Remotion.",
+          "id": "Lingkungan arsitektur 3D penuh, karakter animasi, jam analog, timbangan pengadilan, & epilog senja dalam Remotion."
         },
         "audioDesign": {
-          "en": "42 real paper sound effects / foley (scissors, flips, crumples) paired with soft felt-piano music and crisp narration.",
-          "id": "42 efek suara kertas nyata / foley (gunting, lipatan, lembar kertas) dipadukan piano lembut dengan narasi tetap jernih."
+          "en": "Authoritative English commentary pacing synced cleanly with dramatic court & timeline cues.",
+          "id": "Narasi berbahasa Inggris yang tegas dan sinkron presisi dengan tiap ketukan pergantian adegan 3D."
         },
         "idealFor": {
-          "en": "Mental health, edutech, & high-retention Reels/TikTok",
-          "id": "Konten edukasi, kesehatan mental, & Reels/TikTok dengan retensi tinggi"
+          "en": "YouTube Shorts essays, explainer channels, & 3D narrative reels",
+          "id": "Kanal YouTube Shorts analitik, esai visual, & konten 3D naratif"
         }
       }
     },
@@ -1046,60 +1046,8 @@
       }
     },
     {
-      "id": "08-liquid-glass",
-      "badgeNumber": "20",
-      "style": "Liquid Glass Shader",
-      "styleTagline": {
-        "en": "UI analysis & WebGL2 optical glass effect",
-        "id": "Analisis UI efek kaca optis (WebGL2)"
-      },
-      "renderTech": "WebGL2 · Optical Refraction Shader",
-      "category": "3d-shader",
-      "language": "EN",
-      "aspectRatio": "16:9",
-      "title": {
-        "en": "Apple's Liquid Glass & The 400ms UX Trap",
-        "id": "Liquid Glass Apple & Jebakan UX 400ms"
-      },
-      "durationSeconds": 72.93,
-      "durationLabel": "01:12",
-      "resolution": "1920 × 1080 · 30fps",
-      "fileName": "video-08-liquid-glass-final.mp4",
-      "videoUrl": null,
-      "thumbnailPath": "/thumbnails/video-08-liquid-glass.webp",
-      "subtitlePath": "/subtitles/video-08-liquid-glass.vtt",
-      "featured": true,
-      "projectBadge": {
-        "en": "Studio Original",
-        "id": "Karya Studio"
-      },
-      "disclaimer": null,
-      "caseStudy": {
-        "hook": {
-          "en": "Contrasts Apple WWDC 2025 Liquid Glass visuals against IBM 1982 research on human patience limits (400ms response threshold).",
-          "id": "Membandingkan estetika Liquid Glass Apple (WWDC 2025) dengan riset batas kesabaran pengguna oleh IBM tahun 1982 (ambang 400 milidetik)."
-        },
-        "storyAngle": {
-          "en": "Shows how heavy glass effects can slow down perceived responsiveness even when the UI looks gorgeous.",
-          "id": "Mengungkap kenapa efek kaca antarmuka yang terlalu berat bisa terasa lambat saat dipakai sehari-hari."
-        },
-        "visualCraft": {
-          "en": "Custom WebGL2 refraction glass shaders (SDF) with smooth fluid merging & side-by-side Static Blur vs Liquid Glass UI demos.",
-          "id": "Efek pembiasan kaca cair WebGL2 (SDF shader) dengan transisi mencair halus & komparasi UI Static Blur vs Liquid Glass langsung."
-        },
-        "audioDesign": {
-          "en": "Clean glass tap sound effects, subtle swells, and balanced mixing so voiceover cuts cleanly through minimalist synth.",
-          "id": "Efek suara ketukan kaca studio & musik elektronik minimalis dengan suara narasi terdepan yang nyaman didengar."
-        },
-        "idealFor": {
-          "en": "Design teams, software brands, & UI/UX product showcases",
-          "id": "Tim desain, brand software, & presentasi produk UI/UX"
-        }
-      }
-    },
-    {
       "id": "11-isometric-line-art",
-      "badgeNumber": "21",
+      "badgeNumber": "20",
       "style": "Isometric Line Art",
       "styleTagline": {
         "en": "30° technical systems view",
@@ -1150,7 +1098,7 @@
     },
     {
       "id": "04-documentary-collage",
-      "badgeNumber": "22",
+      "badgeNumber": "21",
       "style": "Documentary Collage",
       "styleTagline": {
         "en": "Investigative corkboard cutouts, highlights & 42 foley SFX",
@@ -1201,28 +1149,29 @@
       }
     },
     {
-      "id": "10-data-story",
-      "badgeNumber": "23",
-      "style": "Data Story",
+      "id": "08-liquid-glass",
+      "badgeNumber": "22",
+      "style": "Liquid Glass Shader",
       "styleTagline": {
-        "en": "Animated D3 data scales comparing wage vs cost of living",
-        "id": "Grafik data bergerak D3 membandingkan UMP & biaya hidup"
+        "en": "UI analysis & WebGL2 optical glass effect",
+        "id": "Analisis UI efek kaca optis (WebGL2)"
       },
-      "renderTech": "Canvas 2D · D3 Animated Scales",
-      "category": "systems-data",
-      "language": "ID",
+      "renderTech": "WebGL2 · Optical Refraction Shader",
+      "category": "3d-shader",
+      "language": "EN",
       "aspectRatio": "16:9",
       "title": {
-        "en": "Jakarta Minimum Wage +85% vs Housing Reality",
-        "id": "Ilusi Gaji Naik: UMP Jakarta +85% vs Harga Rumah"
+        "en": "Apple's Liquid Glass & The 400ms UX Trap",
+        "id": "Liquid Glass Apple & Jebakan UX 400ms"
       },
-      "durationSeconds": 93.6,
-      "durationLabel": "01:33",
+      "durationSeconds": 72.93,
+      "durationLabel": "01:12",
       "resolution": "1920 × 1080 · 30fps",
-      "fileName": "video-10-data-story-final.mp4",
+      "fileName": "video-08-liquid-glass-final.mp4",
       "videoUrl": null,
-      "thumbnailPath": "/thumbnails/video-10-data-story.webp",
-      "subtitlePath": null,
+      "thumbnailPath": "/thumbnails/video-08-liquid-glass.webp",
+      "subtitlePath": "/subtitles/video-08-liquid-glass.vtt",
+      "featured": true,
       "projectBadge": {
         "en": "Studio Original",
         "id": "Karya Studio"
@@ -1230,30 +1179,30 @@
       "disclaimer": null,
       "caseStudy": {
         "hook": {
-          "en": "Tracks 2016–2026 Jakarta UMP growth against BPS cost-of-living surveys (Rp14.8M/mo) and LPEM FEB UI housing ratios.",
-          "id": "Menjajarkan data UMP DKI 2016–2026 dengan Survei Biaya Hidup BPS dan rasio harga rumah LPEM FEB UI (15–20x)."
+          "en": "Contrasts Apple WWDC 2025 Liquid Glass visuals against IBM 1982 research on human patience limits (400ms response threshold).",
+          "id": "Membandingkan estetika Liquid Glass Apple (WWDC 2025) dengan riset batas kesabaran pengguna oleh IBM tahun 1982 (ambang 400 milidetik)."
         },
         "storyAngle": {
-          "en": "Distinguishes single-worker UMP vs household consumption fairly while keeping the narrative punchy and visual.",
-          "id": "Membandingkan standar UMP pekerja lajang dan konsumsi rumah tangga secara adil lewat transisi skala grafik."
+          "en": "Shows how heavy glass effects can slow down perceived responsiveness even when the UI looks gorgeous.",
+          "id": "Mengungkap kenapa efek kaca antarmuka yang terlalu berat bisa terasa lambat saat dipakai sehari-hari."
         },
         "visualCraft": {
-          "en": "Open editorial chart choreography with fluid scale morphing and clean single-line captions without cluttered boxes.",
-          "id": "Animasi grafik D3/Canvas terbuka yang bermorfosis mulus dari kurva pertumbuhan ke perbandingan rasio rumah."
+          "en": "Custom WebGL2 refraction glass shaders (SDF) with smooth fluid merging & side-by-side Static Blur vs Liquid Glass UI demos.",
+          "id": "Efek pembiasan kaca cair WebGL2 (SDF shader) dengan transisi mencair halus & komparasi UI Static Blur vs Liquid Glass langsung."
         },
         "audioDesign": {
-          "en": "37 curated data-tick, chime, and air-swish SFX layered cleanly over a laid-back analytical electronic groove.",
-          "id": "37 efek suara ticker angka & transisi bersih di atas musik elektronik ritmis yang menjaga kejernihan narator."
+          "en": "Clean glass tap sound effects, subtle swells, and balanced mixing so voiceover cuts cleanly through minimalist synth.",
+          "id": "Efek suara ketukan kaca studio & musik elektronik minimalis dengan suara narasi terdepan yang nyaman didengar."
         },
         "idealFor": {
-          "en": "Fintech, economic reports, & SaaS analytics storytelling",
-          "id": "Fintech, laporan riset ekonomi, & studi kasus data"
+          "en": "Design teams, software brands, & UI/UX product showcases",
+          "id": "Tim desain, brand software, & presentasi produk UI/UX"
         }
       }
     },
     {
       "id": "19-silhouette-story",
-      "badgeNumber": "24",
+      "badgeNumber": "23",
       "style": "Silhouette Story",
       "styleTagline": {
         "en": "Noir multi-layer silhouettes unpacking Hitchcock editing",
@@ -1299,6 +1248,57 @@
         "idealFor": {
           "en": "Film essays, creative studios, & narrative brand films",
           "id": "Esai film, rumah produksi, & storytelling merek emosional"
+        }
+      }
+    },
+    {
+      "id": "10-data-story",
+      "badgeNumber": "24",
+      "style": "Data Story",
+      "styleTagline": {
+        "en": "Animated D3 data scales comparing wage vs cost of living",
+        "id": "Grafik data bergerak D3 membandingkan UMP & biaya hidup"
+      },
+      "renderTech": "Canvas 2D · D3 Animated Scales",
+      "category": "systems-data",
+      "language": "ID",
+      "aspectRatio": "16:9",
+      "title": {
+        "en": "Jakarta Minimum Wage +85% vs Housing Reality",
+        "id": "Ilusi Gaji Naik: UMP Jakarta +85% vs Harga Rumah"
+      },
+      "durationSeconds": 93.6,
+      "durationLabel": "01:33",
+      "resolution": "1920 × 1080 · 30fps",
+      "fileName": "video-10-data-story-final.mp4",
+      "videoUrl": null,
+      "thumbnailPath": "/thumbnails/video-10-data-story.webp",
+      "subtitlePath": null,
+      "projectBadge": {
+        "en": "Studio Original",
+        "id": "Karya Studio"
+      },
+      "disclaimer": null,
+      "caseStudy": {
+        "hook": {
+          "en": "Tracks 2016–2026 Jakarta UMP growth against BPS cost-of-living surveys (Rp14.8M/mo) and LPEM FEB UI housing ratios.",
+          "id": "Menjajarkan data UMP DKI 2016–2026 dengan Survei Biaya Hidup BPS dan rasio harga rumah LPEM FEB UI (15–20x)."
+        },
+        "storyAngle": {
+          "en": "Distinguishes single-worker UMP vs household consumption fairly while keeping the narrative punchy and visual.",
+          "id": "Membandingkan standar UMP pekerja lajang dan konsumsi rumah tangga secara adil lewat transisi skala grafik."
+        },
+        "visualCraft": {
+          "en": "Open editorial chart choreography with fluid scale morphing and clean single-line captions without cluttered boxes.",
+          "id": "Animasi grafik D3/Canvas terbuka yang bermorfosis mulus dari kurva pertumbuhan ke perbandingan rasio rumah."
+        },
+        "audioDesign": {
+          "en": "37 curated data-tick, chime, and air-swish SFX layered cleanly over a laid-back analytical electronic groove.",
+          "id": "37 efek suara ticker angka & transisi bersih di atas musik elektronik ritmis yang menjaga kejernihan narator."
+        },
+        "idealFor": {
+          "en": "Fintech, economic reports, & SaaS analytics storytelling",
+          "id": "Fintech, laporan riset ekonomi, & studi kasus data"
         }
       }
     }

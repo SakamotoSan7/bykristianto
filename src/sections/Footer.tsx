@@ -92,7 +92,14 @@ const Footer = () => {
 				<div className='pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-white/60'>
 					<span>© {currentYear} bykristianto · Kristianto · Indonesia</span>
 
-					<div className='flex items-center gap-4'>
+					<div className='flex flex-row-reverse sm:flex-row items-center gap-4'>
+						<a
+							href='#hero'
+							data-sfx='nav'
+							className='text-[#FFD426] hover:text-[#FD6141] font-bold transition-colors'
+						>
+							↑ {t({ en: 'Back to Top', id: 'Kembali ke Atas' })}
+						</a>
 						<button
 							type='button'
 							data-sfx='vhs-glitch'
@@ -102,13 +109,6 @@ const Footer = () => {
 						>
 							VHS
 						</button>
-						<a
-							href='#hero'
-							data-sfx='nav'
-							className='text-[#FFD426] hover:text-[#FD6141] font-bold transition-colors'
-						>
-							↑ {t({ en: 'Back to Top', id: 'Kembali ke Atas' })}
-						</a>
 					</div>
 				</div>
 			</div>

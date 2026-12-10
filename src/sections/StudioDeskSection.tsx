@@ -257,22 +257,20 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 						<div className='px-5 sm:px-6 divide-y divide-dashed divide-[var(--border-subtle)] flex-1 flex flex-col justify-center'>
 							{CORE_STRENGTHS.map((item) => (
 								<div key={item.id} className='py-4 sm:py-5'>
-									<div className='flex items-center justify-between gap-2 mb-1.5'>
-										<div className='flex items-center gap-2 min-w-0'>
+									<div className='flex flex-wrap items-center justify-between gap-2'>
+										<h3 className='font-display font-extrabold text-base sm:text-lg text-[var(--ink-primary)] leading-snug'>
+											{t(item.title)}
+										</h3>
+										<span className='inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-subtle)] font-mono text-[9.5px] font-black tracking-wider text-[var(--ink-muted)] uppercase shrink-0 select-none'>
 											<span
-												className='size-2 rounded-full shrink-0'
+												className='size-1.5 rounded-full shrink-0'
 												style={{ backgroundColor: item.accent }}
 												aria-hidden='true'
 											/>
-											<span className='font-mono text-[10px] font-black tracking-wider text-[var(--ink-muted)] uppercase select-none'>
-												{item.tag}
-											</span>
-										</div>
+											<span>{item.tag}</span>
+										</span>
 									</div>
-									<h3 className='font-display font-extrabold text-base sm:text-lg text-[var(--ink-primary)] leading-snug'>
-										{t(item.title)}
-									</h3>
-									<p className='text-[13px] sm:text-sm text-[var(--ink-secondary)] leading-relaxed mt-1'>
+									<p className='text-[13px] sm:text-sm text-[var(--ink-secondary)] leading-relaxed mt-1.5'>
 										{t(item.desc)}
 									</p>
 								</div>
@@ -285,8 +283,7 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 						<PaperClipProp
 							className='hidden sm:block absolute -top-5 right-10 w-9 h-12 rotate-6 z-20'
 						/>
-					<div className='flex-1 overflow-hidden flex flex-col justify-between ds-handcraft-frame-cobalt'>
-						<div className='ds-handcraft-inner-paper flex-1 flex flex-col justify-between overflow-hidden'>
+					<div className='flex-1 ds-editorial-surface overflow-hidden flex flex-col justify-between'>
 						<div>
 							<div className='flex items-center justify-between gap-2 px-5 sm:px-6 py-3 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
 								<div className='flex items-center gap-2 min-w-0 flex-1'>
@@ -331,14 +328,9 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 
 							{/* Clean Typographic Guide Body */}
 							<div className='p-5 sm:p-6 space-y-4'>
-								<div>
-									<p className='font-mono text-[10px] font-black tracking-wider text-[var(--accent-primary)] uppercase select-none'>
-										{t(activeGoal.badge)}
-									</p>
-									<h3 className='ds-heading-editorial text-lg sm:text-xl text-[var(--ink-primary)] leading-snug mt-1'>
-										{t(activeGoal.headline)}
-									</h3>
-								</div>
+								<h3 className='ds-heading-editorial text-lg sm:text-xl text-[var(--ink-primary)] leading-snug'>
+									{t(activeGoal.headline)}
+								</h3>
 
 								<ul className='divide-y divide-dashed divide-[var(--border-subtle)]'>
 									{activeGoal.points.map((point, idx) => (
@@ -386,7 +378,6 @@ const StudioDeskSection = ({ onSelectServiceTrack }: StudioDeskSectionProps = {}
 							>
 								{t(activeGoal.secondaryCta.label)}
 							</a>
-						</div>
 						</div>
 					</div>
 					</div>

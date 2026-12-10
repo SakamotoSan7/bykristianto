@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useState, type DragEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } from 'react';
 import { useLanguage } from '../context/useLanguage';
+import { useScrollLock } from '../utils/scrollLock';
 import type {
 	LocalizedText,
 	VideoCategoryConfig,
@@ -56,7 +57,7 @@ function createBlankVideo(nextIndex: number, defaultCategory: string): VideoWork
 }
 
 const INPUT_CLS =
-	'w-full px-3 py-2 rounded-lg border-2 border-zinc-300 bg-white text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-zinc-900 transition-colors';
+	'w-full px-3 py-2 rounded-lg border border-zinc-300 bg-white text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-zinc-900 transition-colors';
 const LABEL_CLS = 'block text-xs font-bold text-zinc-800 mb-1.5';
 
 export default function LocalCatalogAdmin() {
@@ -79,9 +80,12 @@ export default function LocalCatalogAdmin() {
 
 	const [dragIdx, setDragIdx] = useState<number | null>(null);
 	const [dropTargetIdx, setDropTargetIdx] = useState<number | null>(null);
+	const didDragRef = useRef(false);
 
 	const [saving, setSaving] = useState(false);
 	const [notice, setNotice] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+
+	useScrollLock(isOpen);
 
 	const loadData = useCallback(async () => {
 		try {
@@ -160,7 +164,7 @@ export default function LocalCatalogAdmin() {
 			});
 	}, [catalog, ratioFilter, search, categoryById]);
 
-	const canDragReorder = !search.trim() && ratioFilter === 'ALL';
+	const canDragReorder = !search.trim();
 
 	const activeVideo =
 		editingIdx !== null && catalog ? (catalog.videos[editingIdx] ?? null) : null;
@@ -205,6 +209,7 @@ export default function LocalCatalogAdmin() {
 	};
 
 	const handleDragStart = (idx: number, e: DragEvent<HTMLDivElement>) => {
+		didDragRef.current = true;
 		setDragIdx(idx);
 		e.dataTransfer.effectAllowed = 'move';
 		e.dataTransfer.setData('text/plain', String(idx));
@@ -212,11 +217,15 @@ export default function LocalCatalogAdmin() {
 
 	const handleDropOnCard = (targetIdx: number, e: DragEvent<HTMLDivElement>) => {
 		e.preventDefault();
-		if (dragIdx !== null && dragIdx !== targetIdx) {
-			reorderVideos(dragIdx, targetIdx);
+		const sourceIdx = dragIdx ?? Number.parseInt(e.dataTransfer.getData('text/plain'), 10);
+		if (!Number.isNaN(sourceIdx) && sourceIdx !== targetIdx) {
+			reorderVideos(sourceIdx, targetIdx);
 		}
 		setDragIdx(null);
 		setDropTargetIdx(null);
+		window.setTimeout(() => {
+			didDragRef.current = false;
+		}, 0);
 	};
 
 	const handleAddVideo = () => {
@@ -373,27 +382,28 @@ export default function LocalCatalogAdmin() {
 	}
 
 	return (
-		<div className='fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm p-2 sm:p-4 flex items-center justify-center'>
+		<div
+			role='dialog'
+			aria-modal='true'
+			className='fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm p-2 sm:p-4 flex items-center justify-center overflow-hidden overscroll-none'
+		>
 			<div className='relative w-full max-w-6xl h-[92dvh] bg-[#E7E2D8] text-zinc-950 border-2 border-zinc-950 rounded-2xl shadow-2xl flex flex-col overflow-hidden font-sans'>
 				{/* Dark High-Contrast Top Bar */}
-				<header className='shrink-0 px-4 sm:px-6 py-3.5 bg-[#14181F] text-white border-b-2 border-zinc-950 flex flex-wrap items-center justify-between gap-3'>
+				<header className='shrink-0 px-4 sm:px-6 py-3 bg-[#14181F] text-white border-b-2 border-zinc-950 flex flex-wrap items-center justify-between gap-3'>
 					<div className='flex flex-wrap items-center gap-2.5'>
 						<h2 className='font-display font-extrabold text-base sm:text-lg text-white tracking-tight'>
 							{t({ en: 'Manage Video Portfolio', id: 'Kelola Video Portfolio' })}
 						</h2>
-						<span className='px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/40 text-[11px] font-bold text-amber-200'>
-							{t({ en: 'DEV ONLY · Localhost', id: 'LOKAL SAJA · Dev Only' })}
-						</span>
 						{isDirty ? (
 							<span className='inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-zinc-950 text-[11px] font-extrabold'>
 								<span className='size-1.5 rounded-full bg-zinc-950 animate-pulse' />
-								{t({ en: 'Unsaved Changes', id: 'Belum Disimpan' })}
+								{t({ en: 'Local · Unsaved Changes', id: 'Lokal · Belum Disimpan' })}
 							</span>
 						) : (
 							catalog && (
-								<span className='inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-bold text-emerald-200'>
+								<span className='inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-bold text-emerald-200'>
 									<span className='size-1.5 rounded-full bg-emerald-400' />
-									{t({ en: 'All Saved', id: 'Tersimpan' })}
+									{t({ en: 'Local · All Saved', id: 'Lokal · Tersimpan' })}
 								</span>
 							)
 						)}
@@ -401,7 +411,7 @@ export default function LocalCatalogAdmin() {
 
 					<div className='flex flex-wrap items-center gap-2'>
 						{/* Segmented View Switcher */}
-						<div className='inline-flex rounded-lg bg-zinc-800 p-1 border border-zinc-700'>
+						<div className='inline-flex rounded-lg bg-zinc-900 p-1 border border-zinc-700'>
 							<button
 								type='button'
 								onClick={() => setView('gallery')}
@@ -444,33 +454,34 @@ export default function LocalCatalogAdmin() {
 							type='button'
 							disabled={saving || !catalog}
 							onClick={handleSave}
-							className={`px-4 py-1.5 rounded-lg text-xs font-extrabold border cursor-pointer transition-colors disabled:opacity-50 ${
+							className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold border cursor-pointer transition-colors disabled:opacity-50 ${
 								isDirty
 									? 'bg-emerald-400 hover:bg-emerald-300 text-zinc-950 border-emerald-200 shadow-sm'
-									: 'bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border-zinc-600'
+									: 'bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border-zinc-700'
 							}`}
 						>
 							{saving
 								? t({ en: 'Saving...', id: 'Menyimpan...' })
 								: isDirty
 									? t({ en: 'Save Changes', id: 'Simpan Perubahan' })
-									: t({ en: 'Saved', id: 'Tersimpan' })}
+									: t({ en: 'Saved ✓', id: 'Tersimpan ✓' })}
 						</button>
 
 						<button
 							type='button'
 							onClick={() => void loadData()}
-							className='px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 text-xs font-semibold cursor-pointer'
+							className='px-2.5 py-1.5 rounded-lg bg-transparent hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-700 text-xs font-semibold cursor-pointer transition-colors'
 							title={t({ en: 'Reload from disk', id: 'Muat ulang dari disk' })}
 						>
-							{t({ en: 'Reload', id: 'Muat Ulang' })}
+							↻ {t({ en: 'Reload', id: 'Muat Ulang' })}
 						</button>
 
 						<button
 							type='button'
 							onClick={() => setIsOpen(false)}
-							className='px-3 py-1.5 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-white text-xs font-bold cursor-pointer'
+							className='inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold cursor-pointer transition-colors'
 						>
+							<span aria-hidden='true'>✕</span>
 							{t({ en: 'Close', id: 'Tutup' })}
 						</button>
 					</div>
@@ -501,8 +512,8 @@ export default function LocalCatalogAdmin() {
 					</div>
 				) : view === 'categories' ? (
 					/* CATEGORIES VIEW */
-					<div className='flex-1 overflow-y-auto p-5 sm:p-7 max-w-4xl mx-auto w-full space-y-4'>
-						<div className='p-4 rounded-xl bg-white border-2 border-zinc-300 shadow-xs flex flex-wrap items-center justify-between gap-3'>
+					<div className='flex-1 overflow-y-auto overscroll-contain p-5 sm:p-7 max-w-4xl mx-auto w-full space-y-4'>
+						<div className='p-4 rounded-xl bg-white border border-zinc-300 shadow-xs flex flex-wrap items-center justify-between gap-3'>
 							<div>
 								<h3 className='font-display font-extrabold text-base text-zinc-950'>
 									{t({ en: 'Video Style Categories', id: 'Kategori Gaya Video' })}
@@ -529,7 +540,7 @@ export default function LocalCatalogAdmin() {
 								return (
 									<div
 										key={`${cat.id}-${idx}`}
-										className='p-4 bg-white border-2 border-zinc-300 rounded-xl shadow-xs space-y-3'
+										className='p-4 bg-white border border-zinc-300 rounded-xl shadow-xs space-y-3'
 									>
 										<div className='flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-zinc-200'>
 											<div className='inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-300'>
@@ -617,7 +628,7 @@ export default function LocalCatalogAdmin() {
 																: prev
 														)
 													}
-													className='w-full h-[38px] p-1 bg-white border-2 border-zinc-300 rounded-lg cursor-pointer'
+													className='w-full h-[38px] p-1 bg-white border border-zinc-300 rounded-lg cursor-pointer'
 												/>
 											</div>
 											<div className='md:col-span-3 flex items-center justify-end gap-1.5'>
@@ -657,7 +668,7 @@ export default function LocalCatalogAdmin() {
 					/* GALLERY GRID VIEW */
 					<div className='flex-1 min-h-0 flex flex-col'>
 						{/* Crisp Sub-Toolbar */}
-						<div className='shrink-0 px-4 sm:px-6 py-3 bg-[#F4F0E8] border-b-2 border-zinc-300 flex flex-wrap items-center justify-between gap-3'>
+						<div className='shrink-0 px-4 sm:px-6 py-3 bg-[#F4F0E8] border-b border-zinc-300 flex flex-wrap items-center justify-between gap-3'>
 							<div className='flex flex-wrap items-center gap-1.5'>
 								{(
 									[
@@ -670,11 +681,11 @@ export default function LocalCatalogAdmin() {
 										},
 										{
 											val: '9:16',
-											label: `9:16 Reels (${catalog.videos.filter((v) => v.aspectRatio === '9:16').length})`,
+											label: `Reels (${catalog.videos.filter((v) => v.aspectRatio === '9:16').length})`,
 										},
 										{
 											val: '16:9',
-											label: `16:9 YouTube (${catalog.videos.filter((v) => v.aspectRatio === '16:9').length})`,
+											label: `YouTube (${catalog.videos.filter((v) => v.aspectRatio === '16:9').length})`,
 										},
 									] as const
 								).map((tabItem) => (
@@ -682,7 +693,7 @@ export default function LocalCatalogAdmin() {
 										key={tabItem.val}
 										type='button'
 										onClick={() => setRatioFilter(tabItem.val)}
-										className={`px-3 py-1.5 rounded-lg text-xs font-bold border-2 transition-colors cursor-pointer ${
+										className={`px-3.5 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
 											ratioFilter === tabItem.val
 												? 'bg-zinc-950 text-white border-zinc-950 shadow-xs'
 												: 'bg-white border-zinc-300 text-zinc-800 hover:border-zinc-500'
@@ -694,15 +705,15 @@ export default function LocalCatalogAdmin() {
 							</div>
 
 							<div className='flex flex-wrap items-center gap-2.5 flex-1 justify-end'>
-								<span className='hidden xl:inline-flex items-center px-2.5 py-1 rounded-md bg-white border border-zinc-300 text-[11px] font-medium text-zinc-700'>
+								<span className='hidden xl:inline-flex items-center px-2.5 py-1 rounded-md bg-white/80 border border-zinc-300 text-[11px] font-medium text-zinc-600'>
 									{canDragReorder
 										? t({
-												en: 'Drag cards or use arrows to reorder · Click card to edit',
-												id: 'Tarik kartu atau tekan panah untuk urutkan · Klik kartu untuk edit',
+												en: 'Drag any card or use arrows to reorder · Click card to edit',
+												id: 'Tarik kartu atau klik panah untuk urutkan · Klik kartu untuk edit',
 											})
 										: t({
-												en: 'Reset filter/search to All to drag-reorder',
-												id: 'Pilih "Semua" & kosongkan pencarian untuk drag urutan',
+												en: 'Clear search text to drag-reorder cards',
+												id: 'Kosongkan pencarian teks untuk mengurutkan kartu',
 											})}
 								</span>
 								<div className='relative w-full sm:w-64'>
@@ -711,7 +722,7 @@ export default function LocalCatalogAdmin() {
 										value={search}
 										onChange={(e) => setSearch(e.target.value)}
 										placeholder={t({ en: 'Search title or category...', id: 'Cari judul atau kategori...' })}
-										className='w-full px-3 py-1.5 pr-8 rounded-lg bg-white border-2 border-zinc-300 text-xs font-medium text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900'
+										className='w-full px-3 py-1.5 pr-8 rounded-lg bg-white border border-zinc-300 text-xs font-medium text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900'
 									/>
 									{search && (
 										<button
@@ -728,9 +739,9 @@ export default function LocalCatalogAdmin() {
 						</div>
 
 						{/* Visual Card Grid on Stone Canvas */}
-						<div className='flex-1 overflow-y-auto p-4 sm:p-6'>
+						<div className='flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6'>
 							{visibleItems.length === 0 ? (
-								<div className='max-w-md mx-auto my-12 p-6 rounded-xl bg-white border-2 border-zinc-300 text-center space-y-2'>
+								<div className='max-w-md mx-auto my-12 p-6 rounded-xl bg-white border border-zinc-300 text-center space-y-2'>
 									<p className='text-sm font-bold text-zinc-800'>
 										{t({
 											en: 'No videos match your filter or search.',
@@ -750,9 +761,13 @@ export default function LocalCatalogAdmin() {
 								</div>
 							) : (
 								<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4'>
-									{visibleItems.map(({ video, index }) => {
+									{visibleItems.map(({ video, index }, visiblePos) => {
 										const isBeingEdited = editingIdx === index;
+										const isDraggingThis = dragIdx === index;
 										const isDropTarget = dropTargetIdx === index && dragIdx !== index;
+										const prevVisible = visiblePos > 0 ? visibleItems[visiblePos - 1] : null;
+										const nextVisible =
+											visiblePos < visibleItems.length - 1 ? visibleItems[visiblePos + 1] : null;
 										const cat = categoryById.get(video.category);
 										const cardTitle = video.title[lang] || video.title.en || video.title.id || video.id;
 										const cardSummary = video.styleTagline[lang] || video.styleTagline.en || video.styleTagline.id;
@@ -768,7 +783,9 @@ export default function LocalCatalogAdmin() {
 												draggable={canDragReorder}
 												onDragStart={(e) => handleDragStart(index, e)}
 												onDragOver={(e) => {
+													if (!canDragReorder) return;
 													e.preventDefault();
+													e.dataTransfer.dropEffect = 'move';
 													if (dropTargetIdx !== index) setDropTargetIdx(index);
 												}}
 												onDragLeave={() => {
@@ -778,73 +795,82 @@ export default function LocalCatalogAdmin() {
 												onDragEnd={() => {
 													setDragIdx(null);
 													setDropTargetIdx(null);
+													window.setTimeout(() => {
+														didDragRef.current = false;
+													}, 0);
 												}}
-												onClick={() => openEditorFor(index, false)}
-												className={`group rounded-xl bg-white border-2 transition-all cursor-pointer overflow-hidden flex flex-col ${
-													isDropTarget
-														? 'ring-4 ring-amber-400 border-amber-500 scale-[0.98]'
-														: isBeingEdited
-															? 'ring-4 ring-amber-400/50 border-zinc-950 shadow-lg'
-															: 'border-zinc-300 hover:border-zinc-900 shadow-sm hover:shadow-lg'
+												onClick={() => {
+													if (didDragRef.current) return;
+													openEditorFor(index, false);
+												}}
+												className={`group rounded-xl bg-white border transition-all overflow-hidden flex flex-col select-none ${
+													canDragReorder ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
+												} ${
+													isDraggingThis
+														? 'opacity-45 scale-[0.98] border-zinc-400'
+														: isDropTarget
+															? 'ring-2 ring-amber-400 border-amber-500 scale-[0.98] shadow-md'
+															: isBeingEdited
+																? 'ring-2 ring-amber-400 border-zinc-950 shadow-md'
+																: 'border-zinc-300 hover:border-zinc-900 shadow-xs hover:shadow-md'
 												}`}
 											>
-												{/* Distinct Dark Media Frame */}
-												<div className='relative aspect-video bg-zinc-950 border-b-2 border-zinc-200 overflow-hidden'>
-													<img
-														src={video.thumbnailPath}
-														alt={cardTitle}
-														className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-300'
-													/>
-													<div className='pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-black/70 to-transparent' />
-													<div className='pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/70 to-transparent' />
+												{/* Clean Visual Media Thumbnail */}
+												<div className='relative aspect-video bg-zinc-950 overflow-hidden flex items-center justify-center'>
+													{video.aspectRatio === '9:16' ? (
+														<div className='h-full aspect-[9/16] overflow-hidden border-x border-white/15 bg-black'>
+															<img
+																src={video.thumbnailPath}
+																alt={cardTitle}
+																draggable={false}
+																className='w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 pointer-events-none'
+															/>
+														</div>
+													) : (
+														<img
+															src={video.thumbnailPath}
+															alt={cardTitle}
+															draggable={false}
+															className='w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 pointer-events-none'
+														/>
+													)}
+													<div className='pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-black/55 to-transparent' />
+													<div className='pointer-events-none absolute inset-x-0 bottom-0 h-9 bg-gradient-to-t from-black/60 to-transparent' />
 
 													<div className='absolute top-2 left-2 flex items-center gap-1'>
-														<span className='px-2 py-0.5 rounded-md bg-zinc-950/95 text-[#FFD426] border border-[#FFD426]/60 font-mono text-[11px] font-extrabold shadow-xs'>
+														<span className='px-2 py-0.5 rounded-md bg-zinc-950/90 text-[#FFD426] font-mono text-[11px] font-extrabold'>
 															#{String(index + 1).padStart(2, '0')}
 														</span>
 														{canDragReorder && (
 															<span
-																className='px-1.5 py-0.5 rounded-md bg-zinc-900/85 text-zinc-300 font-mono text-[10px] font-bold border border-white/15'
-																title={t({ en: 'Drag to reorder', id: 'Tarik untuk ubah urutan' })}
+																className='px-1.5 py-0.5 rounded-md bg-zinc-950/75 text-zinc-200 font-mono text-[10px] font-bold'
+																title={t({ en: 'Drag anywhere on card to reorder', id: 'Tarik di bagian mana saja untuk urutkan' })}
 															>
 																⋮⋮
 															</span>
 														)}
 													</div>
 
-													<div className='absolute top-2 right-2 flex items-center gap-1'>
-														<span
-															className={`px-2 py-0.5 rounded-md font-mono text-[10px] font-extrabold text-white shadow-xs ${
-																video.aspectRatio === '9:16' ? 'bg-indigo-600' : 'bg-teal-600'
-															}`}
-														>
-															{video.aspectRatio}
-														</span>
-														<span className='px-1.5 py-0.5 rounded-md bg-zinc-950/90 text-white border border-white/25 font-mono text-[10px] font-bold'>
-															{video.language}
-														</span>
-													</div>
-
-													<span className='absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-zinc-950/90 text-white border border-white/20 font-mono text-[10px] font-bold'>
+													<span className='absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-zinc-950/85 text-white font-mono text-[10px] font-bold'>
 														{video.durationLabel}
 													</span>
 												</div>
 
-												{/* Crisp White Card Body */}
-												<div className='p-3.5 flex-1 flex flex-col justify-between gap-2.5 bg-white'>
+												{/* Scannable Card Body */}
+												<div className='p-3.5 flex-1 flex flex-col justify-between gap-2 bg-white'>
 													<div className='space-y-1.5'>
 														<div className='flex items-center justify-between gap-2'>
-															<span className='inline-flex items-center gap-1.5 text-[11px] font-bold text-zinc-600 truncate'>
+															<span className='inline-flex items-center gap-1.5 text-[11px] font-bold text-zinc-700 min-w-0'>
 																<span
-																	className='size-2 rounded-full shrink-0 border border-zinc-900/40'
+																	className='size-2 rounded-full shrink-0 border border-zinc-900/30'
 																	style={{ backgroundColor: cat?.dotColor ?? '#F59E0B' }}
 																/>
 																<span className='truncate'>
 																	{cat?.label[lang] || cat?.label.en || video.category}
 																</span>
 															</span>
-															<span className='shrink-0 px-2 py-0.5 rounded bg-amber-100 border border-amber-300 text-[10px] font-extrabold uppercase tracking-wide text-amber-950'>
-																{projectLabel}
+															<span className='shrink-0 px-1.5 py-0.5 rounded bg-zinc-100 border border-zinc-200 font-mono text-[10px] font-bold text-zinc-700'>
+																{video.aspectRatio === '9:16' ? 'Reels' : 'YT'} · {video.language}
 															</span>
 														</div>
 
@@ -858,45 +884,42 @@ export default function LocalCatalogAdmin() {
 													</div>
 												</div>
 
-												{/* Tinted Action Footer */}
+												{/* Clean Action Footer (No Delete Button Outside) */}
 												<div
-													className='px-3 py-2.5 bg-zinc-100 border-t border-zinc-200 flex items-center justify-between gap-1.5'
+													className='px-3 py-2 bg-[#F7F4ED] border-t border-zinc-200 flex items-center justify-between gap-2'
 													onClick={(e) => e.stopPropagation()}
 												>
 													<div className='flex items-center gap-1'>
 														<button
 															type='button'
-															disabled={index === 0}
-															onClick={() => reorderVideos(index, index - 1)}
-															className='px-2 py-1 rounded-md bg-white hover:bg-zinc-200 border border-zinc-300 text-zinc-900 text-xs font-extrabold cursor-pointer disabled:opacity-35'
+															disabled={!canDragReorder || !prevVisible}
+															onClick={() => prevVisible && reorderVideos(index, prevVisible.index)}
+															className='px-2 py-1 rounded-md bg-white hover:bg-zinc-200 border border-zinc-300 text-zinc-900 text-xs font-extrabold cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed'
 															title={t({ en: 'Move earlier', id: 'Geser ke kiri/atas' })}
 														>
 															←
 														</button>
 														<button
 															type='button'
-															disabled={index === catalog.videos.length - 1}
-															onClick={() => reorderVideos(index, index + 1)}
-															className='px-2 py-1 rounded-md bg-white hover:bg-zinc-200 border border-zinc-300 text-zinc-900 text-xs font-extrabold cursor-pointer disabled:opacity-35'
+															disabled={!canDragReorder || !nextVisible}
+															onClick={() => nextVisible && reorderVideos(index, nextVisible.index)}
+															className='px-2 py-1 rounded-md bg-white hover:bg-zinc-200 border border-zinc-300 text-zinc-900 text-xs font-extrabold cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed'
 															title={t({ en: 'Move later', id: 'Geser ke kanan/bawah' })}
 														>
 															→
 														</button>
 													</div>
-													<div className='flex items-center gap-1.5'>
+
+													<div className='flex items-center gap-2 min-w-0'>
+														<span className='hidden sm:inline-block truncate max-w-[110px] text-[10px] font-bold uppercase tracking-wide text-zinc-500'>
+															{projectLabel}
+														</span>
 														<button
 															type='button'
 															onClick={() => openEditorFor(index, false)}
-															className='px-3 py-1 rounded-md bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold cursor-pointer'
+															className='shrink-0 px-3 py-1 rounded-md bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold cursor-pointer'
 														>
 															{t({ en: 'Edit', id: 'Edit' })}
-														</button>
-														<button
-															type='button'
-															onClick={() => handleDeleteVideo(index)}
-															className='px-2.5 py-1 rounded-md bg-white hover:bg-red-50 text-red-700 border border-red-300 text-xs font-bold cursor-pointer'
-														>
-															{t({ en: 'Delete', id: 'Hapus' })}
 														</button>
 													</div>
 												</div>
@@ -935,28 +958,36 @@ export default function LocalCatalogAdmin() {
 								<button
 									type='button'
 									onClick={() => setEditingIdx(null)}
-									className='shrink-0 px-3.5 py-1.5 rounded-lg bg-[#FFD426] hover:bg-[#F5C518] text-zinc-950 text-xs font-extrabold cursor-pointer'
+									aria-label={t({ en: 'Close editor', id: 'Tutup editor' })}
+									className='shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold cursor-pointer transition-colors'
 								>
-									{t({ en: 'Done', id: 'Selesai' })}
+									<span aria-hidden='true'>✕</span>
+									{t({ en: 'Close', id: 'Tutup' })}
 								</button>
 							</div>
 
-							<div className='flex-1 overflow-y-auto p-4 sm:p-5 space-y-4'>
+							<div className='flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-4'>
 								{/* Section 1: Thumbnail & Video Source */}
-								<section className='rounded-xl bg-white border-2 border-zinc-300 overflow-hidden shadow-xs'>
-									<div className='px-4 py-2.5 bg-zinc-100 border-b border-zinc-200 flex items-center justify-between gap-2'>
+								<section className='rounded-xl bg-white border border-zinc-300 overflow-hidden shadow-xs'>
+									<div className='px-4 py-2.5 bg-[#F7F4ED] border-b border-zinc-200 flex items-center justify-between gap-2'>
 										<span className='text-xs font-extrabold uppercase tracking-wider text-zinc-800'>
 											{t({ en: '1. Thumbnail & Video Source', id: '1. Thumbnail & Sumber Video' })}
 										</span>
-										<span className='text-[11px] font-mono text-zinc-500'>{activeVideo.aspectRatio}</span>
+										<span className='text-[11px] font-mono font-bold text-zinc-600'>
+											{activeVideo.aspectRatio === '9:16' ? 'Reels' : 'YouTube'}
+										</span>
 									</div>
 									<div className='p-4 space-y-4'>
 										<div className='flex items-center gap-4'>
-											<div className='w-28 h-24 rounded-lg border-2 border-zinc-300 bg-zinc-950 overflow-hidden shrink-0 flex items-center justify-center'>
+											<div className='w-32 aspect-video rounded-lg border border-zinc-300 bg-zinc-950 overflow-hidden shrink-0 flex items-center justify-center'>
 												<img
 													src={activeVideo.thumbnailPath}
 													alt=''
-													className='w-full h-full object-contain'
+													className={
+														activeVideo.aspectRatio === '9:16'
+															? 'h-full aspect-[9/16] object-cover border-x border-white/15'
+															: 'w-full h-full object-cover'
+													}
 												/>
 											</div>
 											<div className='flex-1 min-w-0 space-y-2'>
@@ -1005,7 +1036,7 @@ export default function LocalCatalogAdmin() {
 															}`}
 															title={thumbPath}
 														>
-															<img src={thumbPath} alt='' className='w-full h-full object-cover' />
+															<img src={thumbPath} alt='' className='w-full h-full object-contain' />
 														</button>
 													);
 												})}
@@ -1043,8 +1074,8 @@ export default function LocalCatalogAdmin() {
 								</section>
 
 								{/* Section 2: Format, Language & Labels */}
-								<section className='rounded-xl bg-white border-2 border-zinc-300 overflow-hidden shadow-xs'>
-									<div className='px-4 py-2.5 bg-zinc-100 border-b border-zinc-200'>
+								<section className='rounded-xl bg-white border border-zinc-300 overflow-hidden shadow-xs'>
+									<div className='px-4 py-2.5 bg-[#F7F4ED] border-b border-zinc-200'>
 										<span className='text-xs font-extrabold uppercase tracking-wider text-zinc-800'>
 											{t({ en: '2. Format, Language & Labels', id: '2. Format, Bahasa & Label' })}
 										</span>
@@ -1063,13 +1094,13 @@ export default function LocalCatalogAdmin() {
 															onClick={() =>
 																updateActiveVideo((v) => ({ ...v, aspectRatio: ratio }))
 															}
-															className={`py-2 rounded-lg text-xs font-extrabold border-2 cursor-pointer transition-colors ${
+															className={`py-2 rounded-lg text-xs font-extrabold border cursor-pointer transition-colors ${
 																activeVideo.aspectRatio === ratio
 																	? 'bg-zinc-950 text-white border-zinc-950'
 																	: 'bg-zinc-50 text-zinc-800 border-zinc-300 hover:border-zinc-500'
 															}`}
 														>
-															{ratio === '9:16' ? '9:16 Reels' : '16:9 YouTube'}
+															{ratio === '9:16' ? 'Reels' : 'YouTube'}
 														</button>
 													))}
 												</div>
@@ -1087,7 +1118,7 @@ export default function LocalCatalogAdmin() {
 															onClick={() =>
 																updateActiveVideo((v) => ({ ...v, language: spokenLang }))
 															}
-															className={`py-2 rounded-lg text-xs font-extrabold border-2 cursor-pointer transition-colors ${
+															className={`py-2 rounded-lg text-xs font-extrabold border cursor-pointer transition-colors ${
 																activeVideo.language === spokenLang
 																	? 'bg-zinc-950 text-white border-zinc-950'
 																	: 'bg-zinc-50 text-zinc-800 border-zinc-300 hover:border-zinc-500'
@@ -1114,7 +1145,7 @@ export default function LocalCatalogAdmin() {
 															onClick={() =>
 																updateActiveVideo((v) => ({ ...v, category: cat.id }))
 															}
-															className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border-2 cursor-pointer transition-colors ${
+															className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer transition-colors ${
 																active
 																	? 'bg-zinc-950 text-white border-zinc-950'
 																	: 'bg-zinc-50 text-zinc-800 border-zinc-300 hover:border-zinc-500'
@@ -1148,7 +1179,7 @@ export default function LocalCatalogAdmin() {
 																	projectBadge: { ...preset.badge },
 																}))
 															}
-															className={`px-3 py-1.5 rounded-lg text-xs font-bold border-2 cursor-pointer transition-colors ${
+															className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer transition-colors ${
 																active
 																	? 'bg-[#FFD426] text-zinc-950 border-zinc-950'
 																	: 'bg-zinc-50 text-zinc-800 border-zinc-300 hover:border-zinc-500'
@@ -1164,8 +1195,8 @@ export default function LocalCatalogAdmin() {
 								</section>
 
 								{/* Section 3: Website Card Copy (1 Language at a Time) */}
-								<section className='rounded-xl bg-white border-2 border-zinc-300 overflow-hidden shadow-xs'>
-									<div className='px-4 py-2.5 bg-zinc-100 border-b border-zinc-200 flex flex-wrap items-center justify-between gap-2'>
+								<section className='rounded-xl bg-white border border-zinc-300 overflow-hidden shadow-xs'>
+									<div className='px-4 py-2.5 bg-[#F7F4ED] border-b border-zinc-200 flex flex-wrap items-center justify-between gap-2'>
 										<span className='text-xs font-extrabold uppercase tracking-wider text-zinc-800'>
 											{t({ en: '3. Website Card Copy', id: '3. Teks di Kartu Website' })}
 										</span>
@@ -1291,8 +1322,8 @@ export default function LocalCatalogAdmin() {
 								</section>
 
 								{/* Section 4: Collapsed Optional Modal & Technical Details */}
-								<details className='rounded-xl border-2 border-zinc-300 bg-white overflow-hidden shadow-xs'>
-									<summary className='px-4 py-3 bg-zinc-100 text-xs font-extrabold uppercase tracking-wider text-zinc-800 cursor-pointer select-none'>
+								<details className='rounded-xl border border-zinc-300 bg-white overflow-hidden shadow-xs'>
+									<summary className='px-4 py-3 bg-[#F7F4ED] text-xs font-extrabold uppercase tracking-wider text-zinc-800 cursor-pointer select-none'>
 										{t({
 											en: '4. Modal & Technical Details (Optional)',
 											id: '4. Detail Lengkap Modal & Teknis (Opsional)',

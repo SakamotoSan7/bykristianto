@@ -260,10 +260,17 @@ const Hero = () => {
 						/>
 						<div className='relative w-full max-w-sm lg:mt-auto lg:mb-14 xl:mb-10'>
 							<PeekingStarburst
-								className='absolute -top-9 -left-9 w-20 h-20 z-0'
+								className='hidden lg:block absolute -top-9 -left-9 w-20 h-20 z-0'
 								fill='#EFE8D8'
 							/>
-							<SpaghettiLoopRibbon className='hidden xl:block absolute -top-9 -right-6 w-24 h-14 z-20 rotate-6' />
+							<SpaghettiLoopRibbon
+								layer='back'
+								className='hidden xl:block absolute -top-7 -right-6 w-24 h-14 z-0 rotate-6'
+							/>
+							<SpaghettiLoopRibbon
+								layer='front'
+								className='hidden xl:block absolute -top-7 -right-6 w-24 h-14 z-20 rotate-6'
+							/>
 							<HandInkedSparkles
 								className='hidden sm:block absolute -bottom-7 -right-6 w-12 h-10 z-20'
 								fill='#EFE8D8'

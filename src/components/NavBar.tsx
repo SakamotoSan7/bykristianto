@@ -26,7 +26,6 @@ import {
 
 interface DropdownRowItem {
 	href: string;
-	num: string;
 	badge: LocalizedText;
 	tileBg: string;
 	icon: 'film' | 'layers' | 'chess';
@@ -41,20 +40,18 @@ const HORIZONTAL_VIDEO_COUNT = getVideoCountByRatio('16:9');
 const PORTFOLIO_DROPDOWN_ITEMS: DropdownRowItem[] = [
 	{
 		href: '#videos',
-		num: '01',
 		badge: { en: `${VIDEO_WORKS.length} VIDEOS`, id: `${VIDEO_WORKS.length} VIDEO` },
 		tileBg: 'bg-[#FFD426] text-[#050505]',
 		icon: 'film',
 		title: { en: 'Watch All Video Works', id: 'Tonton Semua Karya Video' },
 		subtitle: {
-			en: `${VERTICAL_VIDEO_COUNT} vertical Reels (9:16) & ${HORIZONTAL_VIDEO_COUNT} horizontal Explainers (16:9)`,
-			id: `${VERTICAL_VIDEO_COUNT} Reels vertikal (9:16) & ${HORIZONTAL_VIDEO_COUNT} Explainer horizontal (16:9)`,
+			en: `${VERTICAL_VIDEO_COUNT} Vertical Reels & ${HORIZONTAL_VIDEO_COUNT} Horizontal Explainers`,
+			id: `${VERTICAL_VIDEO_COUNT} Reels Vertikal & ${HORIZONTAL_VIDEO_COUNT} Explainer Horizontal`,
 		},
 		hoverBg: 'hover:bg-[#F6EDD6]',
 	},
 	{
 		href: '#studio-desk',
-		num: '02',
 		badge: { en: 'PROFILE', id: 'PROFIL' },
 		tileBg: 'bg-[#5CE62E] text-[#050505]',
 		icon: 'layers',
@@ -72,8 +69,7 @@ const PORTFOLIO_DROPDOWN_ITEMS: DropdownRowItem[] = [
 
 const CRAFT_LAB_PROCESS_ITEM: DropdownRowItem = {
 	href: '#blueprint',
-	num: '01',
-	badge: { en: 'PRODUCTION PROCESS', id: 'PROSES PRODUKSI' },
+	badge: { en: 'WORKFLOW', id: 'ALUR KERJA' },
 	tileBg: 'bg-[#FFD426] text-[#050505]',
 	icon: 'layers',
 	title: {
@@ -89,8 +85,7 @@ const CRAFT_LAB_PROCESS_ITEM: DropdownRowItem = {
 
 const CRAFT_LAB_INTERACTIVE_ITEM: DropdownRowItem = {
 	href: '#craft-lab',
-	num: '02',
-	badge: { en: 'INTERACTIVE LAB', id: 'LAB INTERAKTIF' },
+	badge: { en: 'INTERACTIVE', id: 'INTERAKTIF' },
 	tileBg: 'bg-[#4D9DE0] text-[#FFFFFF]',
 	icon: 'chess',
 	title: {
@@ -245,9 +240,6 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 				</span>
 
 				<div className='min-w-0'>
-					<span className='block font-mono text-[9.5px] font-black uppercase tracking-wider text-[var(--accent-secondary)] leading-none mb-1'>
-						{item.num} · {t(item.badge)}
-					</span>
 					<p className='font-display font-extrabold text-[13px] text-[var(--ink-primary)] leading-tight'>
 						{t(item.title)}
 					</p>
@@ -257,9 +249,14 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 				</div>
 			</div>
 
-			<span className='size-6 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-card)] group-hover:bg-[var(--accent-highlight)] flex items-center justify-center shrink-0 transition-colors'>
-				<ChevronRightIcon className='size-3.5 text-[#111111]' />
-			</span>
+			<div className='flex items-center gap-2 shrink-0'>
+				<span className='hidden sm:inline-block px-1.5 py-0.5 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-card-subtle)] font-mono text-[9px] font-black uppercase tracking-wider text-[var(--accent-secondary)]'>
+					{t(item.badge)}
+				</span>
+				<span className='size-6 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-card)] group-hover:bg-[var(--accent-highlight)] flex items-center justify-center shrink-0 transition-colors'>
+					<ChevronRightIcon className='size-3.5 text-[#111111]' />
+				</span>
+			</div>
 		</button>
 	);
 
@@ -275,78 +272,81 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 				{/* Clean Craft Lab Quick-Launch Trio */}
 				<div
 					className={`${
-						compact ? 'px-3 pb-3 pt-1' : 'px-3.5 pb-3.5 pt-1'
-					} grid grid-cols-1 sm:grid-cols-3 gap-2`}
+						compact ? 'p-2.5' : 'p-3'
+					} bg-[var(--bg-card-subtle)] border-t border-dashed border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-3 gap-2`}
 				>
 					<button
 						type='button'
 						data-sfx='paper'
 						onClick={() => jumpToCraftTab('compare')}
-						className='group text-left rounded-[var(--radius-control)] border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--accent-highlight)] px-2.5 py-2 flex sm:flex-col items-center sm:items-start gap-2 transition-colors cursor-pointer'
+						className='group text-left rounded-[var(--radius-control)] border-[1.5px] border-[#050505] bg-[var(--bg-card)] hover:bg-[var(--accent-highlight)] shadow-[2px_2px_0_#050505] active:translate-y-[1px] active:shadow-none px-2.5 py-2 flex sm:flex-col items-center sm:items-start gap-2.5 sm:gap-2 transition-all cursor-pointer'
 					>
 						<span
-							className='size-5 rounded-[2px] border border-[#050505] flex items-center justify-center shrink-0'
+							className='size-7 sm:size-6 rounded-[3px] border border-[#050505] flex items-center justify-center shrink-0'
 							style={{ background: 'linear-gradient(90deg, #161B26 50%, #3886C0 50%)' }}
 							aria-hidden='true'
 						>
-							<LayersIcon className='size-3 text-white' />
+							<LayersIcon className='size-3.5 text-white' />
 						</span>
 						<div className='min-w-0 flex-1 sm:w-full'>
-							<p className='font-display font-bold text-[11px] text-[#111111] leading-tight'>
+							<p className='font-display font-extrabold text-[11.5px] text-[var(--ink-primary)] leading-tight'>
 								{t({ en: 'Before / After', id: 'Before / After' })}
 							</p>
-							<p className='font-mono text-[9.5px] font-bold text-[var(--ink-muted)] group-hover:text-[#111111] leading-tight mt-0.5'>
+							<p className='font-mono text-[9.5px] font-bold text-[var(--ink-muted)] leading-tight mt-0.5'>
 								{t({ en: '3 Studio Demos', id: '3 Demo Studio' })}
 							</p>
 						</div>
+						<ChevronRightIcon className='sm:hidden size-3.5 text-[var(--ink-muted)] shrink-0' />
 					</button>
 
 					<button
 						type='button'
 						data-sfx='chess-tab'
 						onClick={() => jumpToCraftTab('chess')}
-						className='group text-left rounded-[var(--radius-control)] border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[#5CE62E] px-2.5 py-2 flex sm:flex-col items-center sm:items-start gap-2 transition-colors cursor-pointer'
+						className='group text-left rounded-[var(--radius-control)] border-[1.5px] border-[#050505] bg-[var(--bg-card)] hover:bg-[var(--accent-highlight)] shadow-[2px_2px_0_#050505] active:translate-y-[1px] active:shadow-none px-2.5 py-2 flex sm:flex-col items-center sm:items-start gap-2.5 sm:gap-2 transition-all cursor-pointer'
 					>
 						<span
-							className='size-5 rounded-[2px] border border-[#050505] flex items-center justify-center shrink-0'
+							className='size-7 sm:size-6 rounded-[3px] border border-[#050505] flex items-center justify-center shrink-0'
 							style={{
 								backgroundImage:
 									'conic-gradient(#39754F 90deg, #F6EDD6 90deg 180deg, #39754F 180deg 270deg, #F6EDD6 270deg)',
 							}}
 							aria-hidden='true'
 						>
-							<ChessIcon className='size-3 text-[#050505] drop-shadow-[0_0_2px_#FCF0D3]' />
+							<ChessIcon className='size-3.5 text-[#050505] drop-shadow-[0_0_2px_#FCF0D3]' />
 						</span>
 						<div className='min-w-0 flex-1 sm:w-full'>
-							<p className='font-display font-bold text-[11px] text-[#111111] leading-tight'>
+							<p className='font-display font-extrabold text-[11.5px] text-[var(--ink-primary)] leading-tight'>
 								{t({ en: 'Chess vs Kris', id: 'Catur vs Kris' })}
 							</p>
-							<p className='font-mono text-[9.5px] font-bold text-[#1D3E2B] group-hover:text-[#050505] leading-tight mt-0.5'>
+							<p className='font-mono text-[9.5px] font-bold text-[var(--ink-muted)] leading-tight mt-0.5'>
 								1000–1900 Elo
 							</p>
 						</div>
+						<ChevronRightIcon className='sm:hidden size-3.5 text-[var(--ink-muted)] shrink-0' />
 					</button>
 
 					<button
 						type='button'
 						data-sfx='sfx-tab'
 						onClick={() => jumpToCraftTab('sfx')}
-						className='group text-left rounded-[var(--radius-control)] border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--accent-primary)] hover:text-white px-2.5 py-2 flex sm:flex-col items-center sm:items-start gap-2 transition-colors cursor-pointer'
+						className='group text-left rounded-[var(--radius-control)] border-[1.5px] border-[#050505] bg-[var(--bg-card)] hover:bg-[var(--accent-highlight)] shadow-[2px_2px_0_#050505] active:translate-y-[1px] active:shadow-none px-2.5 py-2 flex sm:flex-col items-center sm:items-start gap-2.5 sm:gap-2 transition-all cursor-pointer'
 					>
 						<span
-							className='size-5 rounded-[2px] border border-[#050505] bg-[#FD6141] group-hover:bg-[#FCF0D3] flex items-center justify-center shrink-0 transition-colors'
+							className='size-7 sm:size-6 rounded-[3px] border border-[#050505] bg-[#FD6141] flex items-center justify-center shrink-0'
 							aria-hidden='true'
 						>
-							<AudioIcon className='size-3 text-[#050505]' />
+							<AudioIcon className='size-3.5 text-[#050505]' />
 						</span>
 						<div className='min-w-0 flex-1 sm:w-full'>
-							<p className='font-display font-bold text-[11px] text-[#111111] group-hover:text-white leading-tight'>
+							<p className='font-display font-extrabold text-[11.5px] text-[var(--ink-primary)] leading-tight'>
 								{t({ en: 'Meme SFX', id: 'Meme SFX' })}
 							</p>
-							<p className='font-mono text-[9.5px] font-bold text-[var(--ink-muted)] group-hover:text-white leading-tight mt-0.5'>
+							<p className='font-mono text-[9.5px] font-bold text-[var(--ink-muted)] leading-tight mt-0.5'>
 								{t({ en: '8-Pad Memory', id: 'Memori 8 Pad' })}
 							</p>
 						</div>
+						<ChevronRightIcon className='sm:hidden size-3.5 text-[var(--ink-muted)] shrink-0' />
 					</button>
 				</div>
 			</div>
@@ -428,36 +428,10 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 									{isOpen && (
 										<div
 											className={`absolute left-0 top-full pt-2 max-w-[calc(100vw-2rem)] z-50 ${
-												isPortfolio ? 'w-[360px]' : 'w-[408px]'
+												isPortfolio ? 'w-[400px]' : 'w-[416px]'
 											}`}
 										>
 											<div className='ds-editorial-surface rounded-[var(--radius-card)] shadow-[var(--shadow-window)] overflow-hidden'>
-												<div className='flex items-center justify-between gap-2 px-3.5 py-2 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
-													<span className='font-mono text-[10px] font-black text-[var(--ink-muted)] uppercase tracking-wider truncate'>
-														{isPortfolio
-															? t({
-																	en: 'PORTFOLIO · VIDEOS & PROFILE',
-																	id: 'PORTOFOLIO · VIDEO & PROFIL',
-																})
-															: t({
-																	en: 'CRAFT LAB · PROCESS & MINI GAMES',
-																	id: 'LAB KREATIF · PROSES & MINI GAME',
-																})}
-													</span>
-													<button
-														type='button'
-														data-sfx='close'
-														aria-label={
-															isPortfolio
-																? t({ en: 'Close portfolio menu', id: 'Tutup menu portofolio' })
-																: t({ en: 'Close craft lab menu', id: 'Tutup menu lab kreatif' })
-														}
-														onClick={() => setOpenMenu(null)}
-														className='size-5 rounded-[var(--radius-control)] bg-[var(--bg-card)] border border-[var(--border-subtle)] inline-flex items-center justify-center text-[var(--ink-primary)] hover:bg-[var(--accent-highlight)] cursor-pointer shrink-0'
-													>
-														<CloseIcon className='size-3' />
-													</button>
-												</div>
 												<div className='bg-[var(--bg-card)] divide-y divide-[var(--border-subtle)]'>
 													{isPortfolio
 														? renderPortfolioDropdownItems(false)
@@ -543,19 +517,10 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 					data-sfx-gain='0.66'
 					className='lg:hidden mt-2 mx-auto w-full max-w-7xl ds-editorial-surface shadow-[var(--shadow-window)] rounded-[var(--radius-card)] overflow-hidden'
 				>
-					<div className='flex items-center justify-between px-4 py-2.5 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
-						<span className='font-mono text-xs font-black tracking-wider text-[var(--ink-muted)]'>
+					<div className='flex items-center justify-between px-4 py-2 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
+						<span className='font-mono text-[11px] font-black tracking-wider text-[var(--ink-muted)]'>
 							MENU
 						</span>
-						<button
-							type='button'
-							data-sfx='close'
-							onClick={() => setMobileOpen(false)}
-							aria-label={t({ en: 'Close mobile menu', id: 'Tutup menu mobile' })}
-							className='size-6 rounded-[var(--radius-control)] bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--ink-primary)] inline-flex items-center justify-center cursor-pointer shrink-0'
-						>
-							<CloseIcon className='size-3.5' />
-						</button>
 					</div>
 					<nav
 						className='p-3.5 sm:p-4 bg-[var(--bg-card-subtle)] flex flex-col gap-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain'
@@ -579,19 +544,31 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 								return (
 									<div
 										key={item.href}
-										className='shrink-0 rounded-[var(--radius-control)] border border-[var(--border-color)] bg-[var(--bg-card)] overflow-hidden transition-colors'
+										className={`shrink-0 rounded-[var(--radius-control)] overflow-hidden transition-[border-color,box-shadow,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+											isExpanded
+												? 'border-[1.5px] border-[#050505] bg-[var(--bg-card)] shadow-[3px_3px_0_#050505]'
+												: 'border border-[var(--border-color)] bg-[var(--bg-card)] shadow-none'
+										}`}
 									>
 										<button
 											type='button'
 											data-sfx='nav'
 											aria-expanded={isExpanded}
 											onClick={toggleAccordion}
-											className='w-full flex items-center justify-between gap-2 px-3 py-2.5 font-display font-extrabold text-sm text-[var(--ink-primary)] hover:text-[var(--accent-primary)] transition-colors cursor-pointer'
+											className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 font-display font-extrabold text-sm border-b transition-[background-color,color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none cursor-pointer ${
+												isExpanded
+													? 'bg-[#141312] text-[#FCF0D3] border-[#050505]'
+													: 'bg-transparent text-[var(--ink-primary)] border-transparent hover:text-[var(--accent-primary)]'
+											}`}
 										>
-											<span className='inline-flex items-center gap-2'>
-												<span>{t(item.label)}</span>
-											</span>
-											<span className='inline-flex items-center gap-1.5 font-mono text-[10px] font-black px-2 py-0.5 rounded-[var(--radius-control)] bg-[var(--accent-highlight)] text-[#111111] border border-[var(--border-color)] whitespace-nowrap shrink-0'>
+											<span>{t(item.label)}</span>
+											<span
+												className={`inline-flex items-center gap-1.5 font-mono text-[10px] font-black px-2 py-0.5 rounded-[var(--radius-control)] whitespace-nowrap shrink-0 border transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+													isExpanded
+														? 'bg-[var(--accent-highlight)] text-[#111111] border-[#FCF0D3]/30'
+														: 'bg-[var(--accent-highlight)] text-[#111111] border-[var(--border-color)]'
+												}`}
+											>
 												{isPortfolio ? (
 													<FilmIcon className='size-3 shrink-0' />
 												) : (
@@ -602,30 +579,34 @@ const NavBar = ({ onSelectCraftTab }: NavBarProps = {}) => {
 														? t({ en: `${VIDEO_WORKS.length} VIDEOS`, id: `${VIDEO_WORKS.length} VIDEO` })
 														: t({ en: '3 MODES', id: '3 MODE' })}
 												</span>
-												<span aria-hidden='true'>{isExpanded ? '▴' : '▾'}</span>
+												<span
+													aria-hidden='true'
+													className={`inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+														isExpanded ? 'rotate-180' : ''
+													}`}
+												>
+													▾
+												</span>
 											</span>
 										</button>
 
-										{isExpanded && (
-											<div className='border-t border-[var(--border-subtle)] bg-[var(--bg-card)] divide-y divide-[var(--border-subtle)]'>
-												<div className='px-3 py-2 bg-[var(--bg-card-subtle)] flex items-center justify-between'>
-													<span className='font-mono text-[10px] font-black text-[var(--ink-muted)] uppercase'>
-														{isPortfolio
-															? t({
-																	en: 'PORTFOLIO · VIDEOS & PROFILE',
-																	id: 'PORTOFOLIO · VIDEO & PROFIL',
-																})
-															: t({
-																	en: 'CRAFT LAB · PROCESS & MINI GAMES',
-																	id: 'LAB KREATIF · PROSES & MINI GAME',
-																})}
-													</span>
+										<div
+											aria-hidden={!isExpanded}
+											inert={!isExpanded}
+											className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+												isExpanded
+													? 'grid-rows-[1fr] opacity-100'
+													: 'grid-rows-[0fr] opacity-0 pointer-events-none'
+											}`}
+										>
+											<div className='min-h-0 overflow-hidden'>
+												<div className='bg-[var(--bg-card)] divide-y divide-[var(--border-subtle)]'>
+													{isPortfolio
+														? renderPortfolioDropdownItems(true)
+														: renderCraftLabDropdownItems(true)}
 												</div>
-												{isPortfolio
-													? renderPortfolioDropdownItems(true)
-													: renderCraftLabDropdownItems(true)}
 											</div>
-										)}
+										</div>
 									</div>
 								);
 							}

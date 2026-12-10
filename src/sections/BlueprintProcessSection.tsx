@@ -420,10 +420,7 @@ const BlueprintProcessSection = ({
 								STEP {item.step}
 							</div>
 
-							<div className='space-y-2.5'>
-								<p className='font-mono text-[10px] font-black uppercase tracking-wider text-[var(--accent-secondary)] select-none'>
-									{t(item.tag)}
-								</p>
+							<div className='space-y-2'>
 								<h3 className='font-display font-extrabold text-lg text-[var(--ink-primary)] leading-snug'>
 									{t(item.title)}
 								</h3>
@@ -431,6 +428,10 @@ const BlueprintProcessSection = ({
 									{t(item.desc)}
 								</p>
 							</div>
+
+							<span className='self-start px-2 py-0.5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-card-subtle)] font-mono text-[9.5px] font-black uppercase tracking-wider text-[var(--accent-secondary)] select-none'>
+								{t(item.tag)}
+							</span>
 						</article>
 					))}
 				</div>
@@ -450,7 +451,7 @@ const BlueprintProcessSection = ({
 						className='hidden sm:block absolute top-4 right-14 w-14 h-12 -rotate-12 z-20'
 					/>
 					<PeekingStarburst
-						className='hidden sm:block absolute top-8 -left-8 w-24 h-24 z-0'
+						className='hidden lg:block absolute top-8 -left-8 w-24 h-24 z-0'
 						fill='#E0AC3C'
 					/>
 					<HandInkedSparkles

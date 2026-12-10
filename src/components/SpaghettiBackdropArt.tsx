@@ -313,19 +313,33 @@ const KeyframeTrack: FC<{
 
 const PencilCutout: FC<{
 	className?: string;
-}> = ({ className = 'w-24 h-8' }) => (
+	direction?: 'left' | 'right';
+}> = ({ className = 'w-24 h-8', direction = 'left' }) => (
 	<svg
 		viewBox='0 0 122 38'
 		fill='none'
 		className={`pointer-events-none select-none ${className}`}
 		aria-hidden='true'
 	>
-		<polygon points='12,13 94,13 114,22 94,31 12,31' fill='#141312' />
-		<rect x='8' y='9' width='14' height='18' rx='3' fill='#D65A3E' stroke='#141312' strokeWidth='2.2' />
-		<rect x='22' y='9' width='68' height='18' fill='#E5AF32' stroke='#141312' strokeWidth='2.2' />
-		<polygon points='90,9 110,18 90,27' fill='#EFE8D8' stroke='#141312' strokeWidth='2.2' strokeLinejoin='round' />
-		<polygon points='102,14.5 110,18 102,21.5' fill='#141312' />
-		<rect x='8' y='9' width='102' height='18' fill='url(#ds-crayon-chalk)' />
+		{direction === 'left' ? (
+			<>
+				<polygon points='16,22 36,13 118,13 118,31 36,31' fill='#141312' />
+				<rect x='100' y='9' width='14' height='18' rx='3' fill='#D65A3E' stroke='#141312' strokeWidth='2.2' />
+				<rect x='32' y='9' width='68' height='18' fill='#E5AF32' stroke='#141312' strokeWidth='2.2' />
+				<polygon points='32,9 12,18 32,27' fill='#EFE8D8' stroke='#141312' strokeWidth='2.2' strokeLinejoin='round' />
+				<polygon points='20,14.5 12,18 20,21.5' fill='#141312' />
+				<rect x='12' y='9' width='102' height='18' fill='url(#ds-crayon-chalk)' />
+			</>
+		) : (
+			<>
+				<polygon points='12,13 94,13 114,22 94,31 12,31' fill='#141312' />
+				<rect x='8' y='9' width='14' height='18' rx='3' fill='#D65A3E' stroke='#141312' strokeWidth='2.2' />
+				<rect x='22' y='9' width='68' height='18' fill='#E5AF32' stroke='#141312' strokeWidth='2.2' />
+				<polygon points='90,9 110,18 90,27' fill='#EFE8D8' stroke='#141312' strokeWidth='2.2' strokeLinejoin='round' />
+				<polygon points='102,14.5 110,18 102,21.5' fill='#141312' />
+				<rect x='8' y='9' width='102' height='18' fill='url(#ds-crayon-chalk)' />
+			</>
+		)}
 	</svg>
 );
 
@@ -387,7 +401,7 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 				/>
 				<KeyframeTrack
 					stroke={ghostInk}
-					className='hidden min-[1400px]:block absolute bottom-6 left-[55%] w-28 h-8 opacity-85'
+					className='hidden min-[1400px]:block absolute bottom-6 right-8 w-28 h-8 opacity-85'
 				/>
 				<CrayonZigzag
 					stroke={isDark ? 'rgba(229, 175, 50, 0.34)' : 'rgba(201, 74, 52, 0.30)'}
@@ -546,9 +560,6 @@ export const SpaghettiBackdropArt: FC<{ section: BackdropSectionKey }> = memo(({
 						strokeDasharray='5 5'
 						strokeLinecap='round'
 					/>
-					<line x1='30' y1='26' x2='76' y2='26' stroke={coral} strokeWidth='2' />
-					<circle cx='30' cy='26' r='3.5' fill={mustard} stroke='#141312' strokeWidth='1.8' />
-					<circle cx='76' cy='26' r='3.5' fill={mustard} stroke='#141312' strokeWidth='1.8' />
 					<rect x='11' y='65' width='10' height='10' fill={pastelCard} stroke='#141312' strokeWidth='2' />
 					<rect x='185' y='17' width='10' height='10' fill={pastelCard} stroke='#141312' strokeWidth='2' />
 				</svg>

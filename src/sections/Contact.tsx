@@ -421,22 +421,23 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 					})}
 				/>
 
-				<div className='mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'>
-					{/* Left: Editorial Project Brief Sheet */}
-					<div className='lg:col-span-7 relative'>
-						<MarginCallout
-							onDarkMat={isDark}
-							direction='down-right'
-							label={t({
-								en: 'Fill brief → instant WA or email!',
-								id: 'Isi brief → kirim WA atau email!',
-							})}
-							className='hidden sm:inline-flex mb-2 ml-4'
-						/>
-						<PostageStampProp
-							className='hidden sm:block absolute top-1 right-4 w-12 h-12 rotate-6 z-20'
-						/>
-					<div className='overflow-hidden ds-handcraft-frame-mustard'>
+				<div className='mt-12 sm:mt-10'>
+					<MarginCallout
+						onDarkMat={isDark}
+						direction='down-right'
+						label={t({
+							en: 'Fill brief → instant WA or email!',
+							id: 'Isi brief → kirim WA atau email!',
+						})}
+						className='hidden sm:inline-flex mb-2 ml-4'
+					/>
+					<div className='grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'>
+						{/* Left: Editorial Project Brief Sheet */}
+						<div className='lg:col-span-7 relative'>
+							<PostageStampProp
+								className='hidden sm:block absolute -top-6 right-4 w-12 h-12 rotate-6 z-20'
+							/>
+							<div className='overflow-hidden ds-handcraft-frame-mustard'>
 						<div className='ds-handcraft-inner-paper overflow-hidden'>
 						<div className='flex items-center justify-between gap-2 px-5 py-2.5 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
 							<div className='flex items-center gap-2 min-w-0 flex-1'>
@@ -764,6 +765,7 @@ const Contact = ({ preselectedSelection = null }: ContactProps) => {
 							</div>
 						</div>
 					</div>
+				</div>
 				</div>
 			</div>
 		</section>

@@ -504,11 +504,13 @@ export const MarginCallout: FC<{
 	const textCls = onDarkMat
 		? 'text-[#F2E9D4] drop-shadow-[1px_1px_0_#0A0B0C]'
 		: 'text-[#161718]';
+	const hasExplicitDisplay = /\b(hidden|block|inline-block|flex|inline-flex|grid)\b/.test(className);
+	const displayCls = hasExplicitDisplay ? '' : 'inline-flex';
 
 	if (direction === 'left') {
 		return (
 			<div
-				className={`pointer-events-none select-none inline-flex items-center gap-1.5 ${className}`}
+				className={`pointer-events-none select-none items-center gap-1.5 ${displayCls} ${className}`}
 			>
 				<HandDrawnArrow variant='curved-left' className='w-10 h-7 shrink-0' stroke={ink} />
 				<span className={`ds-hand-note text-[13.5px] sm:text-[14.5px] font-bold leading-tight whitespace-nowrap ${textCls}`}>
@@ -521,7 +523,7 @@ export const MarginCallout: FC<{
 	if (direction === 'right') {
 		return (
 			<div
-				className={`pointer-events-none select-none inline-flex items-center gap-1.5 ${className}`}
+				className={`pointer-events-none select-none items-center gap-1.5 ${displayCls} ${className}`}
 			>
 				<span className={`ds-hand-note text-[13.5px] sm:text-[14.5px] font-bold leading-tight whitespace-nowrap ${textCls}`}>
 					{label}
@@ -534,7 +536,7 @@ export const MarginCallout: FC<{
 	if (direction === 'up-right') {
 		return (
 			<div
-				className={`pointer-events-none select-none inline-flex items-start gap-1.5 ${className}`}
+				className={`pointer-events-none select-none items-start gap-1.5 ${displayCls} ${className}`}
 			>
 				<span className={`ds-hand-note text-[14px] sm:text-[15px] font-bold leading-tight -rotate-2 pt-2.5 ${textCls}`}>
 					{label}
@@ -547,7 +549,7 @@ export const MarginCallout: FC<{
 	if (direction === 'down-right') {
 		return (
 			<div
-				className={`pointer-events-none select-none inline-flex items-end gap-1.5 ${className}`}
+				className={`pointer-events-none select-none items-end gap-1.5 ${displayCls} ${className}`}
 			>
 				<span className={`ds-hand-note text-[14px] sm:text-[15px] font-bold leading-tight -rotate-2 pb-2 ${textCls}`}>
 					{label}
@@ -559,7 +561,7 @@ export const MarginCallout: FC<{
 
 	return (
 		<div
-			className={`pointer-events-none select-none inline-flex items-end gap-1.5 ${className}`}
+			className={`pointer-events-none select-none items-end gap-1.5 ${displayCls} ${className}`}
 		>
 			<HandDrawnArrow variant='down-left' className='w-9 h-8 shrink-0 translate-y-1' stroke={ink} />
 			<span className={`ds-hand-note text-[14px] sm:text-[15px] font-bold leading-tight rotate-1 pb-2 ${textCls}`}>
@@ -574,7 +576,8 @@ export const MarginCallout: FC<{
  */
 export const SpaghettiLoopRibbon: FC<{
 	className?: string;
-}> = ({ className = 'w-28 h-16' }) => (
+	layer?: 'full' | 'back' | 'front';
+}> = ({ className = 'w-28 h-16', layer = 'full' }) => (
 	<svg
 		viewBox='0 0 140 72'
 		fill='none'
@@ -582,24 +585,72 @@ export const SpaghettiLoopRibbon: FC<{
 		className={`pointer-events-none select-none ${className}`}
 		aria-hidden='true'
 	>
-		<path
-			d='M8 52 C26 12, 62 12, 58 38 C54 62, 26 56, 36 34 C48 10, 102 12, 130 42'
-			stroke='#141312'
-			strokeWidth='10'
-			strokeLinecap='round'
-		/>
-		<path
-			d='M8 52 C26 12, 62 12, 58 38 C54 62, 26 56, 36 34 C48 10, 102 12, 130 42'
-			stroke='#E0AC3C'
-			strokeWidth='5.5'
-			strokeLinecap='round'
-		/>
-		<path
-			d='M20 34 C30 22, 44 21, 50 26 M82 22 C96 20, 110 24, 118 32'
-			stroke='#EFE8D8'
-			strokeWidth='1.7'
-			strokeLinecap='round'
-		/>
+		{layer === 'back' ? (
+			<>
+				<path
+					d='M8 52 C19.88 25.6, 39.6 16.62, 50.49 21.05'
+					stroke='#141312'
+					strokeWidth='10'
+					strokeLinecap='round'
+				/>
+				<path
+					d='M8 52 C19.88 25.6, 39.6 16.62, 50.49 21.05'
+					stroke='#E0AC3C'
+					strokeWidth='5.5'
+					strokeLinecap='round'
+				/>
+				<path
+					d='M23.97 29.28 C30.98 23.02, 38.31 20.04, 44.39 19.97'
+					stroke='#EFE8D8'
+					strokeWidth='1.5'
+					strokeLinecap='round'
+				/>
+			</>
+		) : layer === 'front' ? (
+			<>
+				<path
+					d='M50.49 21.05 C56.1 23.33, 59.36 29.16, 58 38 C54 62, 26 56, 36 34 C48 10, 102 12, 130 42'
+					stroke='#141312'
+					strokeWidth='10'
+					strokeLinecap='butt'
+				/>
+				<circle cx='130' cy='42' r='5' fill='#141312' />
+				<path
+					d='M50.49 21.05 C56.1 23.33, 59.36 29.16, 58 38 C54 62, 26 56, 36 34 C48 10, 102 12, 130 42'
+					stroke='#E0AC3C'
+					strokeWidth='5.5'
+					strokeLinecap='butt'
+				/>
+				<circle cx='130' cy='42' r='2.75' fill='#E0AC3C' />
+				<path
+					d='M86 18.87 C96.97 20.85, 108.16 25.12, 117.91 31.72'
+					stroke='#EFE8D8'
+					strokeWidth='1.5'
+					strokeLinecap='round'
+				/>
+			</>
+		) : (
+			<>
+				<path
+					d='M8 52 C26 12, 62 12, 58 38 C54 62, 26 56, 36 34 C48 10, 102 12, 130 42'
+					stroke='#141312'
+					strokeWidth='10'
+					strokeLinecap='round'
+				/>
+				<path
+					d='M8 52 C26 12, 62 12, 58 38 C54 62, 26 56, 36 34 C48 10, 102 12, 130 42'
+					stroke='#E0AC3C'
+					strokeWidth='5.5'
+					strokeLinecap='round'
+				/>
+				<path
+					d='M23.97 29.28 C30.98 23.02, 38.31 20.04, 44.39 19.97 M86 18.87 C96.97 20.85, 108.16 25.12, 117.91 31.72'
+					stroke='#EFE8D8'
+					strokeWidth='1.5'
+					strokeLinecap='round'
+				/>
+			</>
+		)}
 	</svg>
 );
 
@@ -693,9 +744,9 @@ export const HandDrawnScriptDoodle: FC<{
 		<circle cx='54' cy='6' r='3' fill='#E0AC3C' stroke='#141312' strokeWidth='1.8' />
 		<path d='M22 25 L64 23 M23 36 L58 34 M24 47 L66 45' stroke='#141312' strokeWidth='2.4' strokeLinecap='round' />
 		<path d='M24 60 L31 67 L46 53' stroke='#C94A34' strokeWidth='3.2' strokeLinecap='round' strokeLinejoin='round' />
-		<polygon points='76,20 96,42 90,48 70,26' fill='#E0AC3C' stroke='#141312' strokeWidth='2.2' strokeLinejoin='round' />
-		<polygon points='96,42 103,49 90,48' fill='#C94A34' stroke='#141312' strokeWidth='2' strokeLinejoin='round' />
-		<line x1='74' y1='25' x2='90' y2='42' stroke='#141312' strokeWidth='1.4' />
+		<polygon points='97,18 77,40 83,46 103,24' fill='#E0AC3C' stroke='#141312' strokeWidth='2.2' strokeLinejoin='round' />
+		<polygon points='77,40 70,47 83,46' fill='#C94A34' stroke='#141312' strokeWidth='2' strokeLinejoin='round' />
+		<line x1='98' y1='24' x2='82' y2='41' stroke='#141312' strokeWidth='1.4' />
 		<polygon points='9,9 77,5 81,77 13,79' fill='url(#ds-crayon-chalk)' />
 	</svg>
 );
