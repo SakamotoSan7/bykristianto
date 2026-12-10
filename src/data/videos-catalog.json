@@ -159,8 +159,60 @@
       }
     },
     {
-      "id": "multi-agent-team-systems-reel",
+      "id": "automotive-night-vision-reel",
       "badgeNumber": "03",
+      "style": "Commercial Automotive Reel",
+      "styleTagline": {
+        "en": "Beat-synced speed ramps, tracked glass labels & punchy mix",
+        "id": "Speed ramp sinkron ketukan, label tracking & audio bertenaga"
+      },
+      "renderTech": "Motion Tracking · Speed Ramps",
+      "category": "commercial-edu",
+      "language": "EN",
+      "aspectRatio": "9:16",
+      "title": {
+        "en": "Dark Outside, Crystal Clear Inside: Auto Spec Reel",
+        "id": "Gelap di Luar, Jernih di Dalam: Reel Otomotif"
+      },
+      "durationSeconds": 30,
+      "durationLabel": "00:30",
+      "resolution": "1080 × 1920 · 30fps",
+      "fileName": "automotive-night-vision-reel.mp4",
+      "videoUrl": null,
+      "thumbnailPath": "/thumbnails/automotive-night-vision-reel.webp",
+      "subtitlePath": null,
+      "featured": true,
+      "projectBadge": {
+        "en": "Product Reel",
+        "id": "Reel Produk"
+      },
+      "disclaimer": null,
+      "caseStudy": {
+        "hook": {
+          "en": "Opens on aggressive Land Rover grille typography synced to bass hits and rapid specular-flare transitions.",
+          "id": "Dibuka dengan tipografi tajam di kap Land Rover yang tersinkron presisi dengan dentuman bass dan transisi kilau cahaya."
+        },
+        "storyAngle": {
+          "en": "Highlights product craft in 3 clear beats: precision install, privacy exterior, and crystal-clear night vision interior.",
+          "id": "Menonjolkan keunggulan kaca film dalam 3 babak cepat: instalasi presisi, privasi luar, dan visibilitas jernih dari dalam."
+        },
+        "visualCraft": {
+          "en": "Optical flow speed ramps, motion-tracked glass callout labels, high-contrast dark grading, and crisp logo reveal.",
+          "id": "Speed ramp mulus, label callout kaca yang mengikuti gerak kamera, grading kontras tinggi, dan reveal logo bersih."
+        },
+        "audioDesign": {
+          "en": "Trap-percussion beat matching every whip-pan cut plus subtle mechanical swoosh & shutter textures.",
+          "id": "Potongan whip-pan yang mengunci tepat di ketukan musik dengan aksen swoosh mekanis dan rana kamera."
+        },
+        "idealFor": {
+          "en": "Automotive brands, lifestyle products, & 30s performance ads",
+          "id": "Brand otomotif, produk gaya hidup, & iklan vertikal 30 detik"
+        }
+      }
+    },
+    {
+      "id": "multi-agent-team-systems-reel",
+      "badgeNumber": "04",
       "style": "Founder Storytelling Reel",
       "styleTagline": {
         "en": "Animated org-chart node diagrams & workspace UI mockups",
@@ -214,7 +266,7 @@
     },
     {
       "id": "aegean-iris-narrative-drama",
-      "badgeNumber": "04",
+      "badgeNumber": "05",
       "style": "Vertical Micro-Drama",
       "styleTagline": {
         "en": "24fps narrative pacing & layered restaurant sound pressure",
@@ -263,58 +315,6 @@
         "idealFor": {
           "en": "Vertical micro-drama apps, short films, & narrative branded content",
           "id": "Platform micro-drama vertikal, film pendek, & konten merek naratif"
-        }
-      }
-    },
-    {
-      "id": "automotive-night-vision-reel",
-      "badgeNumber": "05",
-      "style": "Commercial Automotive Reel",
-      "styleTagline": {
-        "en": "Beat-synced speed ramps, tracked glass labels & punchy mix",
-        "id": "Speed ramp sinkron ketukan, label tracking & audio bertenaga"
-      },
-      "renderTech": "Motion Tracking · Speed Ramps",
-      "category": "commercial-edu",
-      "language": "EN",
-      "aspectRatio": "9:16",
-      "title": {
-        "en": "Dark Outside, Crystal Clear Inside: Auto Spec Reel",
-        "id": "Gelap di Luar, Jernih di Dalam: Reel Otomotif"
-      },
-      "durationSeconds": 30,
-      "durationLabel": "00:30",
-      "resolution": "1080 × 1920 · 30fps",
-      "fileName": "automotive-night-vision-reel.mp4",
-      "videoUrl": null,
-      "thumbnailPath": "/thumbnails/automotive-night-vision-reel.webp",
-      "subtitlePath": null,
-      "featured": true,
-      "projectBadge": {
-        "en": "Product Reel",
-        "id": "Reel Produk"
-      },
-      "disclaimer": null,
-      "caseStudy": {
-        "hook": {
-          "en": "Opens on aggressive Land Rover grille typography synced to bass hits and rapid specular-flare transitions.",
-          "id": "Dibuka dengan tipografi tajam di kap Land Rover yang tersinkron presisi dengan dentuman bass dan transisi kilau cahaya."
-        },
-        "storyAngle": {
-          "en": "Highlights product craft in 3 clear beats: precision install, privacy exterior, and crystal-clear night vision interior.",
-          "id": "Menonjolkan keunggulan kaca film dalam 3 babak cepat: instalasi presisi, privasi luar, dan visibilitas jernih dari dalam."
-        },
-        "visualCraft": {
-          "en": "Optical flow speed ramps, motion-tracked glass callout labels, high-contrast dark grading, and crisp logo reveal.",
-          "id": "Speed ramp mulus, label callout kaca yang mengikuti gerak kamera, grading kontras tinggi, dan reveal logo bersih."
-        },
-        "audioDesign": {
-          "en": "Trap-percussion beat matching every whip-pan cut plus subtle mechanical swoosh & shutter textures.",
-          "id": "Potongan whip-pan yang mengunci tepat di ketukan musik dengan aksen swoosh mekanis dan rana kamera."
-        },
-        "idealFor": {
-          "en": "Automotive brands, lifestyle products, & 30s performance ads",
-          "id": "Brand otomotif, produk gaya hidup, & iklan vertikal 30 detik"
         }
       }
     },
