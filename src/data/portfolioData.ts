@@ -781,29 +781,18 @@ export interface WebProject {
 	subtitle: LocalizedText;
 	description: LocalizedText;
 	imagePath: string;
+	imageFit?: 'cover' | 'contain';
+	imageBg?: string;
 	customArtwork?: 'portfolio-site' | 'pixora-showcase' | 'igniter-showcase';
 	isCurrentSite?: boolean;
+	statusBadge?: LocalizedText;
+	statusTone?: 'mint' | 'mustard' | 'coral' | 'cobalt' | 'cream';
+	ctaLabel?: LocalizedText;
 	url?: string;
 	tags: string[];
 }
 
 export const WEB_PROJECTS: WebProject[] = [
-	{
-		id: 'igniter',
-		name: 'IGNITER',
-		subtitle: {
-			en: 'Startup Pitching & Collaboration Platform',
-			id: 'Platform Pitching Startup & Kolaborasi',
-		},
-		description: {
-			en: 'Startup pitching platform with Next.js 15, Tailwind CSS, GitHub OAuth, and Sanity CMS curation.',
-			id: 'Platform pitching startup berbasis Next.js 15, Tailwind CSS, login GitHub, dan Sanity CMS.',
-		},
-		imagePath: '/images/me/igniter/igniter-home.webp',
-		customArtwork: 'igniter-showcase',
-		url: 'https://igniter-theta.vercel.app/',
-		tags: ['Next.js 15', 'TypeScript', 'Sanity CMS', 'Tailwind CSS'],
-	},
 	{
 		id: 'kristianto-portfolio',
 		name: 'Kristianto Portfolio',
@@ -822,6 +811,40 @@ export const WEB_PROJECTS: WebProject[] = [
 		tags: ['React 19', 'TypeScript', 'Canvas Physics', 'Web Audio SFX'],
 	},
 	{
+		id: 'igniter',
+		name: 'IGNITER',
+		subtitle: {
+			en: 'Startup Pitching & Collaboration Platform',
+			id: 'Platform Pitching Startup & Kolaborasi',
+		},
+		description: {
+			en: 'Startup pitching platform with Next.js 15, Tailwind CSS, GitHub OAuth, and Sanity CMS curation.',
+			id: 'Platform pitching startup berbasis Next.js 15, Tailwind CSS, login GitHub, dan Sanity CMS.',
+		},
+		imagePath: '/images/me/igniter/igniter-home.webp',
+		customArtwork: 'igniter-showcase',
+		url: 'https://igniter-theta.vercel.app/',
+		tags: ['Next.js 15', 'TypeScript', 'Sanity CMS', 'Tailwind CSS'],
+	},
+	{
+		id: 'objekta',
+		name: 'Objekta',
+		subtitle: {
+			en: 'Modern National News Portal',
+			id: 'Portal Berita Nasional Modern',
+		},
+		description: {
+			en: 'Structured Indonesian newsroom featuring 60-second summaries, balanced fact-and-perspective views, and live market indicators built on Next.js 16 and Supabase.',
+			id: 'Portal berita nasional modern dengan ringkasan Inti 60-Detik, pemisahan fakta dan sudut pandang, serta denyut pasar berbasis Next.js 16 dan Supabase.',
+		},
+		imagePath: '/images/me/objekta/objekta-home.webp',
+		statusBadge: { en: 'IN DEV', id: 'DIKEMBANGKAN' },
+		statusTone: 'cobalt',
+		ctaLabel: { en: 'Preview Live Site', id: 'Lihat Pratinjau' },
+		url: 'https://objekta-web.vercel.app/',
+		tags: ['Next.js 16', 'Supabase', 'Editorial UI'],
+	},
+	{
 		id: 'pixora',
 		name: 'Pixora',
 		subtitle: {
@@ -835,6 +858,26 @@ export const WEB_PROJECTS: WebProject[] = [
 		imagePath: '/images/me/pixora/pixora-home.webp',
 		customArtwork: 'pixora-showcase',
 		tags: ['React Native', 'Expo', 'TypeScript', 'Appwrite'],
+	},
+	{
+		id: 'kristianto-v1',
+		name: 'Portfolio V1',
+		subtitle: {
+			en: 'Previous 3D Isometric Portfolio (Archive)',
+			id: 'Portofolio Lama 3D Isometrik (Arsip)',
+		},
+		description: {
+			en: 'My earlier dark-mode developer portfolio featuring a 3D isometric workspace hero, kept online as a visual milestone before rebuilding into this studio desk site.',
+			id: 'Versi portofolio lama bernuansa gelap dengan ilustrasi ruang kerja 3D isometrik, disimpan sebagai arsip evolusi desain sebelum beralih ke tampilan studio saat ini.',
+		},
+		imagePath: '/images/me/kristianto-v1/kristianto-v1-home.webp',
+		imageFit: 'contain',
+		imageBg: '#000000',
+		statusBadge: { en: 'ARCHIVE V1', id: 'ARSIP V1' },
+		statusTone: 'coral',
+		ctaLabel: { en: 'Open Archive Site', id: 'Buka Arsip V1' },
+		url: 'https://kristianto-dev.vercel.app/',
+		tags: ['React', '3D Hero', 'Archive'],
 	},
 ];
 
