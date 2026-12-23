@@ -12,7 +12,7 @@ import {
 	WEB_TECH_STACK,
 } from '../data/portfolioData';
 
-const WINDOW_BAR_COLORS = ['#FFD426', '#4D9DE0', '#5CE62E'];
+const WINDOW_BAR_COLORS = ['#FFD426', '#4D9DE0', '#C94A34', '#5CE62E', '#FD6141'];
 
 const ShowcaseSection = () => {
 	const { t } = useLanguage();
@@ -44,112 +44,163 @@ const ShowcaseSection = () => {
 					})}
 				/>
 
-				{/* 3 Web Builds framed inside clean editorial browser plates */}
-				<div className='mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7'>
+				{/* 5 Web Builds: 3 featured upright plates + 2 wide horizontal plates on desktop (zero hidden items) */}
+				<div className='mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-7'>
 					{WEB_PROJECTS.map((project, idx) => {
 						const dotHex = WINDOW_BAR_COLORS[idx % WINDOW_BAR_COLORS.length];
+						const isWideRow = idx >= 3;
+						const badgeTone =
+							project.statusTone ?? (project.isCurrentSite ? 'mint' : 'mustard');
+						const badgeText = project.statusBadge
+							? t(project.statusBadge)
+							: project.isCurrentSite
+								? t({ en: 'THIS SITE', id: 'WEB INI' })
+								: project.url
+									? t({ en: 'LIVE', id: 'ONLINE' })
+									: t({ en: 'CASE STUDY', id: 'STUDI KASUS' });
+						const mediaNode = (
+							<div
+								style={project.imageBg ? { backgroundColor: project.imageBg } : undefined}
+								className={`relative w-full overflow-hidden bg-[#121212] ${
+									isWideRow
+										? 'aspect-[19/17] lg:aspect-auto lg:h-full lg:min-h-[250px] border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)]'
+										: 'aspect-[19/17] border-b border-[var(--border-subtle)]'
+								}`}
+							>
+								{project.customArtwork === 'portfolio-site' ? (
+									<PortfolioSiteArtwork className='w-full h-full block scale-[0.94] group-hover:scale-100 origin-center transition-transform duration-300 ease-out' />
+								) : project.customArtwork === 'pixora-showcase' ? (
+									<PixoraShowcaseArtwork className='w-full h-full block' />
+								) : project.customArtwork === 'igniter-showcase' ? (
+									<IgniterShowcaseArtwork className='w-full h-full block' />
+								) : (
+									<img
+										src={project.imagePath}
+										alt={project.name}
+										loading='lazy'
+										decoding='async'
+										className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.03] ${
+											project.imageFit === 'contain'
+												? 'object-contain object-center p-2'
+												: 'object-cover object-top'
+										}`}
+									/>
+								)}
+							</div>
+						);
+						const bodyNode = (
+							<div className='p-5 space-y-2.5'>
+								<h3 className='font-display font-extrabold text-2xl text-[var(--ink-primary)] leading-tight'>
+									{project.name}
+								</h3>
+
+								<p className='text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed'>
+									{t(project.description)}
+								</p>
+
+								<div className='flex flex-wrap gap-1.5 pt-1'>
+									<span className='px-2 py-0.5 rounded-[3px] bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)] font-mono text-[10px] font-black text-[var(--accent-secondary)] uppercase select-none'>
+										{t(project.subtitle)}
+									</span>
+									{project.tags.map((tag) => (
+										<span
+											key={tag}
+											className='px-2 py-0.5 rounded-[3px] bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)] font-mono text-[10px] font-bold text-[var(--ink-muted)] select-none'
+										>
+											{tag}
+										</span>
+									))}
+								</div>
+							</div>
+						);
+						const ctaNode = (
+							<div className='px-5 pb-5 pt-2'>
+								{project.isCurrentSite ? (
+									<a
+										href='#hero'
+										data-sfx='nav'
+										className='ds-btn-secondary w-full py-2.5 px-4 font-display font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5'
+									>
+										<span>
+											{t({
+												en: 'You Are Here · Back to Top ↑',
+												id: 'Sedang Dibuka · Ke Atas ↑',
+											})}
+										</span>
+									</a>
+								) : project.url ? (
+									<a
+										href={project.url}
+										target='_blank'
+										rel='noopener noreferrer'
+										data-sfx='portal'
+										className='ds-btn-primary w-full py-2.5 px-4 font-display font-black text-xs sm:text-sm inline-flex items-center justify-center gap-1.5'
+									>
+										<span>
+											{project.ctaLabel
+												? t(project.ctaLabel)
+												: t({ en: 'Open Live Site', id: 'Buka Live Site' })}
+										</span>
+										<ArrowUpRightIcon className='size-4' />
+									</a>
+								) : (
+									<div className='w-full py-2.5 px-4 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-card-subtle)] text-[var(--ink-muted)] font-mono font-bold text-xs text-center'>
+										{t({
+											en: 'Mobile App Case Study',
+											id: 'Studi Kasus Aplikasi Mobile',
+										})}
+									</div>
+								)}
+							</div>
+						);
+
 						return (
 							<article
 								key={project.id}
-								className='group ds-editorial-surface overflow-hidden flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5'
+								className={`group ds-editorial-surface overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5 ${
+									isWideRow
+										? idx === WEB_PROJECTS.length - 1
+											? 'md:col-span-2 lg:col-span-3'
+											: 'lg:col-span-3'
+										: 'lg:col-span-2'
+								}`}
 							>
-								<div>
-									{/* Minimal Editorial Browser Header */}
-									<div className='flex items-center justify-between gap-2 px-4 py-2.5 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
-										<div className='flex items-center gap-2 min-w-0 flex-1'>
-											<span
-												className='size-2.5 rounded-full border border-[var(--border-color)] inline-block shrink-0'
-												style={{ backgroundColor: dotHex }}
-											/>
-											<span className='font-mono text-[11px] font-black text-[var(--ink-primary)] truncate'>
-												{project.name}
-											</span>
-										</div>
-										<HandCutOctaBadge
-											tone={project.isCurrentSite ? 'mint' : 'mustard'}
-											className='font-mono text-[10px] font-black shrink-0'
-										>
-											{project.isCurrentSite
-												? t({ en: 'THIS SITE', id: 'WEB INI' })
-												: project.url
-													? t({ en: 'LIVE', id: 'ONLINE' })
-													: t({ en: 'CASE STUDY', id: 'STUDI KASUS' })}
-										</HandCutOctaBadge>
-									</div>
-
-									{/* Exact aspect-[19/17] Preview Screenshot or Custom Website Artwork */}
-									<div className='relative aspect-[19/17] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#121212]'>
-										{project.customArtwork === 'portfolio-site' ? (
-											<PortfolioSiteArtwork className='w-full h-full block scale-[0.94] group-hover:scale-100 origin-center transition-transform duration-300 ease-out' />
-										) : project.customArtwork === 'pixora-showcase' ? (
-											<PixoraShowcaseArtwork className='w-full h-full block' />
-										) : project.customArtwork === 'igniter-showcase' ? (
-											<IgniterShowcaseArtwork className='w-full h-full block' />
-										) : (
-											<img
-												src={project.imagePath}
-												alt={project.name}
-												loading='lazy'
-												className='w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]'
-											/>
-										)}
-									</div>
-
-									{/* Body Info */}
-									<div className='p-5 space-y-2.5'>
-										<h3 className='font-display font-extrabold text-2xl text-[var(--ink-primary)] leading-tight'>
+								{/* Minimal Editorial Browser Header */}
+								<div className='shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 bg-[var(--bg-card-subtle)] border-b border-[var(--border-subtle)]'>
+									<div className='flex items-center gap-2 min-w-0 flex-1'>
+										<span
+											className='size-2.5 rounded-full border border-[var(--border-color)] inline-block shrink-0'
+											style={{ backgroundColor: dotHex }}
+										/>
+										<span className='font-mono text-[11px] font-black text-[var(--ink-primary)] truncate'>
 											{project.name}
-										</h3>
+										</span>
+									</div>
+									<HandCutOctaBadge
+										tone={badgeTone}
+										className='font-mono text-[10px] font-black shrink-0'
+									>
+										{badgeText}
+									</HandCutOctaBadge>
+								</div>
 
-										<p className='text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed'>
-											{t(project.description)}
-										</p>
-
-										<div className='flex flex-wrap gap-1.5 pt-1'>
-											<span className='px-2 py-0.5 rounded-[3px] bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)] font-mono text-[10px] font-black text-[var(--accent-secondary)] uppercase select-none'>
-												{t(project.subtitle)}
-											</span>
-											{project.tags.map((tag) => (
-												<span
-													key={tag}
-													className='px-2 py-0.5 rounded-[3px] bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)] font-mono text-[10px] font-bold text-[var(--ink-muted)] select-none'
-												>
-													{tag}
-												</span>
-											))}
+								{isWideRow ? (
+									<div className='flex-1 flex flex-col lg:grid lg:grid-cols-12'>
+										<div className='lg:col-span-6 min-h-0'>{mediaNode}</div>
+										<div className='lg:col-span-6 flex flex-col justify-between'>
+											{bodyNode}
+											{ctaNode}
 										</div>
 									</div>
-								</div>
-
-								<div className='px-5 pb-5 pt-2'>
-									{project.isCurrentSite ? (
-										<a
-											href='#hero'
-											data-sfx='nav'
-											className='ds-btn-secondary w-full py-2.5 px-4 font-display font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5'
-										>
-											<span>{t({ en: 'You Are Here · Back to Top ↑', id: 'Sedang Dibuka · Ke Atas ↑' })}</span>
-										</a>
-									) : project.url ? (
-										<a
-											href={project.url}
-											target='_blank'
-											rel='noopener noreferrer'
-											data-sfx='portal'
-											className='ds-btn-primary w-full py-2.5 px-4 font-display font-black text-xs sm:text-sm inline-flex items-center justify-center gap-1.5'
-										>
-											<span>{t({ en: 'Open Live Site', id: 'Buka Live Site' })}</span>
-											<ArrowUpRightIcon className='size-4' />
-										</a>
-									) : (
-										<div className='w-full py-2.5 px-4 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-card-subtle)] text-[var(--ink-muted)] font-mono font-bold text-xs text-center'>
-											{t({
-												en: 'Mobile App Case Study',
-												id: 'Studi Kasus Aplikasi Mobile',
-											})}
+								) : (
+									<div className='flex-1 flex flex-col justify-between'>
+										<div>
+											{mediaNode}
+											{bodyNode}
 										</div>
-									)}
-								</div>
+										{ctaNode}
+									</div>
+								)}
 							</article>
 						);
 					})}

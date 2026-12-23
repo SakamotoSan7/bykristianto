@@ -23,6 +23,11 @@ import {
 	type VideoRatio,
 	type VideoWork,
 } from '../data/portfolioData';
+import {
+	getReturnPathFromLocation,
+	getVideoSharePath,
+	parseVideoIdFromLocation,
+} from '../utils/videoLinks';
 
 const VideoModal = lazy(() => import('../components/VideoModal'));
 
@@ -49,14 +54,26 @@ const VideoPortfolioSection = ({
 	const { t } = useLanguage();
 	const { soundEnabled, playPreset } = useSound();
 	const { isDark } = useDesignVariant();
-	const [activeFormat, setActiveFormat] = useState<VideoRatio>('9:16');
+	const [activeFormat, setActiveFormat] = useState<VideoRatio>(() => {
+		if (typeof window === 'undefined') return '9:16';
+		const initialId = parseVideoIdFromLocation(window.location.pathname, window.location.search);
+		const matched = initialId ? VIDEO_WORKS.find((v) => v.id === initialId) : null;
+		return matched ? matched.aspectRatio : '9:16';
+	});
 	const [langFilter, setLangFilter] = useState<LangFilter>('ALL');
 	const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('ALL');
 	const [extraRows, setExtraRows] = useState<number>(0);
 	const [viewportWidth, setViewportWidth] = useState<number>(() =>
 		typeof window === 'undefined' ? 1280 : window.innerWidth
 	);
-	const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
+	const [activeVideoId, setActiveVideoId] = useState<string | null>(() => {
+		if (typeof window === 'undefined') return null;
+		const initialId = parseVideoIdFromLocation(window.location.pathname, window.location.search);
+		return initialId && VIDEO_WORKS.some((v) => v.id === initialId) ? initialId : null;
+	});
+	const returnPathRef = useRef<string>(
+		typeof window === 'undefined' ? '/' : getReturnPathFromLocation(window.location.pathname)
+	);
 	const toggleWrapRef = useRef<HTMLDivElement | null>(null);
 	const pendingScrollRef = useRef<
 		| { type: 'more'; scrollY: number }
@@ -71,6 +88,62 @@ const VideoPortfolioSection = ({
 		};
 		window.addEventListener('resize', handleResize);
 		return () => window.removeEventListener('resize', handleResize);
+	}, []);
+
+	// If landed directly on a /v/<slug> or ?video=<slug> deep link, bring #videos into view behind the modal
+	useEffect(() => {
+		if (typeof window === 'undefined') return;
+		const initialId = parseVideoIdFromLocation(window.location.pathname, window.location.search);
+		if (initialId && VIDEO_WORKS.some((v) => v.id === initialId)) {
+			const videosSection = document.getElementById('videos');
+			if (videosSection) {
+				window.requestAnimationFrame(() => {
+					videosSection.scrollIntoView({ behavior: 'auto', block: 'start' });
+				});
+			}
+		}
+
+		const handlePopState = () => {
+			const nextId = parseVideoIdFromLocation(window.location.pathname, window.location.search);
+			const matched = nextId ? VIDEO_WORKS.find((v) => v.id === nextId) : null;
+			if (matched) {
+				setActiveFormat(matched.aspectRatio);
+				setLangFilter('ALL');
+				setCategoryFilter('ALL');
+				setExtraRows(0);
+				setActiveVideoId(matched.id);
+			} else {
+				setActiveVideoId(null);
+			}
+		};
+		window.addEventListener('popstate', handlePopState);
+		return () => window.removeEventListener('popstate', handlePopState);
+	}, []);
+
+	const openVideoById = useCallback((videoId: string) => {
+		if (typeof window !== 'undefined') {
+			const currentIsVideoRoute = /^(?:\/id)?\/v\//.test(window.location.pathname);
+			if (!currentIsVideoRoute) {
+				returnPathRef.current = getReturnPathFromLocation(window.location.pathname);
+			}
+			const nextUrl = getVideoSharePath(videoId);
+			if (window.location.pathname !== nextUrl) {
+				window.history.replaceState(null, '', nextUrl);
+			}
+		}
+		setActiveVideoId(videoId);
+	}, []);
+
+	const closeActiveVideo = useCallback(() => {
+		setActiveVideoId(null);
+		if (typeof window !== 'undefined') {
+			const isVideoUrl =
+				/^(?:\/id)?\/v\//.test(window.location.pathname) ||
+				new URLSearchParams(window.location.search).has('video');
+			if (isVideoUrl) {
+				window.history.replaceState(null, '', returnPathRef.current || '/');
+			}
+		}
 	}, []);
 
 	const formatVideos = useMemo(() => {
@@ -150,14 +223,14 @@ const VideoPortfolioSection = ({
 	const activeVideo = activeIndex >= 0 ? filteredVideos[activeIndex] : null;
 
 	const handlePrev = useCallback(() => {
-		if (activeIndex > 0) setActiveVideoId(filteredVideos[activeIndex - 1].id);
-	}, [activeIndex, filteredVideos]);
+		if (activeIndex > 0) openVideoById(filteredVideos[activeIndex - 1].id);
+	}, [activeIndex, filteredVideos, openVideoById]);
 
 	const handleNext = useCallback(() => {
 		if (activeIndex >= 0 && activeIndex < filteredVideos.length - 1) {
-			setActiveVideoId(filteredVideos[activeIndex + 1].id);
+			openVideoById(filteredVideos[activeIndex + 1].id);
 		}
-	}, [activeIndex, filteredVideos]);
+	}, [activeIndex, filteredVideos, openVideoById]);
 
 	const categoryDotMap = useMemo(() => {
 		const map: Record<string, string> = {};
@@ -434,14 +507,14 @@ const VideoPortfolioSection = ({
 								<article
 									key={video.id}
 									data-sfx='cassette'
-									onClick={() => setActiveVideoId(video.id)}
+									onClick={() => openVideoById(video.id)}
 									role='button'
 									tabIndex={0}
 									onKeyDown={(e) => {
 										if (e.key === 'Enter' || e.key === ' ') {
 											e.preventDefault();
 											if (soundEnabled) playPreset('cassette');
-											setActiveVideoId(video.id);
+											openVideoById(video.id);
 										}
 									}}
 									className='ds-editorial-surface overflow-hidden hover:-translate-y-1 flex flex-col cursor-pointer group transition-transform'
@@ -591,13 +664,13 @@ const VideoPortfolioSection = ({
 				<Suspense fallback={null}>
 					<VideoModal
 						video={activeVideo}
-						onClose={() => setActiveVideoId(null)}
+						onClose={closeActiveVideo}
 						onPrev={handlePrev}
 						onNext={handleNext}
 						hasPrev={activeIndex > 0}
 						hasNext={activeIndex >= 0 && activeIndex < filteredVideos.length - 1}
 						onRequestSimilarStyle={(styleLabel) => {
-							setActiveVideoId(null);
+							closeActiveVideo();
 							// Wait two animation frames so VideoModal unmounts and releases scroll lock cleanly before smooth-scrolling
 							window.requestAnimationFrame(() => {
 								window.requestAnimationFrame(() => {

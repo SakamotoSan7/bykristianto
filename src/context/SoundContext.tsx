@@ -67,11 +67,12 @@ const resolveHoverChessPiece = (target: HTMLElement): ChessPieceCode | null => {
 };
 
 const BGM_AUDIO_SRC = '/audio/studio-bgm.mp3';
-const BGM_SUBTLE_VOLUME = 0.18;
-const BGM_LOW_VOLUME = 0.06;
-const BGM_FOCUS_ATTENUATED_VOLUME = 0.055;
-const BGM_FOCUS_LOW_VOLUME = 0.032;
-const SFX_LOW_GAIN_SCALE = 0.36;
+const BGM_SUBTLE_VOLUME = 0.13;
+const BGM_LOW_VOLUME = 0.042;
+const BGM_FOCUS_ATTENUATED_VOLUME = 0.04;
+const BGM_FOCUS_LOW_VOLUME = 0.022;
+const SFX_FULL_GAIN_SCALE = 0.78;
+const SFX_LOW_GAIN_SCALE = 0.28;
 
 const NEXT_AUDIO_LEVEL: Record<AudioLevel, AudioLevel> = {
 	full: 'low',
@@ -99,7 +100,8 @@ const parseSavedAudioLevel = (storageKey: string): AudioLevel => {
 	return 'full';
 };
 
-const getSfxGainForLevel = (level: SfxLevel): number => (level === 'low' ? SFX_LOW_GAIN_SCALE : 1);
+const getSfxGainForLevel = (level: SfxLevel): number =>
+	level === 'low' ? SFX_LOW_GAIN_SCALE : SFX_FULL_GAIN_SCALE;
 
 const getBgmTargetVolume = (level: BgmLevel, focusAttenuated: boolean): number => {
 	if (level === 'off') return 0;
@@ -132,7 +134,7 @@ const UI_SFX_FILES: Record<UiSfxCategory, string> = {
 const UI_SFX_SUBTLE_GAIN: Record<UiSfxCategory, number> = {
 	cta: 0.34,
 	toggle: 0.3,
-	media: 0.32,
+	media: 0.2,
 	social: 0.3,
 };
 
@@ -1144,7 +1146,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 			setSfxLevelState(next);
 			applySfxTargetGain(next, 0.06);
 			const ctx = getOrUnlockAudioContext();
-			const gainScale = next === 'low' ? SFX_LOW_GAIN_SCALE : next === 'off' ? 0.45 : 1;
+			const gainScale = next === 'low' ? SFX_LOW_GAIN_SCALE : next === 'off' ? 0.35 : SFX_FULL_GAIN_SCALE;
 			runWithContext(ctx, true, (activeCtx) => {
 				playUiSample(activeCtx, 'toggle', gainScale, SFX_LEVEL_PITCH[next], true);
 			});

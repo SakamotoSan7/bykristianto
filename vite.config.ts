@@ -122,13 +122,14 @@ function localVideoStreamerPlugin(): Plugin {
  * so bilingual canonical URLs resolve directly without changing the browser path.
  */
 function localizedRoutePlugin(): Plugin {
+	const videoRouteRe = /^(?:\/id)?\/v\/([^/?#]+)\/?$/;
 	return {
 		name: 'localized-id-route',
 		configureServer(server) {
 			server.middlewares.use((req, _res, next) => {
 				const rawUrl = req.url ?? '';
 				const [pathname, query] = rawUrl.split('?');
-				if (pathname === '/id' || pathname === '/id/') {
+				if (pathname === '/id' || pathname === '/id/' || videoRouteRe.test(pathname)) {
 					req.url = '/' + (query ? `?${query}` : '');
 				}
 				next();
@@ -138,8 +139,21 @@ function localizedRoutePlugin(): Plugin {
 			server.middlewares.use((req, _res, next) => {
 				const rawUrl = req.url ?? '';
 				const [pathname, query] = rawUrl.split('?');
+				const suffix = query ? `?${query}` : '';
 				if (pathname === '/id' || pathname === '/id/') {
-					req.url = '/id/index.html' + (query ? `?${query}` : '');
+					req.url = '/id/index.html' + suffix;
+					next();
+					return;
+				}
+				const videoMatch = videoRouteRe.exec(pathname);
+				if (videoMatch?.[1]) {
+					const slug = path.basename(decodeURIComponent(videoMatch[1]));
+					const staticPage = path.resolve(process.cwd(), 'dist', 'v', slug, 'index.html');
+					if (fs.existsSync(staticPage)) {
+						req.url = `/v/${slug}/index.html` + suffix;
+					} else {
+						req.url = (pathname.startsWith('/id/') ? '/id/index.html' : '/index.html') + suffix;
+					}
 				}
 				next();
 			});
@@ -225,13 +239,96 @@ function localCatalogAdminPlugin(): Plugin {
 						path.resolve(process.cwd(), 'public', 'thumbnails'),
 						['.webp', '.png', '.jpg']
 					).map((f) => `/thumbnails/${f}`);
+					const btsImages = listFiles(
+						path.resolve(process.cwd(), 'public', 'images', 'bts'),
+						['.webp', '.png', '.jpg', '.jpeg']
+					).map((f) => `/images/bts/${f}`);
 					res.statusCode = 200;
 					res.end(
 						JSON.stringify({
 							videos: Array.from(new Set([...readyVideos, ...webVideos])).sort(),
 							thumbnails: thumbs,
+							btsImages,
 						})
 					);
+					return;
+				}
+
+				if (rawUrl === '/__studio-api/upload-bts' && req.method === 'POST') {
+					const chunks: Buffer[] = [];
+					let totalBytes = 0;
+					const MAX_JSON_BYTES = Math.round(7.5 * 1024 * 1024);
+					const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+					req.on('data', (chunk: Buffer) => {
+						totalBytes += chunk.length;
+						if (totalBytes <= MAX_JSON_BYTES) chunks.push(chunk);
+					});
+					req.on('end', () => {
+						if (totalBytes > MAX_JSON_BYTES) {
+							res.statusCode = 413;
+							res.end(JSON.stringify({ error: 'Upload payload too large (max 5 MB image)' }));
+							return;
+						}
+						try {
+							const parsed = JSON.parse(Buffer.concat(chunks).toString('utf8')) as {
+								fileName?: string;
+								dataUrl?: string;
+							};
+							const dataUrl = typeof parsed.dataUrl === 'string' ? parsed.dataUrl.trim() : '';
+							const match = /^data:image\/(webp|png|jpeg|jpg);base64,([A-Za-z0-9+/=\s]+)$/.exec(dataUrl);
+							if (!match) {
+								res.statusCode = 400;
+								res.end(JSON.stringify({ error: 'Only PNG, JPG, or WebP images are supported' }));
+								return;
+							}
+							const mimeSub = match[1].toLowerCase();
+							const ext = mimeSub === 'jpeg' || mimeSub === 'jpg' ? '.jpg' : `.${mimeSub}`;
+							const imgBuf = Buffer.from(match[2].replace(/\s+/g, ''), 'base64');
+							if (imgBuf.length === 0 || imgBuf.length > MAX_IMAGE_BYTES) {
+								res.statusCode = 400;
+								res.end(JSON.stringify({ error: 'Image file must be between 1 byte and 5 MB' }));
+								return;
+							}
+							const rawName = path.basename(typeof parsed.fileName === 'string' ? parsed.fileName : 'bts-shot');
+							const rawStem = rawName.replace(/\.[^.]+$/, '');
+							const safeStem =
+								rawStem
+									.toLowerCase()
+									.replace(/[^a-z0-9]+/g, '-')
+									.replace(/^-+|-+$/g, '')
+									.slice(0, 60) || `bts-${Date.now().toString(36)}`;
+
+							const btsDir = path.resolve(process.cwd(), 'public', 'images', 'bts');
+							fs.mkdirSync(btsDir, { recursive: true });
+							let candidateName = `${safeStem}${ext}`;
+							let suffix = 2;
+							while (fs.existsSync(path.join(btsDir, candidateName))) {
+								candidateName = `${safeStem}-${suffix}${ext}`;
+								suffix++;
+							}
+							const finalPath = path.resolve(btsDir, candidateName);
+							if (!finalPath.startsWith(btsDir + path.sep)) {
+								res.statusCode = 400;
+								res.end(JSON.stringify({ error: 'Invalid filename path' }));
+								return;
+							}
+							const tmpPath = `${finalPath}.tmp`;
+							fs.writeFileSync(tmpPath, imgBuf);
+							fs.renameSync(tmpPath, finalPath);
+							res.statusCode = 200;
+							res.end(
+								JSON.stringify({
+									ok: true,
+									fileName: candidateName,
+									path: `/images/bts/${candidateName}`,
+									bytes: imgBuf.length,
+								})
+							);
+						} catch (err) {
+							res.statusCode = 400;
+							res.end(JSON.stringify({ error: String(err) }));
+						}
+					});
 					return;
 				}
 
