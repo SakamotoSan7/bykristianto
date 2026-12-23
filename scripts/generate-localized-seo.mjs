@@ -6,7 +6,117 @@ const enHtmlPath = path.join(distDir, 'index.html');
 const idDir = path.join(distDir, 'id');
 const idHtmlPath = path.join(idDir, 'index.html');
 const catalogPath = path.resolve(process.cwd(), 'src', 'data', 'videos-catalog.json');
-const videoCount = JSON.parse(fs.readFileSync(catalogPath, 'utf8')).videos?.length ?? 24;
+const catalogData = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+const videoItems = Array.isArray(catalogData.videos) ? catalogData.videos : [];
+const videoCount = videoItems.length || 24;
+
+function escapeHtmlAttr(value) {
+	return String(value ?? '')
+		.replace(/&/g, '&amp;')
+		.replace(/"/g, '&quot;')
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;');
+}
+
+function buildVideoShareHtml(baseHtml, video) {
+	const slug = String(video.id ?? '').trim();
+	const rawTitle = video.title?.en || video.title?.id || slug;
+	const rawSummary =
+		video.styleTagline?.en ||
+		video.styleTagline?.id ||
+		'Video editing and motion graphic showcase by Kristianto.';
+	const pageTitle = `${rawTitle} | bykristianto`;
+	const pageDesc = `${video.style || 'Video Work'} (${video.aspectRatio} · ${video.durationLabel}): ${rawSummary}`;
+	const canonicalUrl = `https://bykristianto.my.id/v/${encodeURIComponent(slug)}`;
+	const rawThumb = String(video.thumbnailPath || '/og-preview-v3.jpg');
+	const thumbUrl = rawThumb.startsWith('http')
+		? rawThumb
+		: `https://bykristianto.my.id${rawThumb.startsWith('/') ? '' : '/'}${rawThumb}`;
+
+	const safeTitle = escapeHtmlAttr(pageTitle);
+	const safeDesc = escapeHtmlAttr(pageDesc);
+	const safeUrl = escapeHtmlAttr(canonicalUrl);
+	const safeThumb = escapeHtmlAttr(thumbUrl);
+	const safeAlt = escapeHtmlAttr(`${rawTitle} thumbnail`);
+
+	let out = baseHtml;
+	out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`);
+	out = out.replace(
+		/<meta\s+name="description"\s+content="[^"]*"\s*\/>/i,
+		`<meta name="description" content="${safeDesc}" />`
+	);
+	out = out.replace(
+		/<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/i,
+		`<link rel="canonical" href="${safeUrl}" />`
+	);
+	out = out.replace(/<link\s+rel="alternate"\s+hreflang="[^"]*"\s+href="[^"]*"\s*\/>\s*/gi, '');
+	out = out.replace(
+		/<meta\s+property="og:type"\s+content="[^"]*"\s*\/>/i,
+		'<meta property="og:type" content="video.other" />'
+	);
+	out = out.replace(
+		/<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/i,
+		`<meta property="og:url" content="${safeUrl}" />`
+	);
+	out = out.replace(
+		/<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/i,
+		`<meta property="og:title" content="${safeTitle}" />`
+	);
+	out = out.replace(
+		/<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/i,
+		`<meta property="og:description" content="${safeDesc}" />`
+	);
+	out = out.replace(
+		/<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/i,
+		`<meta property="og:image" content="${safeThumb}" />`
+	);
+	// Let WhatsApp/LinkedIn/Discord read the thumbnail's natural aspect ratio (9:16 vs 16:9)
+	out = out.replace(/<meta\s+property="og:image:width"\s+content="[^"]*"\s*\/>\s*/i, '');
+	out = out.replace(/<meta\s+property="og:image:height"\s+content="[^"]*"\s*\/>\s*/i, '');
+	out = out.replace(
+		/<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/>/i,
+		`<meta property="og:image:alt" content="${safeAlt}" />`
+	);
+	out = out.replace(
+		/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/i,
+		`<meta name="twitter:title" content="${safeTitle}" />`
+	);
+	out = out.replace(
+		/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/i,
+		`<meta name="twitter:description" content="${safeDesc}" />`
+	);
+	out = out.replace(
+		/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/i,
+		`<meta name="twitter:image" content="${safeThumb}" />`
+	);
+
+	const jsonLdObj = {
+		'@context': 'https://schema.org',
+		'@type': 'VideoObject',
+		name: rawTitle,
+		description: pageDesc,
+		thumbnailUrl: thumbUrl,
+		url: canonicalUrl,
+		author: {
+			'@type': 'Person',
+			name: 'Kristianto',
+			url: 'https://bykristianto.my.id/',
+		},
+	};
+	const jsonLdScript = `\t\t<script type="application/ld+json">\n${JSON.stringify(jsonLdObj)}\n\t\t</script>`;
+	out = replaceBetweenMarkers(out, JSONLD_START, JSONLD_END, jsonLdScript, `dist/v/${slug}/index.html`);
+
+	const noscriptHtml = `\t\t<noscript>
+			<main>
+				<h1>${escapeHtmlAttr(rawTitle)}</h1>
+				<p>${safeDesc}</p>
+				<p><a href="https://bykristianto.my.id/">View full portfolio by Kristianto</a></p>
+			</main>
+		</noscript>`;
+	out = replaceBetweenMarkers(out, NOSCRIPT_START, NOSCRIPT_END, noscriptHtml, `dist/v/${slug}/index.html`);
+
+	return out;
+}
 
 const JSONLD_START = '<!-- SEO_JSONLD_START -->';
 const JSONLD_END = '<!-- SEO_JSONLD_END -->';
@@ -378,8 +488,20 @@ function main() {
 	fs.mkdirSync(idDir, { recursive: true });
 	fs.writeFileSync(idHtmlPath, idHtml, 'utf8');
 
+	const videoRootDir = path.join(distDir, 'v');
+	fs.rmSync(videoRootDir, { recursive: true, force: true });
+	let generatedVideoPages = 0;
+	for (const video of videoItems) {
+		const slug = String(video?.id ?? '').trim();
+		if (!slug || !/^[a-z0-9-]+$/i.test(slug)) continue;
+		const outDir = path.join(videoRootDir, slug);
+		fs.mkdirSync(outDir, { recursive: true });
+		fs.writeFileSync(path.join(outDir, 'index.html'), buildVideoShareHtml(enHtml, video), 'utf8');
+		generatedVideoPages++;
+	}
+
 	console.log(
-		`[SEO] Validated dist/index.html (${enJsonLd['@graph']?.length ?? 0} schema nodes) and generated dist/id/index.html (${idJsonLd['@graph']?.length ?? 0} schema nodes).`
+		`[SEO] Validated dist/index.html (${enJsonLd['@graph']?.length ?? 0} schema nodes), generated dist/id/index.html (${idJsonLd['@graph']?.length ?? 0} schema nodes), and ${generatedVideoPages} video share pages (/v/<slug>).`
 	);
 }
 

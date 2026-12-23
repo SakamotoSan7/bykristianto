@@ -361,7 +361,7 @@ function PremiereWorkspaceLayer({ isAfter }: { isAfter: boolean }) {
 
 	return (
 		<div className={`w-full h-full flex flex-col select-none ${isAfter ? 'bg-[#111722]' : 'bg-[#1C2028]'}`}>
-			{/* Top Adobe Premiere Pro Workspace Menu & Mode Tabs */}
+			{/* Top DaVinci Resolve Studio 21 Color Workspace Bar */}
 			<div
 				className={`h-6 sm:h-7 shrink-0 px-2 sm:px-2.5 border-b-2 border-[#050505] flex items-center justify-between gap-2 font-mono text-[8.5px] sm:text-[10px] ${
 					isAfter ? 'bg-[#192438] text-[#FCF0D3]' : 'bg-[#252A34] text-white/55'
@@ -373,11 +373,11 @@ function PremiereWorkspaceLayer({ isAfter }: { isAfter: boolean }) {
 							isAfter ? 'bg-[#2C6FB8] text-white' : 'bg-[#394150] text-white/75'
 						}`}
 					>
-						Pr
+						DR
 					</span>
-					<span className='hidden lg:inline opacity-45'>Learning</span>
-					<span className='hidden md:inline opacity-55'>Assembly</span>
-					<span className='hidden sm:inline opacity-65'>Editing</span>
+					<span className='hidden lg:inline opacity-45'>Media</span>
+					<span className='hidden md:inline opacity-55'>Cut</span>
+					<span className='hidden sm:inline opacity-65'>Edit</span>
 					<span
 						className={`px-1.5 py-0.5 rounded-[2px] font-black leading-none ${
 							isAfter ? 'bg-[#3886C0] text-white border border-[#050505]' : 'bg-white/10 text-white/60'
@@ -385,8 +385,8 @@ function PremiereWorkspaceLayer({ isAfter }: { isAfter: boolean }) {
 					>
 						Color
 					</span>
-					<span className='hidden md:inline opacity-55'>Effects</span>
-					<span className='hidden lg:inline opacity-45'>Audio</span>
+					<span className='hidden md:inline opacity-55'>Fusion</span>
+					<span className='hidden lg:inline opacity-45'>Fairlight</span>
 				</div>
 
 				<div className='flex items-center gap-1.5 shrink-0'>
@@ -418,7 +418,7 @@ function PremiereWorkspaceLayer({ isAfter }: { isAfter: boolean }) {
 				>
 					<div className='h-5 px-2 border-b border-[#050505] bg-[#161E2B] flex items-center justify-between font-mono text-[8px]'>
 						<span className={`font-black ${isAfter ? 'text-[#74B9FF]' : 'text-white/55'}`}>
-							Lumetri Scopes
+							Resolve Scopes
 						</span>
 						<span className='text-[7px] text-white/45'>≡</span>
 					</div>
@@ -432,40 +432,28 @@ function PremiereWorkspaceLayer({ isAfter }: { isAfter: boolean }) {
 					{/* Panel Tab Bar */}
 					<div className='h-5 px-2 border-b border-[#050505] bg-[#161E2B] flex items-center justify-between font-mono text-[8px]'>
 						<span className={`font-black truncate ${isAfter ? 'text-[#FCF0D3]' : 'text-white/55'}`}>
-							Program: SEQ_IZAKAYA
+							BILAL PRODUCTIONS · A74V9969
 						</span>
 						<span className='px-1 py-0.5 rounded-[2px] bg-[#090D14] text-[7px] font-bold text-[#74B9FF]'>
-							{isAfter ? 'LUT ON' : 'RAW LOG'}
+							{isAfter ? 'REC.709' : 'S-LOG3'}
 						</span>
 					</div>
 
-					{/* Video Frame Container */}
+					{/* Real Before/After DaVinci Resolve Frame (Sony S-Log3 RAW vs Rec.709 Commercial) */}
 					<div className='relative flex-1 min-h-0 bg-[#05070B] p-1 sm:p-1.5 flex items-center justify-center overflow-hidden'>
-						<div className='relative w-full h-full rounded-[2px] border border-[#050505] overflow-hidden bg-[#0E131D]'>
+						<div className='relative w-full h-full rounded-[2px] border border-[#050505] overflow-hidden bg-[#0E131D] flex items-center justify-center'>
 							<img
-								src='/images/studio-diff-clip.webp'
-								alt='Tokyo Omoide Yokocho Izakaya cinema frame inside Premiere Program Monitor'
+								src={isAfter ? '/images/bts/bilal-rec709-after.webp' : '/images/bts/bilal-slog3-before.webp'}
+								alt={
+									isAfter
+										? 'Bilal Productions Sony A7 IV ikura cream pour graded to Rec.709 in DaVinci Resolve Studio 21'
+										: 'Bilal Productions Sony A7 IV ikura cream pour ungraded S-Log3 RAW frame'
+								}
 								loading='lazy'
 								decoding='async'
 								draggable={false}
-								className={`w-full h-full object-cover object-center ${isAfter ? 'scale-[1.03]' : 'scale-100'}`}
-								style={{
-									filter: isAfter
-										? 'contrast(1.18) saturate(1.38) sepia(0.18) brightness(1.04)'
-										: 'brightness(1.07) contrast(0.75) saturate(0.26)',
-								}}
+								className='w-full h-full object-contain bg-[#090D14]'
 							/>
-
-							{/* Subtle Cinema Shadow Vignette on Graded Frame */}
-							{isAfter && (
-								<div
-									className='pointer-events-none absolute inset-0'
-									style={{
-										background:
-											'radial-gradient(circle at 48% 46%, transparent 45%, rgba(6, 11, 20, 0.56) 100%)',
-									}}
-								/>
-							)}
 
 							{/* Safe Action Margins / Frame Markers */}
 							{isAfter && (
@@ -478,17 +466,17 @@ function PremiereWorkspaceLayer({ isAfter }: { isAfter: boolean }) {
 								</>
 							)}
 
-							{/* Subtle Bottom Tag Only (Clean View of Frame) */}
+							{/* Subtle Real-Footage Badge */}
 							{isAfter ? (
 								<div className='pointer-events-none absolute bottom-1.5 right-1.5 rounded-[2px] border border-[#050505] bg-[#FCF0D3]/95 px-1.5 py-0.5 shadow-[2px_2px_0_#050505]'>
 									<p className='font-mono text-[6.5px] sm:text-[7.5px] font-black text-[#050505] leading-none'>
-										OMOIDE YOKOCHO · TUNGSTEN LUT
+										BILAL PRODUCTIONS · REC.709
 									</p>
 								</div>
 							) : (
 								<div className='pointer-events-none absolute bottom-1.5 left-1.5 rounded-[2px] border border-white/25 bg-[#050505]/75 px-1.5 py-0.5'>
-									<p className='font-mono text-[6.5px] sm:text-[7.5px] text-white/70 leading-none'>
-										[Flat S-Log3 · Zero LUT]
+									<p className='font-mono text-[6.5px] sm:text-[7.5px] text-white/75 leading-none'>
+										[Sony S-Log3 RAW<span className='hidden sm:inline'> · 10-bit 4:2:2</span>]
 									</p>
 								</div>
 							)}
@@ -542,7 +530,7 @@ function PremiereWorkspaceLayer({ isAfter }: { isAfter: boolean }) {
 				>
 					<div className='flex items-center justify-between font-mono text-[8px] border-b border-white/10 pb-1'>
 						<span className={`font-black ${isAfter ? 'text-[#FCF0D3]' : 'text-white/50'}`}>
-							Lumetri Color
+							Color Primaries
 						</span>
 						<span
 							className={`px-1 py-0.5 rounded-[2px] text-[6.5px] font-black ${
@@ -558,7 +546,7 @@ function PremiereWorkspaceLayer({ isAfter }: { isAfter: boolean }) {
 						<div className='flex items-center justify-between font-mono text-[7px] font-black text-[#74B9FF]'>
 							<span>▼ Basic Correction</span>
 							<span className='text-white/45 truncate max-w-[95px]'>
-								{isAfter ? 'Cinema_Tungsten.cube' : 'Input LUT: None'}
+								{isAfter ? 'SLOG3_Rec709.cube' : 'Input LUT: None'}
 							</span>
 						</div>
 						<div className='space-y-1'>
@@ -680,12 +668,14 @@ function PremiereWorkspaceLayer({ isAfter }: { isAfter: boolean }) {
 				}`}
 			>
 				{/* Sequence Bar */}
-				<div className='h-5 px-2 border-b border-[#050505] bg-[#161E2B] flex items-center justify-between font-mono text-[7.5px] sm:text-[8.5px]'>
-					<span className={`font-black ${isAfter ? 'text-[#FCF0D3]' : 'text-white/50'}`}>
-						{isAfter ? 'SEQ_IZAKAYA_FINAL' : 'RAW_CAMERA_DUMP'}
+				<div className='h-5 px-2 border-b border-[#050505] bg-[#161E2B] grid grid-cols-2 sm:grid-cols-3 items-center gap-1 font-mono text-[7.5px] sm:text-[8.5px]'>
+					<span className={`font-black truncate ${isAfter ? 'text-[#FCF0D3]' : 'text-white/50'}`}>
+						{isAfter ? 'BILAL_PRODUCTIONS · REC.709' : 'RAW_SLOG3_CLIP'}
 					</span>
-					<span className='hidden sm:inline text-[#4D9DE0] font-bold'>PLAYHEAD AT 00:00:14:21</span>
-					<span className={`font-bold ${isAfter ? 'text-[#5CE62E]' : 'text-white/40'}`}>
+					<span className='hidden sm:inline text-center text-[#4D9DE0] font-bold whitespace-nowrap'>
+						PLAYHEAD AT 00:00:14:21
+					</span>
+					<span className={`text-right font-bold truncate ${isAfter ? 'text-[#5CE62E]' : 'text-white/40'}`}>
 						{isAfter ? 'V1-V3 · A1-A2' : 'V1 · A1 UNMIXED'}
 					</span>
 				</div>
@@ -714,7 +704,7 @@ function PremiereWorkspaceLayer({ isAfter }: { isAfter: boolean }) {
 									<span className='w-6 text-[7.5px] font-black text-[#FFD426] shrink-0'>V3</span>
 									<div className='flex-1 grid grid-cols-12 gap-1 h-full'>
 										<div className='col-span-10 rounded-[2px] bg-[#C026D3]/85 border border-[#050505] px-1.5 flex items-center text-[6.5px] font-black text-white truncate'>
-											ADJ_LAYER · CINEMA_TUNGSTEN.CUBE + S-CURVE
+											COLOR_NODE · SLOG3_TO_REC709 + S-CURVE
 										</div>
 									</div>
 								</div>
@@ -722,11 +712,11 @@ function PremiereWorkspaceLayer({ isAfter }: { isAfter: boolean }) {
 									<span className='w-6 text-[7.5px] font-black text-[#FD6141] shrink-0'>V2</span>
 									<div className='flex-1 grid grid-cols-12 gap-1 h-full'>
 										<div className='col-span-3 rounded-[2px] bg-[#FD6141] border border-[#050505] px-1 flex items-center text-[6.5px] font-black text-[#050505] truncate'>
-											GRILL_STEAM
+											HERO_POUR
 										</div>
 										<div className='col-span-3' />
 										<div className='col-span-4 rounded-[2px] bg-[#FFD426] border border-[#050505] px-1 flex items-center text-[6.5px] font-black text-[#050505] truncate'>
-											LOWER_THIRD
+											COLOR_BALANCE
 										</div>
 									</div>
 								</div>
@@ -734,13 +724,13 @@ function PremiereWorkspaceLayer({ isAfter }: { isAfter: boolean }) {
 									<span className='w-6 text-[7.5px] font-black text-[#74B9FF] shrink-0'>V1</span>
 									<div className='flex-1 grid grid-cols-12 gap-1 h-full'>
 										<div className='col-span-3 rounded-[2px] bg-[#3886C0] border border-[#050505] px-1 flex items-center text-[6.5px] font-black text-white truncate'>
-											WIDE_01
+											STEAMER_01
 										</div>
 										<div className='col-span-5 rounded-[2px] bg-[#4D9DE0] border-2 border-[#FFD426] px-1 flex items-center text-[6.5px] font-black text-[#050505] truncate'>
-											★ IZAKAYA_CHEF.MXF
+											★ A74V9969.MP4
 										</div>
 										<div className='col-span-4 rounded-[2px] bg-[#3886C0] border border-[#050505] px-1 flex items-center text-[6.5px] font-black text-white truncate'>
-											J-CUT_OUTRO
+											PLATING_OUTRO
 										</div>
 									</div>
 								</div>
@@ -783,7 +773,7 @@ function PremiereWorkspaceLayer({ isAfter }: { isAfter: boolean }) {
 								<div className='flex items-center gap-1 h-3.5 sm:h-4'>
 									<span className='w-6 text-[7.5px] text-white/55 shrink-0'>V1</span>
 									<div className='flex-1 h-full rounded-[2px] bg-[#465163] border border-white/25 px-1.5 flex items-center text-[6.5px] text-white/80 truncate'>
-										IZAKAYA_CHEF.MXF (Uncut flat LOG · dead pauses kept)
+										A74V9969.MP4 (Uncut Sony S-Log3 RAW)
 									</div>
 								</div>
 								<div className='flex items-center gap-1 h-4 pt-0.5 border-t border-white/10'>

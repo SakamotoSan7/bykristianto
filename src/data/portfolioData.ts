@@ -15,6 +15,12 @@ export interface VideoCategoryConfig {
 	dotColor: string;
 }
 
+export interface VideoBreakdownImage {
+	src: string;
+	label: LocalizedText;
+	caption: LocalizedText;
+}
+
 export interface VideoWork {
 	id: string;
 	badgeNumber: string;
@@ -35,6 +41,7 @@ export interface VideoWork {
 	featured?: boolean;
 	projectBadge?: LocalizedText | null;
 	disclaimer?: LocalizedText | null;
+	breakdownImages?: VideoBreakdownImage[];
 	caseStudy: {
 		hook: LocalizedText;
 		storyAngle: LocalizedText;

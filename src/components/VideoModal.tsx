@@ -3,6 +3,7 @@ import { useLanguage } from '../context/useLanguage';
 import { useSound } from '../context/useSound';
 import { resolveVideoPlayback, type LocalizedText, type VideoWork } from '../data/portfolioData';
 import { useScrollLock } from '../utils/scrollLock';
+import { copyTextToClipboard, getVideoShareUrl } from '../utils/videoLinks';
 import {
 	ArrowUpRightIcon,
 	AspectFrameIcon,
@@ -39,6 +40,8 @@ const VideoModal = ({
 	const { setBgmDuckForVideo } = useSound();
 	const [loadError, setLoadError] = useState(false);
 	const [retryCount, setRetryCount] = useState(0);
+	const [viewMode, setViewMode] = useState<'video' | number>('video');
+	const [linkCopied, setLinkCopied] = useState(false);
 
 	useEffect(() => {
 		setBgmDuckForVideo(Boolean(video));
@@ -48,7 +51,18 @@ const VideoModal = ({
 	useEffect(() => {
 		setLoadError(false);
 		setRetryCount(0);
+		setViewMode('video');
+		setLinkCopied(false);
 	}, [video?.id]);
+
+	const handleCopyVideoLink = async () => {
+		if (!video) return;
+		const ok = await copyTextToClipboard(getVideoShareUrl(video.id));
+		if (ok) {
+			setLinkCopied(true);
+			window.setTimeout(() => setLinkCopied(false), 1800);
+		}
+	};
 
 	useScrollLock(Boolean(video));
 
@@ -71,6 +85,9 @@ const VideoModal = ({
 
 	const isVertical = video.aspectRatio === '9:16';
 	const playback = resolveVideoPlayback(video);
+	const breakdownImages = video.breakdownImages ?? [];
+	const activeBreakdown =
+		typeof viewMode === 'number' ? (breakdownImages[viewMode] ?? null) : null;
 
 	return (
 		<div
@@ -100,6 +117,43 @@ const VideoModal = ({
 					</div>
 
 					<div className='flex items-center gap-1.5 shrink-0'>
+						<button
+							type='button'
+							data-sfx='paper'
+							onClick={() => void handleCopyVideoLink()}
+							aria-label={t({ en: 'Copy direct link to this video', id: 'Salin link langsung video ini' })}
+							title={getVideoShareUrl(video.id)}
+							className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border-2 border-[#050505] font-mono text-[11px] font-black transition-colors cursor-pointer shadow-[2px_2px_0_#050505] ${
+								linkCopied
+									? 'bg-[#5CE62E] text-[#050505]'
+									: 'bg-[#FCF0D3] hover:bg-[#FFD426] text-[#050505]'
+							}`}
+						>
+							<svg
+								aria-hidden='true'
+								viewBox='0 0 16 16'
+								fill='none'
+								stroke='currentColor'
+								strokeWidth='1.8'
+								strokeLinecap='round'
+								strokeLinejoin='round'
+								className='size-3.5 shrink-0'
+							>
+								{linkCopied ? (
+									<path d='M3 8.5l3 3 7-7' />
+								) : (
+									<>
+										<path d='M6.5 9.5a3 3 0 0 0 4.24 0l2-2a3 3 0 0 0-4.24-4.24l-1 1' />
+										<path d='M9.5 6.5a3 3 0 0 0-4.24 0l-2 2a3 3 0 0 0 4.24 4.24l1-1' />
+									</>
+								)}
+							</svg>
+							<span className='hidden sm:inline'>
+								{linkCopied
+									? t({ en: 'Copied!', id: 'Disalin!' })
+									: t({ en: 'Copy Link', id: 'Salin Link' })}
+							</span>
+						</button>
 						<button
 							type='button'
 							data-sfx='shutter'
@@ -135,82 +189,151 @@ const VideoModal = ({
 				{/* Screening Booth + Production Spec Sheet Body */}
 				<div className='flex flex-col lg:grid lg:grid-cols-12 min-h-0 flex-1 max-lg:overflow-y-auto max-lg:overscroll-contain'>
 					{/* Darkroom Screening Monitor */}
-					<div className='relative max-lg:shrink-0 lg:col-span-7 substrate-carbon p-4 sm:p-6 flex flex-col items-center justify-center min-h-[280px] sm:min-h-[360px] lg:min-h-0 border-b-[3.5px] lg:border-b-0 lg:border-r-[3.5px] border-[#050505]'>
+					<div className='relative max-lg:shrink-0 lg:col-span-7 substrate-carbon p-4 sm:p-6 flex flex-col items-center justify-center gap-3 min-h-[280px] sm:min-h-[360px] lg:min-h-0 border-b-[3.5px] lg:border-b-0 lg:border-r-[3.5px] border-[#050505]'>
 						<div aria-hidden='true' className='absolute inset-0 ds-film-grain' />
-						<div
-							className={`relative z-10 w-full shrink-0 overflow-hidden rounded-md border border-white/15 bg-[#0B0E14] shadow-[0_18px_48px_rgba(0,0,0,0.65)] ${
-								isVertical
-									? 'max-w-[min(275px,64vw)] sm:max-w-[300px] lg:max-w-[min(330px,calc((92dvh-165px)*9/16))] aspect-[9/16]'
-									: 'aspect-video lg:max-w-[min(100%,calc((92dvh-165px)*16/9))]'
-							}`}
-						>
-							{playback.kind === 'youtube' ? (
-								<iframe
-									key={video.id}
-									src={playback.embedUrl}
-									title={t(video.title)}
-									allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
-									allowFullScreen
-									className='absolute inset-0 w-full h-full border-0 bg-black'
-								/>
-							) : !loadError ? (
-								<video
-									key={`${video.id}-${retryCount}`}
-									src={playback.src}
-									poster={video.thumbnailPath}
-									controls
-									playsInline
-									preload='metadata'
-									onError={() => {
-										console.warn('[VideoModal] Unable to stream video:', playback.src);
-										setLoadError(true);
-									}}
-									className='absolute inset-0 w-full h-full object-contain bg-black'
+
+						{breakdownImages.length > 0 && (
+							<div
+								role='tablist'
+								aria-label={t({
+									en: 'Switch between video playback and behind-the-scenes views',
+									id: 'Pilih antara pemutar video dan tampilan balik layar',
+								})}
+								className='relative z-10 flex flex-wrap items-center justify-center gap-1.5 w-full'
+							>
+								<button
+									type='button'
+									role='tab'
+									data-sfx='switch'
+									aria-selected={viewMode === 'video'}
+									onClick={() => setViewMode('video')}
+									className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border-2 border-[#050505] font-mono text-[10.5px] sm:text-[11px] font-black cursor-pointer transition-all shadow-[2px_2px_0_#050505] hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none ${
+										viewMode === 'video'
+											? 'bg-[#FFD426] text-[#050505]'
+											: 'bg-[#FCF0D3] text-[#050505] hover:bg-[#FFFFFF]'
+									}`}
 								>
-									{video.subtitlePath && (
-										<track
-											kind='subtitles'
-											src={video.subtitlePath}
-											srcLang={video.language.toLowerCase()}
-											label={video.language === 'ID' ? 'Bahasa Indonesia' : 'English'}
-										/>
-									)}
-								</video>
-							) : (
-								<div className='relative w-full h-full flex flex-col items-center justify-center p-4 sm:p-6 text-center'>
-									<img
-										src={video.thumbnailPath}
-										alt={t(video.title)}
-										className='absolute inset-0 w-full h-full object-cover opacity-35 blur-xs'
-									/>
-									<div className='relative z-10 bg-[#121212]/95 border-2 border-[#FFD426] rounded-sm p-4 sm:p-5 max-w-md space-y-2.5'>
-										<p className='text-[#FFD426] font-mono font-bold text-xs sm:text-sm'>
-											{t({
-												en: 'Video stream is currently unavailable',
-												id: 'Video belum dapat diputar saat ini',
-											})}
-										</p>
-										<p className='text-[#FCF0D3]/85 text-xs leading-relaxed'>
-											{t({
-												en: 'Please try reloading the player, or reach out directly via Contact if you need a private review link.',
-												id: 'Silakan muat ulang pemutar video, atau hubungi lewat form Kontak jika membutuhkan tautan pratinjau langsung.',
-											})}
-										</p>
+									<span aria-hidden='true'>▶</span>
+									<span>{t({ en: 'Video', id: 'Video' })}</span>
+								</button>
+
+								{breakdownImages.map((shot, idx) => {
+									const active = viewMode === idx;
+									return (
 										<button
+											key={shot.src}
 											type='button'
-											data-sfx='switch'
-											onClick={() => {
-												setLoadError(false);
-												setRetryCount((c) => c + 1);
-											}}
-											className='inline-flex items-center px-3 py-1.5 rounded-sm border-2 border-[#050505] bg-[#FFD426] hover:bg-[#5CE62E] font-mono text-[11px] font-black text-[#050505] cursor-pointer transition-colors'
+											role='tab'
+											data-sfx='paper'
+											aria-selected={active}
+											onClick={() => setViewMode(idx)}
+											className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border-2 border-[#050505] font-mono text-[10.5px] sm:text-[11px] font-black cursor-pointer transition-all shadow-[2px_2px_0_#050505] hover:-translate-y-0.5 active:translate-y-[1px] active:shadow-none ${
+												active
+													? 'bg-[#3886C0] text-[#FFFFFF]'
+													: 'bg-[#FCF0D3] text-[#050505] hover:bg-[#FFFFFF]'
+											}`}
 										>
-											{t({ en: 'Retry Playback', id: 'Coba Putar Ulang' })}
+											<span aria-hidden='true'>▤</span>
+											<span>{t(shot.label)}</span>
 										</button>
-									</div>
+									);
+								})}
+							</div>
+						)}
+
+						{activeBreakdown ? (
+							<figure className='relative z-10 w-full flex flex-col items-center gap-2'>
+								<div className='w-full overflow-hidden rounded-md border border-white/20 bg-[#0B0E14] shadow-[0_18px_48px_rgba(0,0,0,0.65)] flex items-center justify-center p-1.5'>
+									<img
+										src={activeBreakdown.src}
+										alt={`${t(video.title)} · ${t(activeBreakdown.label)}`}
+										className='w-full max-h-[min(56dvh,calc(92dvh-235px))] object-contain rounded-[2px]'
+									/>
 								</div>
-							)}
-						</div>
+								<figcaption className='w-full px-2.5 py-1.5 rounded-sm bg-[#121212]/90 border border-white/15 font-mono text-[10px] sm:text-[10.5px] text-[#FCF0D3]/90 leading-snug text-center'>
+									{t(activeBreakdown.caption)}
+								</figcaption>
+							</figure>
+						) : (
+							<div
+								className={`relative z-10 w-full shrink-0 overflow-hidden rounded-md border border-white/15 bg-[#0B0E14] shadow-[0_18px_48px_rgba(0,0,0,0.65)] ${
+									isVertical
+										? breakdownImages.length > 0
+											? 'max-w-[min(255px,62vw)] sm:max-w-[285px] lg:max-w-[min(315px,calc((92dvh-215px)*9/16))] aspect-[9/16]'
+											: 'max-w-[min(275px,64vw)] sm:max-w-[300px] lg:max-w-[min(330px,calc((92dvh-165px)*9/16))] aspect-[9/16]'
+										: breakdownImages.length > 0
+											? 'aspect-video lg:max-w-[min(100%,calc((92dvh-215px)*16/9))]'
+											: 'aspect-video lg:max-w-[min(100%,calc((92dvh-165px)*16/9))]'
+								}`}
+							>
+								{playback.kind === 'youtube' ? (
+									<iframe
+										key={video.id}
+										src={playback.embedUrl}
+										title={t(video.title)}
+										allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
+										allowFullScreen
+										className='absolute inset-0 w-full h-full border-0 bg-black'
+									/>
+								) : !loadError ? (
+									<video
+										key={`${video.id}-${retryCount}`}
+										src={playback.src}
+										poster={video.thumbnailPath}
+										controls
+										playsInline
+										preload='metadata'
+										onError={() => {
+											console.warn('[VideoModal] Unable to stream video:', playback.src);
+											setLoadError(true);
+										}}
+										className='absolute inset-0 w-full h-full object-contain bg-black'
+									>
+										{video.subtitlePath && (
+											<track
+												kind='subtitles'
+												src={video.subtitlePath}
+												srcLang={video.language.toLowerCase()}
+												label={video.language === 'ID' ? 'Bahasa Indonesia' : 'English'}
+											/>
+										)}
+									</video>
+								) : (
+									<div className='relative w-full h-full flex flex-col items-center justify-center p-4 sm:p-6 text-center'>
+										<img
+											src={video.thumbnailPath}
+											alt={t(video.title)}
+											className='absolute inset-0 w-full h-full object-cover opacity-35 blur-xs'
+										/>
+										<div className='relative z-10 bg-[#121212]/95 border-2 border-[#FFD426] rounded-sm p-4 sm:p-5 max-w-md space-y-2.5'>
+											<p className='text-[#FFD426] font-mono font-bold text-xs sm:text-sm'>
+												{t({
+													en: 'Video stream is currently unavailable',
+													id: 'Video belum dapat diputar saat ini',
+												})}
+											</p>
+											<p className='text-[#FCF0D3]/85 text-xs leading-relaxed'>
+												{t({
+													en: 'Please try reloading the player, or reach out directly via Contact if you need a private review link.',
+													id: 'Silakan muat ulang pemutar video, atau hubungi lewat form Kontak jika membutuhkan tautan pratinjau langsung.',
+												})}
+											</p>
+											<button
+												type='button'
+												data-sfx='switch'
+												onClick={() => {
+													setLoadError(false);
+													setRetryCount((c) => c + 1);
+												}}
+												className='inline-flex items-center px-3 py-1.5 rounded-sm border-2 border-[#050505] bg-[#FFD426] hover:bg-[#5CE62E] font-mono text-[11px] font-black text-[#050505] cursor-pointer transition-colors'
+											>
+												{t({ en: 'Retry Playback', id: 'Coba Putar Ulang' })}
+											</button>
+										</div>
+									</div>
+								)}
+							</div>
+						)}
 					</div>
 
 					{/* Right Production Spec Sheet + Pinned Action Bar */}
