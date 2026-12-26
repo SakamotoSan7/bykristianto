@@ -155,7 +155,7 @@ function replaceBetweenMarkers(html, startMarker, endMarker, replacement, label)
 
 const idTitle = 'bykristianto | Kristianto: Video Editor, Motion Explainer Producer & Creative Web Builder';
 const idDescription =
-	'bykristianto | Portofolio resmi Kristianto (S.Sn.), Video Editor, Produser Motion Explainer & Creative Web Builder. Menggabungkan teknik Film & TV dengan editing DaVinci Resolve, Premiere & AE, color grading, animasi berbasis kode (Remotion, Canvas 2D, Three.js), tata suara jernih, dan website interaktif.';
+	'bykristianto | Portofolio resmi Kristianto (S.Sn.), Video Editor, Produser Motion Explainer & Creative Web Builder. Menggabungkan teknik Film & TV dengan editing DaVinci Resolve, Premiere & AE, animasi berbasis kode (Remotion, Canvas 2D, Three.js), tata suara jernih, dan website interaktif.';
 
 const idJsonLdObject = {
 	'@context': 'https://schema.org',
@@ -170,7 +170,7 @@ const idJsonLdObject = {
 			email: 'mailto:kristianto.too@gmail.com',
 			jobTitle: 'Video Editor, Produser Motion Explainer & Creative Web Builder',
 			description:
-				'Lulusan Cum Laude S-1 Televisi & Film (S.Sn.) yang berfokus pada editing video naratif, color grading, tata suara, motion explainer, serta website interaktif.',
+				'Lulusan Cum Laude S-1 Televisi & Film (S.Sn.) yang berfokus pada editing video naratif, tata suara, motion explainer, serta website interaktif.',
 			alumniOf: {
 				'@type': 'CollegeOrUniversity',
 				name: 'Institut Seni Indonesia Padang Panjang',
@@ -389,7 +389,7 @@ const idNoscriptHtml = `\t\t<noscript>
 				<h1>bykristianto | Kristianto: Video Editor, Produser Motion Explainer &amp; Creative Web Builder</h1>
 				<p>
 					Lulusan Cum Laude S-1 Televisi &amp; Film (S.Sn., IPK 3,76, Institut Seni Indonesia Padang Panjang) berbasis di Indonesia.
-					Berfokus pada editing video naratif, pacing, color grading, tata suara, motion explainer (DaVinci Resolve, Premiere Pro, After Effects, Remotion, Canvas 2D, Three.js, WebGL2),
+					Berfokus pada editing video naratif, pacing, pascaproduksi, tata suara, motion explainer (DaVinci Resolve, Premiere Pro, After Effects, Remotion, Canvas 2D, Three.js, WebGL2),
 					serta website interaktif.
 				</p>
 				<section>

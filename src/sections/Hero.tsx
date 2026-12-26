@@ -175,8 +175,8 @@ const Hero = () => {
 						{/* Concise Positioning Copy */}
 						<p className='ds-hero-mid text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed max-w-xl font-medium'>
 							{t({
-								en: 'Cum Laude TV & Film graduate (S.Sn.) crafting story-driven video edits, color grading, sound design, motion explainers, and interactive web builds.',
-								id: 'Lulusan Cum Laude Televisi & Film (S.Sn.) yang berfokus pada editing video naratif, color grading, tata suara, motion explainer, serta website interaktif.',
+								en: 'Cum Laude TV & Film graduate (S.Sn.) crafting story-driven video edits, sound design, motion explainers, and interactive web builds.',
+								id: 'Lulusan Cum Laude Televisi & Film (S.Sn.) yang berfokus pada editing video naratif, tata suara, motion explainer, serta website interaktif.',
 							})}
 						</p>
 
