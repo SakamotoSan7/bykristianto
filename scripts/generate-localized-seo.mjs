@@ -8,7 +8,6 @@ const idHtmlPath = path.join(idDir, 'index.html');
 const catalogPath = path.resolve(process.cwd(), 'src', 'data', 'videos-catalog.json');
 const catalogData = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
 const videoItems = Array.isArray(catalogData.videos) ? catalogData.videos : [];
-const videoCount = videoItems.length || 24;
 
 function escapeHtmlAttr(value) {
 	return String(value ?? '')
@@ -156,7 +155,7 @@ function replaceBetweenMarkers(html, startMarker, endMarker, replacement, label)
 
 const idTitle = 'bykristianto | Kristianto: Video Editor, Motion Explainer Producer & Creative Web Builder';
 const idDescription =
-	'bykristianto | Portofolio resmi Kristianto, Video Editor, Produser Motion Explainer & Creative Web Builder. Menggabungkan teknik Film & TV dengan editing Premiere/AE, animasi berbasis kode (Remotion, Canvas 2D, Three.js), tata suara jernih, dan website interaktif.';
+	'bykristianto | Portofolio resmi Kristianto (S.Sn.), Video Editor, Produser Motion Explainer & Creative Web Builder. Menggabungkan teknik Film & TV dengan editing DaVinci Resolve, Premiere & AE, color grading, animasi berbasis kode (Remotion, Canvas 2D, Three.js), tata suara jernih, dan website interaktif.';
 
 const idJsonLdObject = {
 	'@context': 'https://schema.org',
@@ -171,7 +170,7 @@ const idJsonLdObject = {
 			email: 'mailto:kristianto.too@gmail.com',
 			jobTitle: 'Video Editor, Produser Motion Explainer & Creative Web Builder',
 			description:
-				'Lulusan Cum Laude S-1 Televisi & Film yang memproduksi video explainer, reels 9:16, motion berbasis kode, tata suara jernih, serta website interaktif.',
+				'Lulusan Cum Laude S-1 Televisi & Film (S.Sn.) yang berfokus pada editing video naratif, color grading, tata suara, motion explainer, serta website interaktif.',
 			alumniOf: {
 				'@type': 'CollegeOrUniversity',
 				name: 'Institut Seni Indonesia Padang Panjang',
@@ -183,9 +182,10 @@ const idJsonLdObject = {
 			knowsLanguage: ['id', 'en'],
 			knowsAbout: [
 				'Video Editing',
+				'DaVinci Resolve',
+				'Color Grading',
 				'Motion Graphics',
 				'Video Explainer',
-				'Reels 9:16 & Short-Form',
 				'Adobe Premiere Pro',
 				'Adobe After Effects',
 				'Remotion',
@@ -199,6 +199,7 @@ const idJsonLdObject = {
 				'https://www.linkedin.com/in/kristianto-too',
 				'https://github.com/SakamotoSan7',
 				'https://www.instagram.com/kristianto.too/',
+				'https://www.fiverr.com/s/43bGWdG',
 			],
 		},
 		{
@@ -387,9 +388,9 @@ const idNoscriptHtml = `\t\t<noscript>
 			<main>
 				<h1>bykristianto | Kristianto: Video Editor, Produser Motion Explainer &amp; Creative Web Builder</h1>
 				<p>
-					Lulusan Cum Laude S-1 Televisi &amp; Film (IPK 3,76, Institut Seni Indonesia Padang Panjang) berbasis di Indonesia.
-					Memproduksi video explainer, reels 9:16, motion berbasis kode (Remotion, Canvas 2D, Three.js, WebGL2),
-					tata suara jernih, serta website interaktif.
+					Lulusan Cum Laude S-1 Televisi &amp; Film (S.Sn., IPK 3,76, Institut Seni Indonesia Padang Panjang) berbasis di Indonesia.
+					Berfokus pada editing video naratif, pacing, color grading, tata suara, motion explainer (DaVinci Resolve, Premiere Pro, After Effects, Remotion, Canvas 2D, Three.js, WebGL2),
+					serta website interaktif.
 				</p>
 				<section>
 					<h2>Layanan Video &amp; Website</h2>
@@ -404,7 +405,7 @@ const idNoscriptHtml = `\t\t<noscript>
 				<section>
 					<h2>Karya Pilihan &amp; Proyek Web</h2>
 					<ul>
-						<li>${videoCount} Karya Video (Remotion, Editorial Ink, 3D Shader, Data Explainer, dan Edit Komersial / Naratif)</li>
+						<li>Editing Video &amp; Motion Explainer (Editorial Ink, 3D Shader, Data Explainer, dan Edit Komersial / Naratif)</li>
 						<li><a href="https://igniter-theta.vercel.app/">IGNITER</a>: Platform Pitching Startup &amp; Kolaborasi (Next.js 15, TypeScript, Sanity CMS)</li>
 						<li>Pixora: Aplikasi Eksplorasi Film Lintas Platform (React Native, Expo, Appwrite)</li>
 					</ul>
@@ -416,6 +417,7 @@ const idNoscriptHtml = `\t\t<noscript>
 						<li>LinkedIn: <a href="https://www.linkedin.com/in/kristianto-too">linkedin.com/in/kristianto-too</a></li>
 						<li>GitHub: <a href="https://github.com/SakamotoSan7">github.com/SakamotoSan7</a></li>
 						<li>Instagram: <a href="https://www.instagram.com/kristianto.too/">instagram.com/kristianto.too</a></li>
+						<li>Fiverr: <a href="https://www.fiverr.com/s/43bGWdG">fiverr.com/s/43bGWdG</a></li>
 						<li>Versi Bahasa Inggris: <a href="https://bykristianto.my.id/">bykristianto.my.id</a></li>
 					</ul>
 				</section>
