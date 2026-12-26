@@ -801,8 +801,8 @@ export const WEB_PROJECTS: WebProject[] = [
 			id: 'Website Portofolio Video & Web Interaktif',
 		},
 		description: {
-			en: `This very website: built with tactile retro styling, interactive canvas patch cords, custom Web Audio SFX, bilingual switching, and a ${VIDEO_WORKS.length}-work video player.`,
-			id: `Website yang sedang kamu kunjungi ini: dilengkapi kabel interaktif di bagian atas, lab suara Web Audio, sakelar dwibahasa EN/ID, serta pemutar ${VIDEO_WORKS.length} karya video.`,
+			en: 'This very website: built with tactile retro styling, interactive canvas patch cords, custom Web Audio SFX, bilingual switching, and a streaming video showcase player.',
+			id: 'Website yang sedang kamu kunjungi ini: dilengkapi kabel interaktif di bagian atas, lab suara Web Audio, sakelar dwibahasa EN/ID, serta pemutar etalase video streaming.',
 		},
 		imagePath: '',
 		customArtwork: 'portfolio-site',
