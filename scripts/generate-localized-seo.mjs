@@ -28,7 +28,7 @@ function buildVideoShareHtml(baseHtml, video) {
 	const pageTitle = `${rawTitle} | bykristianto`;
 	const pageDesc = `${video.style || 'Video Work'} (${video.aspectRatio} · ${video.durationLabel}): ${rawSummary}`;
 	const canonicalUrl = `https://bykristianto.my.id/v/${encodeURIComponent(slug)}`;
-	const rawThumb = String(video.thumbnailPath || '/og-preview-v3.jpg');
+	const rawThumb = String(video.thumbnailPath || '/og-preview-v4.jpg');
 	const thumbUrl = rawThumb.startsWith('http')
 		? rawThumb
 		: `https://bykristianto.my.id${rawThumb.startsWith('/') ? '' : '/'}${rawThumb}`;
@@ -227,7 +227,7 @@ const idJsonLdObject = {
 			},
 			primaryImageOfPage: {
 				'@type': 'ImageObject',
-				url: 'https://bykristianto.my.id/og-preview-v3.jpg',
+				url: 'https://bykristianto.my.id/og-preview-v4.jpg',
 				width: 1200,
 				height: 630,
 			},

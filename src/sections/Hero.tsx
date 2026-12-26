@@ -15,10 +15,9 @@ import {
 } from '../components/HandcraftArt';
 import SpaghettiCablesCanvas from '../components/SpaghettiCablesCanvas';
 import { SpaghettiBackdropArt } from '../components/SpaghettiBackdropArt';
-import { VIDEO_WORKS } from '../data/portfolioData';
 
-const HERO_WORDS_EN = ['Motion', 'Explainers', '9:16 Reels', 'Websites'];
-const HERO_WORDS_ID = ['Motion', 'Explainer', 'Reels 9:16', 'Website'];
+const HERO_WORDS_EN = ['Motion', 'Explainers', 'Film Cuts', 'Websites'];
+const HERO_WORDS_ID = ['Motion', 'Explainer', 'Film & Cut', 'Website'];
 
 const Hero = () => {
 	const { lang, t } = useLanguage();
@@ -176,8 +175,8 @@ const Hero = () => {
 						{/* Concise Positioning Copy */}
 						<p className='ds-hero-mid text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed max-w-xl font-medium'>
 							{t({
-								en: 'Cum Laude TV & Film graduate producing story-driven explainers, 9:16 reels, code-driven motion graphics, and interactive web builds.',
-								id: 'Lulusan Cum Laude Televisi & Film yang memproduksi video explainer, reels 9:16, motion berbasis kode, serta website interaktif.',
+								en: 'Cum Laude TV & Film graduate (S.Sn.) crafting story-driven video edits, color grading, sound design, motion explainers, and interactive web builds.',
+								id: 'Lulusan Cum Laude Televisi & Film (S.Sn.) yang berfokus pada editing video naratif, color grading, tata suara, motion explainer, serta website interaktif.',
 							})}
 						</p>
 
@@ -190,8 +189,8 @@ const Hero = () => {
 								className='ds-btn-primary px-6 py-3 text-sm sm:text-base font-display font-black cursor-pointer'
 							>
 								{t({
-									en: `Watch ${VIDEO_WORKS.length} Video Works ↓`,
-									id: `Tonton ${VIDEO_WORKS.length} Karya Video ↓`,
+									en: 'Watch Video Showcase ↓',
+									id: 'Tonton Etalase Video ↓',
 								})}
 							</button>
 
@@ -216,8 +215,8 @@ const Hero = () => {
 						>
 							{[
 								{
-									val: t({ en: `${VIDEO_WORKS.length} Videos`, id: `${VIDEO_WORKS.length} Video` }),
-									lbl: { en: '9:16 · 16:9 Formats', id: 'Format 9:16 · 16:9' },
+									val: 'DaVinci & AE',
+									lbl: { en: 'Edit, Grade & Motion', id: 'Edit, Grade & Motion' },
 								},
 								{
 									val: t({ en: '3.76 GPA', id: 'IPK 3,76' }),
